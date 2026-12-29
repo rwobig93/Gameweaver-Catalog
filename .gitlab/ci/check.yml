@@ -1,0 +1,89 @@
+# Checks. They run in every pipeline, hold no secret, and publish:index needs all of them.
+
+lint:structure:
+  extends: [.check]
+  stage: lint
+  script:
+    - node scripts/ci/check-structure.mjs
+
+lint:format:
+  extends: [.check]
+  stage: lint
+  script:
+    - node scripts/ci/lint-json.mjs
+    - node scripts/ci/lint-text.mjs
+    - bash scripts/ci/check-spelling.sh
+
+lint:ci-config:
+  extends: [.check]
+  stage: lint
+  script:
+    - bash scripts/ci/check-environment-scope.sh
+    - bash scripts/ci/pin-images.sh check
+
+lint:commits:
+  extends: [.check]
+  stage: lint
+  variables:
+    # Full history, so the base of the merge request is there.
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    # The title is untrusted: it is passed only as one quoted argument, never evaluated.
+    - 'bash scripts/ci/lint-commits.sh "$CI_MERGE_REQUEST_DIFF_BASE_SHA" "$CI_COMMIT_SHA" "${CI_MERGE_REQUEST_TITLE#Draft: }"'
+
+# The scripts of this repository against local repositories, stubs and throwaway keys.
+test:scripts:
+  extends: [.check]
+  stage: test
+  timeout: 25m
+  script:
+    - bash scripts/ci/tests/run.sh
+
+# Exit code 75 is a warning: the other compat job decides (scripts/ci/check-compatibility.sh). One of
+# the two always decides, so a catalog that no Gameweaver could check never passes.
+.compat:
+  extends: [.check]
+  stage: test
+  timeout: 20m
+  allow_failure:
+    exit_codes: 75
+
+compat:release:
+  extends: [.compat]
+  script:
+    - bash scripts/ci/check-compatibility.sh release
+
+compat:develop:
+  extends: [.compat]
+  script:
+    - bash scripts/ci/check-compatibility.sh develop
+
+# The analyzer of GitLab's template Jobs/Secret-Detection, defined here so its image is pinned.
+secret_detection:
+  extends: [.check]
+  stage: test
+  image: $SECRETS_IMAGE
+  variables:
+    GIT_DEPTH: "50"
+  script:
+    - /analyzer run
+  artifacts:
+    access: developer
+    expire_in: 1 week
+    paths:
+      - gl-secret-detection-report.json
+    reports:
+      secret_detection: gl-secret-detection-report.json
+
+# GitLab Free shows no findings in merge requests, so any finding fails this job. The log names rule,
+# file and line, never the secret.
+security:gate:
+  extends: [.check]
+  stage: test
+  needs:
+    - job: secret_detection
+      artifacts: true
+  script:
+    - bash scripts/ci/gate-report.sh gl-secret-detection-report.json Info

@@ -1,0 +1,44 @@
+# Root pipeline definition: workflow rules, stages, shared variables and includes only.
+# Jobs live in .gitlab/ci/*.yml. docs/pipeline.md describes the whole pipeline.
+#
+# Pipelines:
+#   - merge request: checks only
+#   - push to main: the same checks, then publish to stable and mirror to GitHub
+#   - schedule on main (weekly): checks, a new signature, the mirror, and whether Steam, the vendors
+#     and the links still answer
+# Nothing else starts one: not a push to another branch or to stable, no tag, no "New pipeline".
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == "main"
+
+stages:
+  - lint
+  - test
+  - publish
+
+variables:
+  GIT_DEPTH: "20"
+  # The public mirror, <owner>/<name> (scripts/lib/github.sh).
+  GW_GITHUB_REPOSITORY: rwobig93/Gameweaver-Catalog
+  # image-pins:begin (generated from .gitlab/image-pins.env by scripts/ci/pin-images.sh)
+  PIPELINE_IMAGE_DIGEST: registry.gitlab.wobig.tech/public-registry/pipeline-web:1.4.0@sha256:153a9f53de06f9c950d8b350426c8156894aba612ee561668f4dc50191652ed3
+  SECRETS_IMAGE: registry.gitlab.com/security-products/secrets:7.44.1@sha256:b15fdce08de0676bff7057882968769feeb43a00195ad1c43832532ebf5fb22f
+  # image-pins:end
+
+default:
+  retry:
+    max: 1
+    when:
+      - runner_system_failure
+  timeout: 10m
+
+include:
+  - local: .gitlab/ci/templates.yml
+  - local: .gitlab/ci/check.yml
+  - local: .gitlab/ci/publish.yml
+  - local: .gitlab/ci/schedule.yml

@@ -1,0 +1,17 @@
+# Hidden job templates shared by the pipeline files. No jobs run from this file.
+
+# Every job runs on a Linux runner in the pinned pipeline image. No job uses a cache, so nothing a
+# merge request pipeline leaves behind can reach a job on main.
+.linux:
+  tags: [linux]
+  image: $PIPELINE_IMAGE_DIGEST
+
+# A check that a newer commit may cancel.
+.check:
+  extends: [.linux]
+  interruptible: true
+  needs: []
+
+.schedule-only:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == "main"

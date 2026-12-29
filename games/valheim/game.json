@@ -1,0 +1,180 @@
+{
+  "id": "valheim",
+  "game": {
+    "slug": "valheim",
+    "name": "Valheim",
+    "description": "Valheim dedicated server from Iron Gate. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/892970/",
+    "developers": [
+      "Iron Gate AB"
+    ],
+    "publishers": [
+      "Coffee Stain Publishing"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 892970,
+  "steam_server_app_id": 896660,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "saves/worlds_local",
+        "path_linux": "saves/worlds_local"
+      },
+      {
+        "key": "admin-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "saves/adminlist.txt",
+        "path_linux": "saves/adminlist.txt"
+      },
+      {
+        "key": "banned-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "saves/bannedlist.txt",
+        "path_linux": "saves/bannedlist.txt"
+      },
+      {
+        "key": "permitted-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "saves/permittedlist.txt",
+        "path_linux": "saves/permittedlist.txt"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "valheim_server.exe",
+        "args": [
+          "-nographics",
+          "-batchmode",
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-world",
+          "Dedicated",
+          "-password",
+          "{{gw.password}}",
+          "-savedir",
+          "{{gw.install_dir}}/saves"
+        ],
+        "env": {
+          "SteamAppId": "892970"
+        },
+        "options": [
+          {
+            "key": "crossplay",
+            "args": [
+              "-crossplay"
+            ],
+            "enabled": false,
+            "friendly_name": "Crossplay"
+          },
+          {
+            "key": "hidden",
+            "args": [
+              "-public",
+              "0"
+            ],
+            "enabled": false,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "valheim_server.x86_64",
+        "args": [
+          "-nographics",
+          "-batchmode",
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-world",
+          "Dedicated",
+          "-password",
+          "{{gw.password}}",
+          "-savedir",
+          "{{gw.install_dir}}/saves"
+        ],
+        "env": {
+          "LD_LIBRARY_PATH": "./linux64",
+          "SteamAppId": "892970"
+        },
+        "options": [
+          {
+            "key": "crossplay",
+            "args": [
+              "-crossplay"
+            ],
+            "enabled": false,
+            "friendly_name": "Crossplay"
+          },
+          {
+            "key": "hidden",
+            "args": [
+              "-public",
+              "0"
+            ],
+            "enabled": false,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Game server connected"
+        },
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    }
+  }
+}

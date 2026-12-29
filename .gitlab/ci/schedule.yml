@@ -1,0 +1,19 @@
+# What only the weekly schedule looks at, because it contacts other hosts. Nothing needs these jobs:
+# Steam or a web site being down must not hold back the new signature.
+
+upstream:games:
+  extends: [.linux, .schedule-only]
+  stage: test
+  needs: []
+  timeout: 15m
+  script:
+    - node scripts/ci/check-upstream.mjs
+
+upstream:links:
+  extends: [.linux, .schedule-only]
+  stage: test
+  needs: []
+  allow_failure: true
+  timeout: 15m
+  script:
+    - node scripts/ci/lint-text.mjs --external

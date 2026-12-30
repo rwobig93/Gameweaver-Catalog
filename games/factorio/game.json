@@ -1,0 +1,183 @@
+{
+  "id": "factorio",
+  "game": {
+    "slug": "factorio",
+    "name": "Factorio",
+    "description": "Factorio headless server from Wube, for Linux hosts. Upload a save game to the folder saves before the first start.",
+    "supports_windows": false,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/427520/",
+    "developers": [
+      "Wube Software LTD."
+    ],
+    "publishers": [
+      "Wube Software LTD."
+    ],
+    "genres": [
+      "Casual",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 427520,
+  "version_check": {
+    "allowed_download_hosts": [
+      "factorio.com",
+      "dl.factorio.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://factorio.com/api/latest-releases",
+      "version_selector": "$.stable.headless",
+      "download_url_template": "https://factorio.com/get-download/{version}/headless/linux64",
+      "file_name_template": "factorio-headless_linux_{version}.tar.xz",
+      "hash_file": {
+        "url_template": "https://factorio.com/download/sha256sums/"
+      }
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "json",
+        "path_linux": "data/server-settings.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/name",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/description",
+            "value": "\"\"",
+            "friendly_name": "Description"
+          },
+          {
+            "path": "/max_players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit (0 is unlimited)",
+            "omit_when_empty": true
+          },
+          {
+            "path": "/game_password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "/visibility/public",
+            "value": "false",
+            "friendly_name": "List in the public server browser"
+          },
+          {
+            "path": "/visibility/lan",
+            "value": "true",
+            "friendly_name": "Announce on the LAN"
+          },
+          {
+            "path": "/username",
+            "value": "\"\"",
+            "friendly_name": "factorio.com user name (public servers)"
+          },
+          {
+            "path": "/token",
+            "value": "\"{{gw.game_token}}\"",
+            "friendly_name": "factorio.com token (public servers)",
+            "omit_when_empty": true
+          },
+          {
+            "path": "/require_user_verification",
+            "value": "true",
+            "friendly_name": "Only verified factorio.com accounts"
+          },
+          {
+            "path": "/allow_commands",
+            "value": "\"admins-only\"",
+            "friendly_name": "Console commands (true, false, admins-only)"
+          },
+          {
+            "path": "/autosave_interval",
+            "value": "10",
+            "friendly_name": "Minutes between autosaves"
+          },
+          {
+            "path": "/autosave_slots",
+            "value": "5",
+            "friendly_name": "Number of autosaves"
+          },
+          {
+            "path": "/auto_pause",
+            "value": "true",
+            "friendly_name": "Pause while nobody is connected"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_linux": "saves"
+      },
+      {
+        "key": "mods",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_linux": "mods"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "linux",
+        "executable": "bin/x64/factorio",
+        "args": [
+          "--start-server-load-latest",
+          "--server-settings",
+          "data/server-settings.json",
+          "--port",
+          "{{gw.game_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "archive_folder": {
+      "linux": "factorio"
+    },
+    "values": {
+      "game_token": {
+        "help": "Only for a public server: the token of your factorio.com account, together with the user name in the settings.",
+        "url": "https://factorio.com/profile"
+      }
+    }
+  }
+}

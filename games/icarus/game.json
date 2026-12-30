@@ -1,0 +1,118 @@
+{
+  "id": "icarus",
+  "game": {
+    "slug": "icarus",
+    "name": "ICARUS",
+    "description": "ICARUS dedicated server from RocketWerkz, for Windows hosts. Steam installs it without an account. Gameweaver generates the join and admin passwords unless you set them.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/1149460/",
+    "developers": [
+      "RocketWerkz"
+    ],
+    "publishers": [
+      "RocketWerkz"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 1149460,
+  "steam_server_app_id": 2089300,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "prospects",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "userdata/Saved/PlayerData"
+      },
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "userdata/Saved/Config/WindowsServer/ServerSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "/Script/Icarus.DedicatedServerSettings",
+            "key": "JoinPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "/Script/Icarus.DedicatedServerSettings",
+            "key": "AdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          },
+          {
+            "category": "/Script/Icarus.DedicatedServerSettings",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit (1 to 8)"
+          }
+        ]
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "userdata/Saved/Logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "IcarusServer.exe",
+        "args": [
+          "-Log",
+          "-UserDir={{gw.install_dir}}/userdata",
+          "-SteamServerName={{gw.server_name}}",
+          "-PORT={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

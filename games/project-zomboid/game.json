@@ -1,0 +1,152 @@
+{
+  "id": "project-zomboid",
+  "game": {
+    "slug": "project-zomboid",
+    "name": "Project Zomboid",
+    "description": "Project Zomboid dedicated server from The Indie Stone, for Linux hosts. Steam installs it without an account. Gameweaver generates the admin password unless you set one.",
+    "supports_windows": false,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/108600/",
+    "developers": [
+      "The Indie Stone"
+    ],
+    "publishers": [
+      "The Indie Stone"
+    ],
+    "genres": [
+      "Indie",
+      "RPG",
+      "Simulation",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 108600,
+  "steam_server_app_id": 380870,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_linux": "Zomboid/Saves"
+      },
+      {
+        "key": "player-database",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_linux": "Zomboid/db"
+      },
+      {
+        "key": "server-files",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_linux": "Zomboid/Server"
+      },
+      {
+        "key": "server-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_linux": "Zomboid/Server/servertest.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "PublicName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "key": "Password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "DefaultPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "key": "UDPPort",
+            "value": "{{gw.peer_port}}",
+            "friendly_name": "Second port"
+          },
+          {
+            "key": "Public",
+            "value": "false",
+            "friendly_name": "List in the public server browser"
+          },
+          {
+            "key": "UPnP",
+            "value": "false",
+            "friendly_name": "Open ports on the router with UPnP"
+          }
+        ]
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_linux": "Zomboid/Logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "linux",
+        "executable": "start-server.sh",
+        "interpreter": "bash",
+        "args": [
+          "-cachedir={{gw.install_dir}}/Zomboid",
+          "-servername",
+          "servertest",
+          "-adminusername",
+          "admin",
+          "-adminpassword",
+          "{{gw.admin_password}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 180
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "SERVER STARTED"
+        }
+      ],
+      "stall_timeout_secs": 1800
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "values": {
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

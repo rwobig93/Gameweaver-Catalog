@@ -1,0 +1,249 @@
+{
+  "id": "dayz",
+  "game": {
+    "slug": "dayz",
+    "name": "DayZ",
+    "description": "DayZ dedicated server from Bohemia Interactive. Steam installs it only with a Steam account that owns DayZ.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/221100/",
+    "developers": [
+      "Bohemia Interactive"
+    ],
+    "publishers": [
+      "Bohemia Interactive"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Massively Multiplayer"
+    ]
+  },
+  "steam_app_id": 221100,
+  "steam_server_app_id": 223350,
+  "eula": {
+    "url": "https://store.steampowered.com/eula/223350_eula_0",
+    "placeholder": "eula_accepted"
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "serverDZ.cfg",
+        "path_linux": "serverDZ.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "hostname = \"{{gw.server_name}}\";",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:2",
+            "value": "password = \"{{gw.password}}\";",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "line:3",
+            "value": "passwordAdmin = \"{{gw.admin_password}}\";",
+            "friendly_name": "Admin password"
+          },
+          {
+            "path": "line:4",
+            "value": "maxPlayers = {{gw.max_players}};",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:5",
+            "value": "disable3rdPerson = 0;",
+            "friendly_name": "Turn off third person view"
+          },
+          {
+            "path": "line:6",
+            "value": "serverTimeAcceleration = 1;",
+            "friendly_name": "Speed of the in-game time"
+          },
+          {
+            "path": "line:7",
+            "value": "verifySignatures = 2;",
+            "friendly_name": "Check mod signatures"
+          },
+          {
+            "path": "line:8",
+            "value": "forceSameBuild = 1;",
+            "friendly_name": "Only clients of the same version"
+          },
+          {
+            "path": "line:9",
+            "value": "guaranteedUpdates = 1;"
+          },
+          {
+            "path": "line:10",
+            "value": "instanceId = 1;"
+          },
+          {
+            "path": "line:11",
+            "value": "storageAutoFix = 1;"
+          },
+          {
+            "path": "line:12",
+            "value": "steamQueryPort = {{gw.query_port}};"
+          },
+          {
+            "path": "line:13",
+            "value": "class Missions"
+          },
+          {
+            "path": "line:14",
+            "value": "{"
+          },
+          {
+            "path": "line:15",
+            "value": "class DayZ"
+          },
+          {
+            "path": "line:16",
+            "value": "{"
+          },
+          {
+            "path": "line:17",
+            "value": "template = \"{{gw.var.map}}\";",
+            "friendly_name": "Map"
+          },
+          {
+            "path": "line:18",
+            "value": "};"
+          },
+          {
+            "path": "line:19",
+            "value": "};"
+          }
+        ]
+      },
+      {
+        "key": "missions",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "mpmissions",
+        "path_linux": "mpmissions"
+      },
+      {
+        "key": "backup-profiles",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "profiles",
+        "path_linux": "profiles"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "serverDZ.cfg",
+        "path_linux": "serverDZ.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "DayZServer_x64.exe",
+        "args": [
+          "-config=serverDZ.cfg",
+          "-port={{gw.game_port}}",
+          "-profiles=profiles",
+          "-BEpath=battleye",
+          "-dologs",
+          "-adminlog",
+          "-netlog",
+          "-freezecheck"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "DayZServer",
+        "args": [
+          "-config=serverDZ.cfg",
+          "-port={{gw.game_port}}",
+          "-profiles=profiles",
+          "-BEpath=battleye",
+          "-dologs",
+          "-adminlog",
+          "-netlog",
+          "-freezecheck"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 2
+          }
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 3
+          }
+        }
+      ]
+    },
+    "values": {
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 60
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "dayzOffline.chernarusplus",
+        "choices": [
+          "dayzOffline.chernarusplus",
+          "dayzOffline.enoch",
+          "dayzOffline.sakhal"
+        ],
+        "help": "Chernarus, Livonia (enoch) or Sakhal (needs the Frostline DLC)"
+      }
+    }
+  }
+}

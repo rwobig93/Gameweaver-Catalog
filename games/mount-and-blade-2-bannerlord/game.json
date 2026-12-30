@@ -1,0 +1,151 @@
+{
+  "id": "mount-and-blade-2-bannerlord",
+  "game": {
+    "slug": "mount-and-blade-2-bannerlord",
+    "name": "Mount & Blade II: Bannerlord",
+    "description": "Mount & Blade II: Bannerlord custom server from TaleWorlds, for Windows hosts. It needs a server token that you make in the game.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/261550/",
+    "developers": [
+      "TaleWorlds Entertainment"
+    ],
+    "publishers": [
+      "TaleWorlds Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Indie",
+      "RPG",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 261550,
+  "steam_server_app_id": 1863440,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-commands",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "Modules/Native/gameweaver.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "ServerName {{gw.server_name}}",
+            "friendly_name": "Server name (ServerName)"
+          },
+          {
+            "path": "line:2",
+            "value": "GameType {{gw.var.game_type}}",
+            "friendly_name": "Game mode (GameType)"
+          },
+          {
+            "path": "line:3",
+            "value": "MaxNumberOfPlayers {{gw.max_players}}",
+            "friendly_name": "Player limit (MaxNumberOfPlayers)"
+          },
+          {
+            "path": "line:4",
+            "value": "GamePassword {{gw.password}}",
+            "friendly_name": "Join password (GamePassword)"
+          },
+          {
+            "path": "line:5",
+            "value": "AdminPassword {{gw.admin_password}}",
+            "friendly_name": "Admin password (AdminPassword)"
+          },
+          {
+            "path": "line:6",
+            "value": "start_game_and_mission",
+            "friendly_name": "Start the match"
+          }
+        ]
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "bin/Win64_Shipping_Server/DedicatedCustomServer.Starter.exe",
+        "args": [
+          "/port",
+          "{{gw.game_port}}",
+          "/dedicatedcustomserverauthtoken",
+          "{{gw.game_token}}",
+          "/dedicatedcustomserverconfigfile",
+          "gameweaver.txt",
+          "/LogOutputPath",
+          "{{gw.install_dir}}/logs",
+          "/DisableErrorReporting",
+          "_MODULES_*Native*Multiplayer*_MODULES_"
+        ],
+        "working_dir": "bin/Win64_Shipping_Server"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Custom Game server is ready"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "values": {
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "password": {
+        "generate": true
+      },
+      "game_token": {
+        "required": true,
+        "help": "In Bannerlord multiplayer, open the console in the lobby with Alt and ~, enter customserver.gettoken and copy the text of the file in Documents\\Mount & Blade II Bannerlord\\Tokens. It expires after 3 months",
+        "url": "https://moddocs.bannerlord.com/multiplayer/hosting_server/"
+      }
+    },
+    "variables": {
+      "game_type": {
+        "label": "Game mode",
+        "default": "TeamDeathmatch",
+        "choices": [
+          "TeamDeathmatch",
+          "Skirmish",
+          "Captain",
+          "Siege",
+          "Duel",
+          "Battle"
+        ]
+      }
+    }
+  }
+}

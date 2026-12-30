@@ -1,0 +1,258 @@
+{
+  "id": "minecraft-bedrock",
+  "game": {
+    "slug": "minecraft-bedrock",
+    "name": "Minecraft Bedrock Edition",
+    "description": "Minecraft Bedrock Dedicated Server from Mojang, for Windows and Ubuntu hosts. Needs acceptance of the Minecraft EULA.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://www.minecraft.net/",
+    "developers": [
+      "Mojang Studios"
+    ],
+    "publishers": [
+      "Mojang Studios"
+    ],
+    "genres": [
+      "Sandbox",
+      "Survival"
+    ]
+  },
+  "eula": {
+    "url": "https://www.minecraft.net/en-us/eula",
+    "placeholder": "eula_accepted"
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "net-secondary.web.minecraft-services.net",
+      "www.minecraft.net"
+    ],
+    "auto_fetch": false,
+    "config": {
+      "url": "https://net-secondary.web.minecraft-services.net/api/v1.0/download/links",
+      "version_selector": "$.result.links[?@.downloadType=='serverBedrockLinux'].downloadUrl",
+      "version_pattern": "bedrock-server-{version}.zip",
+      "os_names": {
+        "windows": "win",
+        "linux": "linux"
+      },
+      "download_url_template": "https://www.minecraft.net/bedrockdedicatedserver/bin-{os}/bedrock-server-{version}.zip"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "license-acceptance",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "license-acceptance.txt",
+        "path_linux": "license-acceptance.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "accepted={{gw.eula_accepted}}",
+            "friendly_name": "License accepted"
+          }
+        ]
+      },
+      {
+        "key": "server-properties",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "server-name",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "key": "max-players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "server-port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port (IPv4)"
+          },
+          {
+            "key": "server-portv6",
+            "value": "{{gw.peer_port}}",
+            "friendly_name": "Game port (IPv6)"
+          },
+          {
+            "key": "level-name",
+            "value": "{{gw.var.world}}",
+            "friendly_name": "World name"
+          },
+          {
+            "key": "level-seed",
+            "value": "",
+            "friendly_name": "Seed of a new world"
+          },
+          {
+            "key": "gamemode",
+            "value": "{{gw.var.gamemode}}",
+            "friendly_name": "Game mode"
+          },
+          {
+            "key": "difficulty",
+            "value": "{{gw.var.difficulty}}",
+            "friendly_name": "Difficulty"
+          },
+          {
+            "key": "allow-list",
+            "value": "false",
+            "friendly_name": "Only players on the allow list"
+          },
+          {
+            "key": "online-mode",
+            "value": "true",
+            "friendly_name": "Require Xbox Live sign-in"
+          },
+          {
+            "key": "enable-lan-visibility",
+            "value": "false",
+            "friendly_name": "Announce on the LAN"
+          }
+        ]
+      },
+      {
+        "key": "allowlist",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "allowlist.json",
+        "path_linux": "allowlist.json"
+      },
+      {
+        "key": "permissions",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "permissions.json",
+        "path_linux": "permissions.json"
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "worlds",
+        "path_linux": "worlds"
+      },
+      {
+        "key": "backup-worlds",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "worlds",
+        "path_linux": "worlds"
+      },
+      {
+        "key": "backup-properties",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties"
+      },
+      {
+        "key": "backup-allowlist",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "allowlist.json",
+        "path_linux": "allowlist.json"
+      },
+      {
+        "key": "backup-permissions",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "permissions.json",
+        "path_linux": "permissions.json"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "bedrock_server.exe"
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "bedrock_server",
+        "env": {
+          "LD_LIBRARY_PATH": "."
+        }
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "stop",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 10
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "Bedrock level",
+        "help": "Folder below worlds. Another name loads or creates another world"
+      },
+      "gamemode": {
+        "label": "Game mode",
+        "default": "survival",
+        "choices": [
+          "survival",
+          "creative",
+          "adventure"
+        ]
+      },
+      "difficulty": {
+        "label": "Difficulty",
+        "default": "easy",
+        "choices": [
+          "peaceful",
+          "easy",
+          "normal",
+          "hard"
+        ]
+      }
+    }
+  }
+}

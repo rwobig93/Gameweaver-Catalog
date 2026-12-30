@@ -11,8 +11,6 @@ A game with a dedicated server on Steam can still be installed with an empty pro
 | The Isle | The server needs Epic Online Services client credentials that hosts copy from each other, and the project has none to give | Credentials that each host can get |
 | Space Engineers | No documented way to create a world without the Windows program window, and the join password is a salted hash | A documented way to do both |
 | Stormworks | No developer documentation. Sources disagree on the program and on the install without an account | A source that settles both |
-| Don't Starve Together | Waits until Gameweaver can stop each process of a server on its own | That feature in Gameweaver |
-| s&box | Waits until Gameweaver provides the Steam client library to the game account | That feature in Gameweaver |
 | Squad | The official pages could not be read. Settings are known from one community sample only | Official settings that can be read |
 | SCUM | No developer documentation found. Sources disagree on ports and the save folder | A source for ports and the save folder |
 | Core Keeper | No developer documentation reachable. Unknown how the start script takes arguments, and saves may land outside the server folder | A test of the start script and the save folder |

@@ -1,0 +1,97 @@
+{
+  "id": "sbox",
+  "game": {
+    "slug": "sbox",
+    "name": "s&box",
+    "description": "s&box dedicated server from Facepunch, for Linux hosts. Steam installs it without an account.",
+    "supports_windows": false,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/590830/",
+    "developers": [
+      "Facepunch Studios"
+    ],
+    "publishers": [
+      "Facepunch Studios"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie",
+      "Racing",
+      "Simulation",
+      "Sports",
+      "Strategy",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 590830,
+  "steam_server_app_id": 1892930,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "launch": [
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "sbox-server",
+        "args": [
+          "+game",
+          "{{gw.var.game}}",
+          "{{gw.var.map}}",
+          "+hostname",
+          "{{gw.server_name}}",
+          "+port",
+          "{{gw.game_port}}",
+          "+net_query_port",
+          "{{gw.query_port}}"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "+net_game_server_token",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "game": {
+        "label": "Game package",
+        "default": "facepunch.sandbox"
+      },
+      "map": {
+        "label": "Map package",
+        "default": "facepunch.flatgrass"
+      }
+    },
+    "values": {
+      "game_token": {
+        "help": "Optional Steam game server login token for app id 590830. It keeps the Steam ID of the server across restarts",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
+    },
+    "steam_client": true
+  }
+}

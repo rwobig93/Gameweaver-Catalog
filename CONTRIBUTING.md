@@ -14,8 +14,9 @@ Changes go through merge requests in the [GitLab project](https://gitlab.wobig.t
 
 1. Make a branch from `main`
 2. Change or add the game as described in [docs/entries.md](docs/entries.md)
-3. Run the checks, and [try the entry](docs/testing.md#try-your-own-change) if you can
-4. Commit and open a merge request into `main`
+3. Run `node scripts/update-games-table.mjs`, which writes the table of games in the README
+4. Run the checks, and [try the entry](docs/testing.md#try-your-own-change) if you can
+5. Commit and open a merge request into `main`
 
 Entries reach servers without an admin looking at them, and an entry decides which program runs on a host. So say in the merge request where each value comes from, and keep one game per merge request. See [review an entry](docs/review.md)
 

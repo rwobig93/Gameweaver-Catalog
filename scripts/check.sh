@@ -26,6 +26,7 @@ main() {
     node scripts/ci/check-structure.mjs || failed=1
     node scripts/ci/lint-json.mjs || failed=1
     node scripts/ci/lint-text.mjs || failed=1
+    node scripts/update-games-table.mjs --check || failed=1
     bash scripts/ci/check-spelling.sh || failed=1
     bash scripts/ci/check-environment-scope.sh || failed=1
     bash scripts/ci/pin-images.sh check || failed=1

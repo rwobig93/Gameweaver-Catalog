@@ -40,4 +40,4 @@ Add a line to `tested` only when you ran exactly this entry. `os` is `linux` or 
 }
 ```
 
-The values above are an example, not a real test
+The values above are an example, not a real test. Then run `node scripts/update-games-table.mjs`, so the table of games in the [README](../README.md#games) shows it

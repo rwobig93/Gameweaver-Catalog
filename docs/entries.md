@@ -42,11 +42,12 @@ A game that is not on Steam also needs to say where its files come from. [games/
 2. Fill in `game.json`. Leave out `steam_app_id` and `steam_server_app_id` for a game that is not on Steam
 3. Write the README and link every source. Say which values are a guess
 4. Leave `tested` as an empty list, unless you ran exactly this entry
-5. Add the game to the table in the [README](../README.md#status)
+5. Run `node scripts/update-games-table.mjs`, which writes the table of games in the [README](../README.md#games)
 6. Put the file in the right form, then run the checks
 
 ```bash
 node scripts/ci/lint-json.mjs --write
+node scripts/update-games-table.mjs
 bash scripts/check.sh
 ```
 

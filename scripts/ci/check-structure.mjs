@@ -30,6 +30,7 @@ const LAYOUT = [
 	[/^docs\/[a-z0-9-]+\.md$/, 128 * KIB],
 	[/^\.gitlab\/(image-pins\.env|ci\/[a-z-]+\.yml|merge_request_templates\/[A-Za-z]+\.md)$/, 64 * KIB],
 	[/^\.github\/PULL_REQUEST_TEMPLATE\.md$/, 16 * KIB],
+	[/^\.github\/ISSUE_TEMPLATE\/config\.yml$/, 16 * KIB],
 	[/^scripts\/([a-z-]+\/)*[a-z0-9-]+\.(sh|mjs)$/, 128 * KIB],
 ];
 const MAX_FILES = 10_000;

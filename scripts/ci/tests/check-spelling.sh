@@ -32,6 +32,7 @@ put scripts/camel.mjs "percentRemaining + splitResult + inspectResult"
 put games/x/game.json '    "name": "Colour Defence",'
 put steam/servers.json '    { "app_id": 1, "name": "Armour Harbour" }'
 put keys/x.pub "RWcolour"
+put README.md "| Colour Defence | [games/x](games/x/README.md) | No | Linux |"
 put ignored.txt "the colour"
 check "accepts US English and the exceptions" spelling
 
@@ -46,6 +47,8 @@ put docs/colours.md "a"
 # The exceptions hold only for their path and their text
 put games/x/game.json '    "description": "Pick a colour",'
 put games/x/README.md "Colour Defence"
+put README.md "Pick a colour
+| Colour Defence | [games/x](games/x/README.md) | No | Linux |"
 check "refuses British spellings" not spelling
 reported 'docs/british.md:2: "catalogue" is British, use the US form (catalog)'
 reported 'scripts/names.mjs:1: "normalise"'
@@ -58,6 +61,7 @@ reported 'docs/several.md:1: "enrolm"'
 reported 'docs/colours.md (file name): "colour"'
 reported 'games/x/game.json:1: "colour"'
 reported 'games/x/README.md:1: "colour"'
-check "reports nothing twice and nothing else" test "$(grep 'is British' "$T/out.log" | sort -u | wc -l)" = 12
+reported 'README.md:1: "colour"'
+check "reports nothing twice and nothing else" test "$(grep 'is British' "$T/out.log" | sort -u | wc -l)" = 13
 
 finish "check-spelling"

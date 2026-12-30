@@ -100,6 +100,7 @@ ALLOW="$(
 # Names of games and studios as their owners write them
 ^steam/(servers|overrides)\.json$ .*
 ^games/[^/]+/game\.json$ "(name|slug)": ".*"
+^README\.md$ ^\| .* \| \[games/
 # License texts
 ^LICENSE$ .*
 # Keys: base64 can spell anything

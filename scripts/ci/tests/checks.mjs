@@ -1,10 +1,11 @@
-// Tests of the format checks: check-structure.mjs, lint-json.mjs, lint-text.mjs and check-upstream.mjs.
+// Tests of the format checks: check-structure.mjs, lint-json.mjs, lint-text.mjs and check-upstream.mjs,
+// and of update-games-table.mjs.
 // Each case changes one thing in a small valid repository. No network.
 //
 // Usage: node --test scripts/ci/tests/checks.mjs
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, test } from "node:test";
@@ -89,6 +90,13 @@ test("structure: only files of the layout", () => {
 	refuses("check-structure.mjs", /belongs on the branch stable only/, { "index.json": "{}\n" });
 	refuses("check-structure.mjs", /catalog\.json: is missing/, { "catalog.json": null });
 	accepts("check-structure.mjs", { "schemas/game.schema.json": "{}\n", "scripts/ci/a.sh": "x\n", "keys/README.md": "x\n" });
+});
+
+test("structure: of the issue templates for GitHub only config.yml", () => {
+	accepts("check-structure.mjs", { ".github/ISSUE_TEMPLATE/config.yml": "blank_issues_enabled: false\n" });
+	for (const path of [".github/ISSUE_TEMPLATE/bug.yml", ".github/ISSUE_TEMPLATE/bug.md", ".github/ISSUE_TEMPLATE/sub/config.yml", ".github/config.yml"]) {
+		refuses("check-structure.mjs", /is not part of the layout/, { [path]: "x\n" });
+	}
 });
 
 test("structure: text files only", () => {
@@ -210,4 +218,72 @@ test("upstream: names what is gone", async () => {
 	assert.match(await check("html"), /no longer answers with JSON/);
 	assert.match(await check("gone"), /HTTP 404/);
 	assert.match(await check("ok", "$.latest.release", ["example.test"]), /not one of allowed_download_hosts/);
+});
+
+const TABLE = "../update-games-table.mjs";
+const MARKED = "# Catalog\n\n<!-- games:start -->\nold\n<!-- games:end -->\n\nAfter\n";
+
+/** Files of one entry with the given name and further fields. */
+function game(slug, name, info = {}, tested = []) {
+	return {
+		[`games/${slug}/game.json`]: `${JSON.stringify({ id: slug, game: { slug, name, ...info }, tested }, null, 2)}\n`,
+		[`games/${slug}/README.md`]: FILES["games/alpha/README.md"],
+	};
+}
+
+/** Writes the table and returns the repository and its README. */
+function table(changes) {
+	const root = repository({ "README.md": MARKED, ...changes });
+	const { status, output } = run(TABLE, root);
+	assert.equal(status, 0, output);
+	return { root, readme: readFileSync(join(root, "README.md"), "utf8") };
+}
+
+test("games table: written from the entries, sorted by name", () => {
+	const tested = [{ game_version: "1.0", os: "linux", date: "2027-01-15" }];
+	const { root, readme } = table({
+		...game("alpha", "Zulu", { supports_linux: true, supports_windows: false }),
+		...game("beta", "echo", { supports_linux: true, supports_windows: true }, tested),
+		...game("gamma", "Delta", { supports_windows: true }),
+	});
+	const rows = [
+		"| Game | Folder | Tested on a real server | Host systems |",
+		"| --- | --- | --- | --- |",
+		"| Delta | [games/gamma](games/gamma/README.md) | No | Windows |",
+		"| echo | [games/beta](games/beta/README.md) | Yes | Linux, Windows |",
+		"| Zulu | [games/alpha](games/alpha/README.md) | No | Linux |",
+	];
+	assert.equal(readme, MARKED.replace("old", `\n${rows.join("\n")}\n`));
+	assert.equal(run(TABLE, root, "--check").status, 0);
+});
+
+test("games table: --check names the command and writes nothing", () => {
+	const root = repository({ "README.md": MARKED });
+	const { status, output } = run(TABLE, root, "--check");
+	assert.equal(status, 1, output);
+	assert.match(output, /not current; run node scripts\/update-games-table\.mjs/);
+	assert.equal(readFileSync(join(root, "README.md"), "utf8"), MARKED);
+});
+
+test("games table: a name cannot add cells, links, HTML or lines", () => {
+	const name = "A | B [x](javascript:alert(1)) <img src=x> <!-- games:end --> `c\n# D";
+	const { root, readme } = table(game("alpha", name));
+	const row = readme.split("\n").find((line) => line.includes("[games/alpha]"));
+	assert.ok(row.startsWith("| A \\| B \\[x\\]\\(javascript\\:alert\\(1\\)\\) \\<img src\\=x\\> \\<\\!\\-\\- games\\:end \\-\\-\\> \\`c \\# D | "), row);
+	assert.equal(row.replace(/\\./g, "").split("|").length, 6, row);
+	for (const script of ["check-structure.mjs", "lint-text.mjs"]) {
+		const { status, output } = run(script, root);
+		assert.equal(status, 0, output);
+	}
+	assert.equal(run(TABLE, root, "--check").status, 0);
+});
+
+test("games table: what cannot be used is refused", () => {
+	const markers = /needs the line <!-- games:start -->/;
+	for (const readme of ["# C\n", "# C\n\n<!-- games:end -->\n<!-- games:start -->\n", `${MARKED}<!-- games:end -->\n`]) {
+		refuses(TABLE, markers, { "README.md": readme });
+	}
+	refuses(TABLE, /game\.name is missing/, { "README.md": MARKED, ...game("alpha", " ") });
+	refuses(TABLE, /is not JSON/, { "README.md": MARKED, "games/alpha/game.json": "{\n" });
+	refuses(TABLE, /not a slug/, { "README.md": MARKED, "games/alpha/game.json": null, ...game("a)b", "A") });
 });

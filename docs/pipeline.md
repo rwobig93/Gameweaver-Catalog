@@ -6,7 +6,7 @@ For maintainers
 
 | Job | Merge request | `main` | Weekly schedule | What it does |
 | --- | --- | --- | --- | --- |
-| `lint:structure`, `lint:format`, `lint:ci-config` | yes | yes | yes | Files, JSON, Markdown, YAML, US English, pinned images, and which jobs may hold secrets |
+| `lint:structure`, `lint:format`, `lint:ci-config` | yes | yes | yes | Files, JSON, Markdown, YAML, the table of games, US English, pinned images, and which jobs may hold secrets |
 | `lint:commits` | yes | | | Commit subjects and the title |
 | `test:scripts` | yes | yes | yes | The scripts, with stubs and throwaway keys |
 | `compat:release`, `compat:develop` | yes | yes | yes | Checks the entries with Gameweaver |
@@ -60,6 +60,10 @@ It only reads. With `--apply` it changes what differs, except the variables
 `main` and `stable` are pushed to GitHub without force, and no tags. The job fails when GitHub has a commit that GitLab lacks: find out who pushed it, then reset the branch on GitHub by hand. When GitHub is ahead with commits of GitLab, a newer pipeline was faster and nothing happens
 
 A folder `.github/workflows` is refused, because a workflow would run on GitHub with access to the mirror. If the token expired, set a new one in the variable and run the job again
+
+## Issues
+
+Issues are opened in the [Gameweaver repository](https://github.com/rwobig93/Gameweaver/issues/new/choose) only, so there is one place to look. `.github/ISSUE_TEMPLATE/config.yml` turns blank issues off on the GitHub copy of the catalog and links there. It is the only file the layout allows in that folder
 
 ## Repair stable
 

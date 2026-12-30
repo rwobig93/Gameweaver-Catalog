@@ -10,10 +10,14 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 
 ## Games
 
-| Game | Folder |
-| --- | --- |
-| Minecraft Java Edition | [games/minecraft-java](games/minecraft-java/README.md) |
-| Valheim | [games/valheim](games/valheim/README.md) |
+<!-- games:start -->
+
+| Game | Folder | Tested on a real server | Host systems |
+| --- | --- | --- | --- |
+| Minecraft Java Edition | [games/minecraft-java](games/minecraft-java/README.md) | No | Linux, Windows |
+| Valheim | [games/valheim](games/valheim/README.md) | No | Linux, Windows |
+
+<!-- games:end -->
 
 ## How your server uses it
 
@@ -25,7 +29,7 @@ You need an account on [GitLab](https://gitlab.wobig.tech/applications/gameweave
 
 1. Make a branch from `main` and copy the folder of a similar game to `games/<name>`
 2. Fill in `game.json`, and list your sources and the known limits in `README.md`: see [write an entry](docs/entries.md)
-3. Add the game to the [table above](#games)
+3. Run `node scripts/update-games-table.mjs`, which adds the game to the [table above](#games)
 4. Run `bash scripts/check.sh`, and [try the entry](docs/testing.md#try-your-own-change) if you can
 5. Commit and open a merge request into `main`: see [CONTRIBUTING.md](CONTRIBUTING.md)
 

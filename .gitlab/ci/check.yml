@@ -12,6 +12,7 @@ lint:format:
   script:
     - node scripts/ci/lint-json.mjs
     - node scripts/ci/lint-text.mjs
+    - node scripts/update-games-table.mjs --check
     - bash scripts/ci/check-spelling.sh
 
 lint:ci-config:

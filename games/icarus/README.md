@@ -9,7 +9,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Settings, saves and logs are in the folder `userdata` of the server
 - Two UDP ports: game and query
 - Join password, admin password and player limit (1 to 8) go into `ServerSettings.ini`
-- The join password and the admin password are generated unless you set them. Read them on the **Config** tab of the server
+- The join password and the admin password are generated unless you set them. Choose **Show** next to them on the **Config** tab to read them
 - Players create or load a prospect from the game. The server resumes the last one by default
 
 ## Sources
@@ -25,7 +25,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The server starts only with an admin password. Without one every player could take admin rights with `/AdminLogin`, and admins can delete prospects
 - The server starts only with a join password, because it is shown in the server list and no setting to hide it is documented. Without a password any stranger could join
 - A server name with spaces may arrive cut short. This is inferred from how Unreal games read arguments
-- RocketWerkz limits the server name to 64 characters
+- RocketWerkz limits the server name to 64 characters. Gameweaver refuses a longer one
 - It is inferred that a server folder with spaces in its path breaks `-UserDir`, and the saves then lie outside the server folder
 - RocketWerkz documents `Saved` below the `-UserDir` folder. That the prospects are below `userdata/Saved/PlayerData` follows from it; check that your first backup holds them
 - How to stop the server safely is not documented. Gameweaver sends Ctrl+Break, and nobody has checked that the prospect is saved then

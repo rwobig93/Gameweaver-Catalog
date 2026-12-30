@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The map is The Island (`TheIsland_WP`). Change it with the value **Map** of a profile
+- The map is The Island (`TheIsland_WP`). Change it with **Map** under **Game options**
 - Server name, join password and admin password are written to `GameUserSettings.ini`
 - No join password unless you set one
 - The player limit is 70 unless you set one, and is passed as `-WinLiveMaxPlayers`

@@ -7,7 +7,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 ## Defaults
 
 - Windows only
-- The server starts on `c1m1_hotel`. Change it with the value **Map** of a profile
+- The server starts on `c1m1_hotel`. Change it with **Map** under **Game options**
 - Optional [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 550): enter it for the server and Gameweaver passes `+sv_setsteamaccount`. Without one the argument is left out
 - The server name and password are written to `left4dead2/cfg/gameweaver.cfg` on every change. It runs your `left4dead2/cfg/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`
 - No password unless you set one

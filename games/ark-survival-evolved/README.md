@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The map is The Island (`TheIsland`). Change it with the value **Map** of a profile
+- The map is The Island (`TheIsland`). Change it with **Map** under **Game options**
 - Server name, join password, admin password and player limit are written to `GameUserSettings.ini`. The player limit is 70 unless you set one
 - On Linux, Gameweaver stops the server with `SIGINT`
 - No join password unless you set one

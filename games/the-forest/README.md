@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Before the first start
 
-1. After you create the server, open its configuration and set **Local IP address of the host** under **Game options** to the address of the host in your network. Then start or restart it. The guide says it must be set
+1. Enter the address of the host in your network as **Local IP address of the host** when you create the server. The guide says it must be set. You can change it later under **Game options**
 
 The profile adds the game port to that address, as the sample file of the guide does
 

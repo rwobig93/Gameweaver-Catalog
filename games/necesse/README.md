@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- World `world`; change it with the value **World name** of a profile
+- World `world`; change it with **World name** under **Game options**
 - No password unless you set one
 - The player limit is left to the server settings unless you set one
 - `-localdir` keeps settings, logs and worlds in the folder of the server, so backups hold `saves` and `cfg/server.cfg`

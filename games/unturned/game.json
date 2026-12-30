@@ -72,6 +72,12 @@
             "path": "line:6",
             "value": "Mode {{gw.var.difficulty}}",
             "friendly_name": "Difficulty (Mode: Easy, Normal or Hard)"
+          },
+          {
+            "path": "line:7",
+            "value": "GSLT {{gw.game_token}}",
+            "friendly_name": "Steam login token (GSLT)",
+            "omit_when_empty": true
           }
         ]
       }
@@ -144,6 +150,21 @@
     "values": {
       "max_players": {
         "default": 8
+      },
+      "server_name": {
+        "rule": {
+          "max_length": 50,
+          "without": "/"
+        }
+      },
+      "password": {
+        "rule": {
+          "without": "/"
+        }
+      },
+      "game_token": {
+        "help": "Steam game server login token for app id 304930. An internet server needs one, a LAN server does not",
+        "url": "https://steamcommunity.com/dev/managegameservers"
       }
     },
     "variables": {

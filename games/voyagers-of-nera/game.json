@@ -124,11 +124,20 @@
     "values": {
       "password": {
         "required": true,
-        "generate": true
+        "generate": true,
+        "rule": {
+          "letters_digits_and": ""
+        }
       },
       "max_players": {
         "default": 10,
         "help": "The developer names 1 to 10"
+      },
+      "server_name": {
+        "rule": {
+          "max_length": 30,
+          "letters_digits_and": ""
+        }
       }
     }
   }

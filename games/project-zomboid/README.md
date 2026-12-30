@@ -9,7 +9,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The server is called `servertest` (`-servername`); its data is in the folder `Zomboid` of the server
 - Two UDP ports: the game port and the one after it
 - Not listed in the public server browser, and UPnP is off
-- The admin account is `admin`. Its password is generated unless you set one. Read it on the **Config** tab of the server
+- The admin account is `admin`. Its password is generated unless you set one. Choose **Show** next to it on the **Config** tab to read it
 - Backups hold the worlds, the player database and the server settings files
 
 ## Sources

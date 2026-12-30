@@ -3,7 +3,7 @@
   "game": {
     "slug": "astroneer",
     "name": "ASTRONEER",
-    "description": "ASTRONEER dedicated server from System Era, for Windows hosts. Set the public IP address of your host in the game options of the server, or players cannot find it.",
+    "description": "ASTRONEER dedicated server from System Era, for Windows hosts. Gameweaver asks for the public IP address of your host, without which players cannot find the server.",
     "supports_windows": true,
     "supports_linux": false,
     "store_url": "https://store.steampowered.com/app/361420/",
@@ -143,8 +143,9 @@
     "variables": {
       "public_ip": {
         "label": "Public IP address",
-        "default": "0.0.0.0",
-        "help": "The address players connect to. Set the public IPv4 address of your host"
+        "required": true,
+        "help": "The public IPv4 address of your host. Players connect to it",
+        "url": "https://blog.astroneer.space/p/astroneer-dedicated-server-details/"
       }
     }
   }

@@ -162,6 +162,7 @@
         "help": "Steam game server login token for app id 730. Make one for each server",
         "url": "https://steamcommunity.com/dev/managegameservers"
       }
-    }
+    },
+    "steam_client": true
   }
 }

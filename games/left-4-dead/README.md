@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The server starts on `l4d_hospital01_apartment`. Change it with the value **Map** of a profile
+- The server starts on `l4d_hospital01_apartment`. Change it with **Map** under **Game options**
 - A join password is made for you, because no source names a way to hide the server from the list and still let players join over the internet
 - The server name and password are written to `left4dead/cfg/gameweaver.cfg` on every change. It runs your `left4dead/cfg/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`
 - One UDP port for players and the status query

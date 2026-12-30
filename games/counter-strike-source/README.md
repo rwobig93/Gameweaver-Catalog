@@ -6,12 +6,13 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The server starts on `de_dust2`; change it with the value **Map** of a profile
+- The server starts on `de_dust2`; change it with **Map** under **Game options**
 - Optional [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 240): enter it for the server and Gameweaver passes `+sv_setsteamaccount`. Without one the argument is left out
 - The server name and password are written to `cstrike/cfg/gameweaver.cfg` on every change. It runs your `cstrike/cfg/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`
 - The server can be listed publicly, so Gameweaver generates a join password unless you set one
 - One UDP port for players and the status query
 - The profile sets no RCON password, so RCON stays off unless your `server.cfg` sets one
+- On Linux, Gameweaver puts a copy of `steamclient.so` of SteamCMD into `.steam` below the server folder
 
 ## Sources
 
@@ -21,6 +22,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Start line, config folder, port and token app id: [ZAP-Hosting guide](https://zap-hosting.com/guides/docs/dedicated-linux-css)
 - `srcds.exe` on Windows: [Windows dedicated server](https://wiki.teamfortress.com/wiki/Windows_dedicated_server) of Team Fortress 2, a game on the same engine
 - App ids and systems: [app info of 232330](https://api.steamcmd.net/v1/info/232330), [store page](https://store.steampowered.com/app/240/)
+- `steamclient.so` in `.steam` on Linux: [LinuxGSM SteamCMD fix](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/modules/fix_steamcmd.sh)
 
 ## Known limits
 
@@ -29,7 +31,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The Windows program `srcds.exe` is inferred from the Team Fortress 2 server
 - `-norestart` keeps `srcds_run` from starting the server again by itself. It is taken from the Team Fortress 2 defaults of LinuxGSM
 - The server is stopped by writing `quit` to its console, as LinuxGSM does. On Windows `srcds.exe` may not read it; Gameweaver then ends the process after 30 seconds
-- On Linux the server needs 32-bit libraries, and may need `steamclient.so` in `.steam` below its home folder, which is the server folder. Use a copy, not a link: Gameweaver removes links on each install and update
+- On Linux the server needs 32-bit libraries
 - The login token is an argument, so accounts on the host that may list processes can read it
 - Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - A map name may only have letters, digits, spaces, `_`, `-` and `.`

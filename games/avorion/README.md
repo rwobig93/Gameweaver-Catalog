@@ -12,7 +12,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Game port (27000 by default, TCP and UDP), query port and Steam master port (LinuxGSM uses 27020 and 27021)
 - The player limit is left to the game (10) unless you set one
 - RCON stays off, as long as `rconPassword` is empty
-- Gameweaver writes `/save` before a backup
+- Gameweaver writes `/save` before a backup, and `/save` and then `/stop` to stop the server
 - **Open UDP 27003 yourself** when players join over the internet. It is a fixed port of the game that the profile cannot list
 
 ## Sources
@@ -27,7 +27,6 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 ## Known limits
 
 - The community wiki of Avorion refused automated access, so no value is confirmed by Boxelware
-- **Save before you stop.** Gameweaver writes only `/stop` when it stops the server. Guides say to type `/save` first, and whether `/stop` saves by itself is not confirmed. Progress since the last autosave (every 300 seconds by default) can be lost
 - The Windows program name comes from community guides, not from Steam, whose app info names `bin/ServerRunner`
 - Sources disagree on whether `--listed` takes a value. Check that the server is not listed
 - What the server does when `server.ini` only holds the password, as on a first start, is unknown. Check after the first start that the password is asked for

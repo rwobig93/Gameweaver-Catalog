@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Before the first start
 
-1. Enter your Player ID as the game token of the server. Copy it from the bottom of the Settings menu in the game. It is not a secret token, but the server does not start without it
+1. Enter your **Player ID** when you create the server. Copy it from the bottom of the Settings menu in the game. It is not a secret, and you can change it later under **Game options**
 
 ## Defaults
 
@@ -29,4 +29,5 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - No source of Jagex says how to stop the server. This profile sends the default signal
 - Players find the server by the exact world name. It cannot be hidden
 - The community wiki says that **Name of a new world** must match the name of the save file when you load an existing world. Jagex says that the newest save is loaded
+- The developer does not describe the form of the Player ID. Gameweaver takes up to 64 letters, digits, spaces, `_`, `-` and `.`
 - The server is not asked for its status

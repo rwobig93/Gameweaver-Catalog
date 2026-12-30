@@ -23,7 +23,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - The developer does not say how to stop the server. It gets the default signal, which on Windows is Ctrl+Break, and may lose progress since the last automatic save (every 5 minutes by default)
 - The developer recommends starting the server once before editing its settings. This profile writes the name, password and players before the first start, and no source says whether the game keeps them then. Check after the first start
-- The developer says names and passwords may only have letters and digits, and names at most 30 characters. Gameweaver does not check the name
+- The developer says names and passwords may only have letters and digits, and names at most 30 characters. Gameweaver refuses other text when you set it, spaces included
 - Some players needed the ports over TCP as well. The profile opens them over UDP only
 - The server uses Epic Online Services and needs their root certificates on the host; see the developer's guide if it fails to start
 - Steam has no status query for this server; it counts as started once the game port is bound

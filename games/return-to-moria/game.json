@@ -21,6 +21,10 @@
   },
   "steam_app_id": 2933130,
   "steam_server_app_id": 3349480,
+  "eula": {
+    "url": "https://store.steampowered.com/eula/3349480_eula_0",
+    "placeholder": "eula_accepted"
+  },
   "tested": [],
   "definition": {
     "schema_version": 1,

@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The world is called `Dedicated`; change it with the value **World name** of a profile. Worlds and the admin, ban and permitted lists are in the folder `saves` of the server
+- The world is called `Dedicated`; change it with **World name** under **Game options**. Worlds and the admin, ban and permitted lists are in the folder `saves` of the server
 - The password argument is left out while no password is set
 - On Linux, Gameweaver stops the server with `SIGINT`, which is what Ctrl+C sends
 - The server uses two UDP ports: the game port and the one after it, where Steam asks for the status

@@ -137,7 +137,11 @@
     "stop": {
       "method": "stdin",
       "command": "/stop",
-      "graceful_timeout_secs": 120
+      "graceful_timeout_secs": 120,
+      "before": [
+        "/save"
+      ],
+      "wait_secs": 5
     },
     "readiness": {
       "checks": [

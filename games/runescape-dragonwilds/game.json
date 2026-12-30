@@ -36,7 +36,7 @@
           {
             "category": "/Script/Dominion.DedicatedServerSettings",
             "key": "OwnerId",
-            "value": "{{gw.game_token}}",
+            "value": "{{gw.var.player_id}}",
             "friendly_name": "Owner ID (your Player ID)"
           },
           {
@@ -144,11 +144,6 @@
       "admin_password": {
         "required": true,
         "generate": true
-      },
-      "game_token": {
-        "required": true,
-        "help": "Your Player ID, not a secret token. Copy it from the bottom of the Settings menu in the game. The server does not start without it.",
-        "url": "https://dragonwilds.runescape.com/news/how-to-dedicated-servers"
       }
     },
     "variables": {
@@ -156,6 +151,12 @@
         "label": "Name of a new world",
         "default": "Gameweaver",
         "help": "Used only while there is no saved world"
+      },
+      "player_id": {
+        "label": "Player ID",
+        "required": true,
+        "help": "Your own Player ID. Copy it from the bottom of the Settings menu in the game. It is not a secret",
+        "url": "https://dragonwilds.runescape.com/news/how-to-dedicated-servers"
       }
     }
   }

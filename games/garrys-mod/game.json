@@ -113,6 +113,16 @@
             "enabled": true,
             "friendly_name": "Sign in with your Steam login token",
             "omit_when_empty": true
+          },
+          {
+            "key": "workshop-collection",
+            "args": [
+              "+host_workshop_collection",
+              "{{gw.var.workshop_collection}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Load a Workshop collection",
+            "omit_when_empty": true
           }
         ]
       },
@@ -154,6 +164,16 @@
             ],
             "enabled": true,
             "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          },
+          {
+            "key": "workshop-collection",
+            "args": [
+              "+host_workshop_collection",
+              "{{gw.var.workshop_collection}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Load a Workshop collection",
             "omit_when_empty": true
           }
         ]
@@ -203,6 +223,12 @@
       "gamemode": {
         "label": "Gamemode",
         "default": "sandbox"
+      },
+      "workshop_collection": {
+        "label": "Workshop collection",
+        "optional": true,
+        "help": "Number of a public or unlisted collection. Leave empty for none",
+        "url": "https://wiki.facepunch.com/gmod/Workshop_for_Dedicated_Servers"
       }
     },
     "values": {
@@ -210,6 +236,7 @@
         "help": "Steam game server login token for app id 4000. Make one for each server",
         "url": "https://steamcommunity.com/dev/managegameservers"
       }
-    }
+    },
+    "steam_client": true
   }
 }

@@ -245,7 +245,10 @@
     "values": {
       "password": {
         "required": true,
-        "generate": true
+        "generate": true,
+        "rule": {
+          "max_length": 63
+        }
       },
       "max_players": {
         "default": 8
@@ -253,6 +256,11 @@
       "game_token": {
         "help": "Optional. Keeps the same search ID. Create a token for the game app ID 270880; your account must own the game.",
         "url": "https://steamcommunity.com/dev/managegameservers"
+      },
+      "server_name": {
+        "rule": {
+          "max_length": 63
+        }
       }
     },
     "variables": {

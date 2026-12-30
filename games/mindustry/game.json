@@ -76,7 +76,10 @@
     "stop": {
       "method": "stdin",
       "command": "exit",
-      "graceful_timeout_secs": 30
+      "graceful_timeout_secs": 30,
+      "before": [
+        "save gameweaver"
+      ]
     },
     "readiness": {
       "checks": [

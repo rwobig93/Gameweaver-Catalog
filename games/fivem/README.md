@@ -13,7 +13,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Installs only after you accept the [Cfx.re terms](https://fivem.net/terms) in Gameweaver. The answer is noted in `license-acceptance.txt`, which the server does not read
+- Installs only after you accept the [Cfx.re terms](https://fivem.net/terms) in Gameweaver
 - 48 players, private in the server browser (`sv_master1 ""`), Script Hook off, OneSync on, RCon off
 - TCP and UDP on the game port (30120)
 - txAdmin, the web panel, is not started

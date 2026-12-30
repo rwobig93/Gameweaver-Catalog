@@ -1,5 +1,26 @@
 {
   "$defs": {
+    "ArchiveFolder": {
+      "additionalProperties": false,
+      "description": "A folder inside an archive per operating system. Its content goes into the install dir,\nwhat lies outside of it is not installed. The part `*` stands for the only folder at its\nplace, for names that change with the version: `*/Linux`.",
+      "properties": {
+        "linux": {
+          "description": "The folder on Linux hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "windows": {
+          "description": "The folder on Windows hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "BackupSpec": {
       "additionalProperties": false,
       "description": "What a backup includes. Without a spec (or with an empty `include`), every save, backup\nand config resource of the definition is included.",
@@ -76,6 +97,10 @@
           "description": "Key inside the section or path.",
           "type": "string"
         },
+        "omit_when_empty": {
+          "description": "Keep the item out of the file while a password or limit in its value is unset or empty.\nINI and JSON only.",
+          "type": "boolean"
+        },
         "path": {
           "description": "Format-specific locator (XML path, JSON Pointer, raw line).",
           "type": "string"
@@ -149,6 +174,17 @@
       "additionalProperties": false,
       "description": "A complete game definition: the game default layer.",
       "properties": {
+        "archive_folder": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArchiveFolder"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which folder of an archive of a manual game holds the server files; without it the\nwhole archive is installed."
+        },
         "backup": {
           "anyOf": [
             {
@@ -185,6 +221,17 @@
             "ports": []
           },
           "description": "Ports the server needs."
+        },
+        "profile_folder": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PerSystem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Folder inside the install dir that every launch step gets as the profile of its user, for\ngames that keep saves or settings there: `%USERPROFILE%` with `AppData` on Windows,\n`$HOME` on Linux. Without it a game on Windows has no profile variables and `$HOME` is\nthe install dir."
         },
         "query": {
           "anyOf": [
@@ -231,6 +278,21 @@
           "minimum": 0,
           "type": "integer"
         },
+        "steam_branch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PerSystem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Public Steam branch that servers are installed from, for games whose dedicated server is\nnot on the default branch. The server names it with each install and update; a host never\nsees it in its definition."
+        },
+        "steam_client": {
+          "description": "The game loads the Steam client library from the home folder of its user on Linux, so\nWoven keeps a copy there. Only for Steam games.",
+          "type": "boolean"
+        },
         "stop": {
           "$ref": "#/$defs/StopSpec",
           "default": {
@@ -238,6 +300,20 @@
             "method": "signal"
           },
           "description": "How a running server is stopped."
+        },
+        "values": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ValueSpec"
+          },
+          "description": "What the game needs of the values of a server, by placeholder name.",
+          "type": "object"
+        },
+        "variables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Variable"
+          },
+          "description": "Values the user chooses, by name; templates use them as `{{gw.var.<name>}}`.",
+          "type": "object"
         }
       },
       "required": [
@@ -365,10 +441,10 @@
     },
     "Eula": {
       "additionalProperties": false,
-      "description": "A license agreement a user must accept explicitly; it is never accepted automatically.",
+      "description": "A license agreement a user must accept explicitly for each server, before it is installed or\nstarted; it is never accepted automatically.",
       "properties": {
         "placeholder": {
-          "description": "The definition placeholder that renders the acceptance (`true` or `false`).",
+          "description": "The definition placeholder that renders the acceptance (`true` or `false`), for a game that\nreads it from a file. The definition does not have to use it.",
           "type": "string"
         },
         "url": {
@@ -382,18 +458,46 @@
       ],
       "type": "object"
     },
-    "Follow": {
+    "FirstStart": {
       "additionalProperties": false,
-      "description": "A second request to make after the first, such as Minecraft's version manifest pointing at\none JSON document per version.",
+      "description": "When a step runs that prepares a server for its first start.",
       "properties": {
-        "url_selector": {
-          "description": "Selector on the first response giving the URL of the second. `{version}` stands for\nthe selected version, for example `$.versions[?@.id=='{version}'].url`.",
+        "creates": {
+          "description": "Relative path inside the install dir of the file the step makes. A start runs the step\nwhile the file is missing, and the game only starts once it is there.",
           "type": "string"
+        },
+        "timeout_secs": {
+          "default": 300,
+          "description": "Seconds the step may take, up to [`FirstStart::MAX_TIMEOUT_SECS`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [
-        "url_selector"
+        "creates"
       ],
+      "type": "object"
+    },
+    "Follow": {
+      "additionalProperties": false,
+      "description": "A second request to make after the first, such as Minecraft's version manifest pointing at\none JSON document per version. Exactly one of the two fields is set.",
+      "properties": {
+        "url_selector": {
+          "description": "Selector on the first response giving the URL of the second. `{version}` stands for\nthe selected version, for example `$.versions[?@.id=='{version}'].url`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url_template": {
+          "description": "The https URL of the second response with `{version}` in it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "GameInfo": {
@@ -482,12 +586,31 @@
         }
       ]
     },
+    "HashFile": {
+      "additionalProperties": false,
+      "description": "A file of the vendor that names the hash of the download: either nothing but the hash, or a\nlist with a hash and a file name per line.",
+      "properties": {
+        "url_template": {
+          "description": "Its https URL; `{version}` and the names in `values` stand for what was selected.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url_template"
+      ],
+      "type": "object"
+    },
     "Interpreter": {
       "description": "Interpreter allowlist. Woven resolves each to an absolute path; nothing else runs scripts.",
       "oneOf": [
         {
           "const": "java",
           "description": "`java -jar <executable>`; JVM options come from `interpreter_args`.",
+          "type": "string"
+        },
+        {
+          "const": "dotnet",
+          "description": "`dotnet exec <executable>`; the options that pick a runtime version come from\n`interpreter_args`.",
           "type": "string"
         },
         {
@@ -552,6 +675,10 @@
         "key": {
           "description": "Stable key that overlays use to toggle the option.",
           "type": "string"
+        },
+        "omit_when_empty": {
+          "description": "Leave the arguments out while a password or limit in them is unset or empty.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -580,7 +707,7 @@
           "type": "object"
         },
         "executable": {
-          "description": "Relative path inside the install dir: the program, or the script or jar for an interpreter.",
+          "description": "Relative path inside the install dir: the program, or what its interpreter runs.",
           "type": "string"
         },
         "extra_args": {
@@ -589,6 +716,17 @@
             "$ref": "#/$defs/Template"
           },
           "type": "array"
+        },
+        "first_start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FirstStart"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The step is no part of the running server: it makes a file the game needs and ends."
         },
         "interpreter": {
           "anyOf": [
@@ -602,7 +740,7 @@
           "description": "Allowlisted interpreter that runs `executable`."
         },
         "interpreter_args": {
-          "description": "Interpreter options before the script (JVM options for `java` only).",
+          "description": "Interpreter options before the script (`java` and `dotnet` only).",
           "items": {
             "$ref": "#/$defs/Template"
           },
@@ -644,6 +782,24 @@
           "maximum": 65535,
           "minimum": 0,
           "type": "integer"
+        },
+        "stop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StepStop"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How this step is asked to stop; `signal` to its process group when absent. Only for a step\nthat is not the primary one, which `stop` of the definition is for."
+        },
+        "working_dir": {
+          "description": "Relative path inside the install dir of the folder the process starts in; the install dir\nitself when absent.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -709,6 +865,48 @@
           "type": "string"
         }
       ]
+    },
+    "OsNames": {
+      "additionalProperties": false,
+      "description": "How the vendor names the operating systems in its downloads. A system without a name gets no\nfile.",
+      "properties": {
+        "linux": {
+          "description": "The name for Linux.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "windows": {
+          "description": "The name for Windows.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "PerSystem": {
+      "additionalProperties": false,
+      "description": "One text per operating system.",
+      "properties": {
+        "linux": {
+          "description": "For Linux hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "windows": {
+          "description": "For Windows hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
     },
     "PortOffset": {
       "additionalProperties": false,
@@ -891,6 +1089,13 @@
         "before": {
           "default": [],
           "description": "Sent in order before the archive is written.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "description": "Keys of the launch steps whose consoles get the commands; the primary step's alone when\nempty. A step of the other system is passed over.",
           "items": {
             "type": "string"
           },
@@ -1245,12 +1450,48 @@
         }
       ]
     },
+    "StepStop": {
+      "additionalProperties": false,
+      "description": "How a step that is not the primary one is asked to stop. It gets the graceful timeout of the\nserver.",
+      "properties": {
+        "before": {
+          "description": "Commands sent in order before `command`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "description": "Single-line command for `stdin`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/StopMethod",
+          "default": "signal",
+          "description": "`signal` or `stdin`. RCON belongs to the primary step."
+        },
+        "signal": {
+          "$ref": "#/$defs/StopSignal",
+          "description": "The signal of the method `signal` on Linux."
+        },
+        "wait_secs": {
+          "description": "Seconds between the last of `before` and `command`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "StopMethod": {
       "description": "How a server is asked to stop before it is killed.",
       "oneOf": [
         {
           "const": "signal",
-          "description": "SIGTERM to the process group (Linux) or `CTRL_BREAK_EVENT` (Windows).",
+          "description": "`signal` to the process group (Linux) or `CTRL_BREAK_EVENT` (Windows).",
           "type": "string"
         },
         {
@@ -1265,10 +1506,32 @@
         }
       ]
     },
+    "StopSignal": {
+      "description": "The signal that asks a process on Linux to stop.",
+      "oneOf": [
+        {
+          "const": "sigterm",
+          "description": "SIGTERM.",
+          "type": "string"
+        },
+        {
+          "const": "sigint",
+          "description": "SIGINT, which a program gets for Ctrl+C.",
+          "type": "string"
+        }
+      ]
+    },
     "StopSpec": {
       "additionalProperties": false,
       "description": "Graceful stop specification.",
       "properties": {
+        "before": {
+          "description": "Commands sent in order before `command`, over the same way.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "command": {
           "description": "Single-line command for `stdin` and `rcon`.",
           "type": [
@@ -1287,12 +1550,22 @@
           "$ref": "#/$defs/StopMethod",
           "default": "signal",
           "description": "Stop method."
+        },
+        "signal": {
+          "$ref": "#/$defs/StopSignal",
+          "description": "The signal of the methods `signal` and `rcon` on Linux."
+        },
+        "wait_secs": {
+          "description": "Seconds between the last of `before` and `command`. They count toward\n`graceful_timeout_secs`.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "type": "object"
     },
     "Template": {
-      "description": "Text with placeholders `{{gw.<name>}}`; names: server_name, password, admin_password, rcon_password, game_port, peer_port, query_port, rcon_port, max_players, install_dir, memory_min, memory_max, eula_accepted",
+      "description": "Text with placeholders `{{gw.<name>}}`, and `{{gw.var.<name>}}` for a variable of the definition; names: server_name, password, admin_password, rcon_password, game_port, peer_port, query_port, rcon_port, max_players, install_dir, memory_min, memory_max, eula_accepted, game_token",
       "maxLength": 65536,
       "type": "string"
     },
@@ -1320,6 +1593,140 @@
       ],
       "type": "object"
     },
+    "TextRule": {
+      "additionalProperties": false,
+      "description": "The text a game takes as the name of a server or as a password, when it takes less than\nGameweaver does. It is checked when somebody enters the text, never before a start.",
+      "properties": {
+        "letters_digits_and": {
+          "description": "Only the letters A to Z, digits and these characters. Not together with `without`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_length": {
+          "description": "Most characters.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "without": {
+          "description": "Any character except these.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ValueSpec": {
+      "additionalProperties": false,
+      "description": "What the game needs of one value.",
+      "properties": {
+        "default": {
+          "description": "The limit while the user sets none: players, or megabytes of memory.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generate": {
+          "description": "A new server gets a random value unless its creator sets one. Passwords only.",
+          "type": "boolean"
+        },
+        "help": {
+          "description": "Where a user finds the value and what it is for, in one or two sentences.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "description": "What the company behind the game calls the value, for the forms.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "required": {
+          "description": "The server does not start while the value is unset or empty.",
+          "type": "boolean"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextRule"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The text the game takes: for `server_name` and passwords only."
+        },
+        "url": {
+          "description": "The official page about the value (`https` only).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "description": "A value the user chooses.",
+      "properties": {
+        "choices": {
+          "description": "The values to choose from; without any, every value that [`is_value`] takes will do.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "default": {
+          "description": "The value while no profile sets one. Not together with `required`.",
+          "type": "string"
+        },
+        "help": {
+          "description": "What the value is for, in one or two sentences.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "description": "Display name in the UI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "optional": {
+          "description": "The value may stay empty, and then the launch options that use it are left out.",
+          "type": "boolean"
+        },
+        "required": {
+          "description": "The game does not start until somebody sets a value, and the creator of a server is asked\nfor one.",
+          "type": "boolean"
+        },
+        "url": {
+          "description": "The official page about the value (`https` only).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "VersionCheckConfig": {
       "additionalProperties": false,
       "description": "What to fetch and which parts of the answer to use.",
@@ -1327,6 +1734,20 @@
         "download_url_selector": {
           "default": null,
           "description": "Selector of the download URL, in the second response when `follow` is set.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "download_url_template": {
+          "description": "The https download URL built from `{version}` and `values`, instead of\n`download_url_selector`. Its host is fixed and one of the allowed ones.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_name_template": {
+          "description": "Name of the downloaded file when the URL does not end with it. It says how the file is\nunpacked and which line of a `hash_file` list belongs to it.",
           "type": [
             "string",
             "null"
@@ -1349,6 +1770,17 @@
           "default": "sha256",
           "description": "Algorithm of the published hash."
         },
+        "hash_file": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HashFile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A file with the hash of the download, instead of `hash_selector`."
+        },
         "hash_selector": {
           "default": null,
           "description": "Selector of the published hash of the download, in the same response.",
@@ -1357,13 +1789,45 @@
             "null"
           ]
         },
+        "os_names": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OsNames"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For vendors with one file per operating system: the text that `{os}` stands for in the\ndownload URL, the file name and the hash, in selectors too. Each named system gets its\nown file."
+        },
         "url": {
           "description": "URL to fetch; https unless the host is on `net.allowed_private_hosts`.",
           "type": "string"
         },
+        "values": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Further values by name, each a selector on the response the download selectors read.\nThe templates name them like `{version}`. A name is a lower-case letter followed by\nletters, digits and `_`.",
+          "type": "object"
+        },
+        "version_pattern": {
+          "description": "Where the version stands in the selected text, when that is a file name or an address:\n`game-server-{version}.zip` is compared with its last part.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "version_selector": {
           "description": "Selector of the version in the first response: `.` for the whole body or a `JSONPath`.",
           "type": "string"
+        },
+        "version_template": {
+          "description": "The version to record, built from `{version}` and `values`, for vendors that publish\nseveral builds of one version: `{version}-{build}`.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [

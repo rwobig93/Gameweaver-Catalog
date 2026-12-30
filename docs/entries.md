@@ -228,7 +228,7 @@ In a `raw` file that is written whole, `omit_when_empty` removes the line. It ne
 
 ### Make a file before the first start
 
-`first_start` needs Woven 0.3.0. The step runs while the file is missing. Adding it or naming another file raises `paths_revision`. From Factorio:
+`first_start` needs Woven 0.3.0. The step runs while the file is missing. With `unless` it does not run when a file in that folder matches the pattern, so a save the user uploads is kept in use. Adding `first_start`, naming another file, or changing or removing `unless` raises `paths_revision`. From Factorio:
 
 ```json
 {
@@ -236,7 +236,7 @@ In a `raw` file that is written whole, `omit_when_empty` removes the line. It ne
   "os": "linux",
   "executable": "bin/x64/factorio",
   "args": ["--create", "saves/world.zip"],
-  "first_start": { "creates": "saves/world.zip" }
+  "first_start": { "creates": "saves/world.zip", "unless": "saves/*.zip" }
 }
 ```
 

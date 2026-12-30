@@ -98,7 +98,7 @@
           "type": "string"
         },
         "omit_when_empty": {
-          "description": "Keep the item out of the file while a password or limit in its value is unset or empty.\nINI and JSON only.",
+          "description": "Keep the item out of the file while a password or limit in its value is unset or empty.\nFor INI and JSON files, and for `line:N` items of a raw file that is written whole.",
           "type": "boolean"
         },
         "path": {
@@ -472,6 +472,13 @@
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
+        },
+        "unless": {
+          "description": "Files that make the step unnecessary, such as `saves/*.zip` for a game that loads its\nnewest save: a relative folder inside the install dir and a pattern for the names in it,\nwhere `*` is any text and `?` one character. Links and folders do not count, and neither\ndoes a file that the step left unfinished.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -677,7 +684,7 @@
           "type": "string"
         },
         "omit_when_empty": {
-          "description": "Leave the arguments out while a password or limit in them is unset or empty.",
+          "description": "Leave the arguments out while a password, a limit or an optional variable in them is unset\nor empty.",
           "type": "boolean"
         }
       },

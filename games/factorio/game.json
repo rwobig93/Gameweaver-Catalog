@@ -141,7 +141,8 @@
           "saves/world.zip"
         ],
         "first_start": {
-          "creates": "saves/world.zip"
+          "creates": "saves/world.zip",
+          "unless": "saves/*.zip"
         }
       },
       {

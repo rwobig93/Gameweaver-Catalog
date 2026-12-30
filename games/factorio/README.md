@@ -6,9 +6,9 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## The world
 
-At the first start Gameweaver creates a new world in `saves/world.zip`. The server loads the newest save in the folder `saves`, so after a crash it goes on from the latest autosave, and a save you upload later is loaded at the next start
+At the first start Gameweaver creates a new world in `saves/world.zip`, unless the folder `saves` already holds a save. The server loads the newest save in that folder, so after a crash it goes on from the latest autosave, and a save you upload later is loaded at the next start
 
-To begin with a world of your own, upload it as `saves/world.zip` before the first start. Under another name, the first start creates a new world, which is newer and is loaded instead
+To begin with a world of your own, upload the `.zip` file to the folder `saves` before the first start. Any file name works
 
 ## Defaults
 
@@ -30,9 +30,8 @@ To begin with a world of your own, upload it as `saves/world.zip` before the fir
 ## Known limits
 
 - Windows is not covered, because the headless download exists for Linux only
-- **A server that already has a save:** copy it to `saves/world.zip` before the first start with this version of the profile, or a new world is created and loaded
-- Keep `saves/world.zip`. While it is missing, a start creates a new world, which is then the newest save. A restart after a crash never creates one
-- **After you restore a backup**, the saves have the time of the restore, so the server may not load the one with the most progress. Keep only the save you want, as `saves/world.zip`
+- When the folder `saves` holds no save at all, a start you click creates a new world. Scheduled restarts and restarts after a crash never create one
+- **After you restore a backup**, the saves have the times they had in the backup, and the server loads the newest one
 - Map generation settings cannot be chosen; the new world uses the defaults of the game
 - The settings file holds only the settings of this profile and keeps what you add. It is not confirmed that the game accepts a file without its other settings
 - The source for the stop signal is old

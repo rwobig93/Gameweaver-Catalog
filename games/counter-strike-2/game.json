@@ -1,0 +1,131 @@
+{
+  "id": "counter-strike-2",
+  "game": {
+    "slug": "counter-strike-2",
+    "name": "Counter-Strike 2",
+    "description": "Counter-Strike 2 dedicated server from Valve. To appear in the public server list it needs a Steam game server login token of your own.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/730/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 730,
+  "steam_server_app_id": 730,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "game/csgo/cfg/gameweaver.cfg",
+        "path_linux": "game/csgo/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "game/csgo/cfg/server.cfg",
+        "path_linux": "game/csgo/cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "game/bin/win64/cs2.exe",
+        "args": [
+          "-dedicated",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+exec",
+          "gameweaver.cfg",
+          "+map",
+          "de_dust2"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "game/cs2.sh",
+        "interpreter": "bash",
+        "args": [
+          "-dedicated",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+exec",
+          "gameweaver.cfg",
+          "+map",
+          "de_dust2"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    }
+  }
+}

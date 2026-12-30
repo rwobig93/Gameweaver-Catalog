@@ -1,0 +1,103 @@
+{
+  "id": "satisfactory",
+  "game": {
+    "slug": "satisfactory",
+    "name": "Satisfactory",
+    "description": "Satisfactory dedicated server from Coffee Stain Studios, for Linux hosts. Steam installs it without an account. Claim it and set its passwords from the game.",
+    "supports_windows": false,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/526870/",
+    "developers": [
+      "Coffee Stain Studios"
+    ],
+    "publishers": [
+      "Coffee Stain Publishing"
+    ],
+    "genres": [
+      "Adventure",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 526870,
+  "steam_server_app_id": 1690800,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_linux": ".config/Epic/FactoryGame/Saved/SaveGames"
+      },
+      {
+        "key": "config-files",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_linux": "FactoryGame/Saved/Config/LinuxServer"
+      },
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_linux": "FactoryGame/Saved/Config/LinuxServer/Game.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "/Script/Engine.GameSession",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          }
+        ]
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_linux": "FactoryGame/Saved/Logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "linux",
+        "executable": "FactoryServer.sh",
+        "interpreter": "bash",
+        "args": [
+          "-log",
+          "-unattended",
+          "-Port={{gw.game_port}}",
+          "-ReliablePort={{gw.peer_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "peer",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "ark-survival-evolved",
+  "game": {
+    "slug": "ark-survival-evolved",
+    "name": "ARK: Survival Evolved",
+    "description": "ARK: Survival Evolved dedicated server from Studio Wildcard. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/346110/",
+    "developers": [
+      "Studio Wildcard",
+      "Instinct Games",
+      "Efecto Studios",
+      "Virtual Basement LLC"
+    ],
+    "publishers": [
+      "Studio Wildcard",
+      "Snail Games USA"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Massively Multiplayer",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 346110,
+  "steam_server_app_id": 376030,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "saved",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "ShooterGame/Saved",
+        "path_linux": "ShooterGame/Saved"
+      },
+      {
+        "key": "game-user-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini",
+        "path_linux": "ShooterGame/Saved/Config/LinuxServer/GameUserSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "SessionSettings",
+            "key": "SessionName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "ServerSettings",
+            "key": "ServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "ServerSettings",
+            "key": "ServerAdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          },
+          {
+            "category": "/Script/Engine.GameSession",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          }
+        ]
+      },
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ShooterGame/Saved/Config/WindowsServer/Game.ini",
+        "path_linux": "ShooterGame/Saved/Config/LinuxServer/Game.ini",
+        "restart_required": true
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "ShooterGame/Binaries/Win64/ShooterGameServer.exe",
+        "args": [
+          "TheIsland?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
+        ],
+        "options": [
+          {
+            "key": "no-battleye",
+            "args": [
+              "-NoBattlEye"
+            ],
+            "enabled": false,
+            "friendly_name": "Turn off BattlEye anti-cheat"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "ShooterGame/Binaries/Linux/ShooterGameServer",
+        "args": [
+          "TheIsland?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
+        ],
+        "options": [
+          {
+            "key": "no-battleye",
+            "args": [
+              "-NoBattlEye"
+            ],
+            "enabled": false,
+            "friendly_name": "Turn off BattlEye anti-cheat"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 300
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 1800
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "exclude_globs": [
+        "ShooterGame/Saved/Logs/**"
+      ]
+    }
+  }
+}

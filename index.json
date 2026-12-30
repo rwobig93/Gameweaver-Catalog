@@ -1,8 +1,8 @@
 {
   "format": "gameweaver-catalog-index",
-  "sequence": 1,
-  "created_at": "2026-12-30T02:33:39Z",
-  "commit": "d7425a2c86b6fee8482582ae87ff28453d6630c1",
+  "sequence": 2,
+  "created_at": "2026-12-30T08:05:06Z",
+  "commit": "e3959693b1244ccbd4e3a9e759470587027c7683",
   "min_server_version": "0.3.0",
   "files": [
     {
@@ -77,8 +77,8 @@
     },
     {
       "path": "README.md",
-      "size": 3449,
-      "sha256": "bc3baca6c73bf0ba8c806469bb4ac27a18dcfa40922a8ab8a9273b307ae352ed"
+      "size": 4415,
+      "sha256": "d7a4968e4b6444bb029245055438c398dd28fd83f5e1c222ff7d5e05360d12b4"
     },
     {
       "path": "catalog.json",
@@ -97,8 +97,8 @@
     },
     {
       "path": "docs/review.md",
-      "size": 1679,
-      "sha256": "b424fe0ef53f38fa82677000c2ba4dcd35571cb4ca0eeae71f193665e27d91bd"
+      "size": 1634,
+      "sha256": "cea41327df0b495a2c9dd77e44ce56396f68babdd5bb71ad044dc75a8673d57f"
     },
     {
       "path": "docs/testing.md",
@@ -116,6 +116,56 @@
       "sha256": "8a0eff284ddaaa2bd779a888631c36dce68be99014c3b82a21c03454f1b2bae4"
     },
     {
+      "path": "games/ark-survival-ascended/README.md",
+      "size": 2842,
+      "sha256": "060cc9b2bfe5fd30001983c0c13e09a675b054b4d503e31a281b415c1858d68e"
+    },
+    {
+      "path": "games/ark-survival-ascended/game.json",
+      "size": 3164,
+      "sha256": "1d776b23bb3cd7657249289973e5446aa8efc0d23137aee016d980bb0380a20a"
+    },
+    {
+      "path": "games/ark-survival-evolved/README.md",
+      "size": 2922,
+      "sha256": "434037efaec054339c5e908e4fc08ae19841ec1503edc855a7b475ed3b0cf72e"
+    },
+    {
+      "path": "games/ark-survival-evolved/game.json",
+      "size": 4185,
+      "sha256": "c24b3f31c6241b85a85ca02e88524a525de16ba3c3597cff18de1fcb1a5a8b40"
+    },
+    {
+      "path": "games/counter-strike-2/README.md",
+      "size": 3269,
+      "sha256": "12a5cf8876647f91b99ab6c75c82817a81696db0f1fc6df81e107453e510dfb7"
+    },
+    {
+      "path": "games/counter-strike-2/game.json",
+      "size": 2997,
+      "sha256": "766dc88a47ec6957f6d824ae30c5e922c09ca7d76629bdb399a90f96d8bb4555"
+    },
+    {
+      "path": "games/garrys-mod/README.md",
+      "size": 3273,
+      "sha256": "145882a90e84ff72ef744407cbf9fbae2157cafd2031da0de240fa2f10a6029f"
+    },
+    {
+      "path": "games/garrys-mod/game.json",
+      "size": 4137,
+      "sha256": "108f719220bf3b4ba636bc48f980174e70078ac1963ec62a0f1ed89c889b31ce"
+    },
+    {
+      "path": "games/left-4-dead-2/README.md",
+      "size": 3347,
+      "sha256": "a85ca1fd898a1d2a6ce97a783266beccd9998a17083363df6c9e3b47fd11cd73"
+    },
+    {
+      "path": "games/left-4-dead-2/game.json",
+      "size": 2572,
+      "sha256": "2b97b16de620d3e884f05d11cc3f788c0c4274004ab32592dc2f7b210e7dc4af"
+    },
+    {
       "path": "games/minecraft-java/README.md",
       "size": 1319,
       "sha256": "bd1cbb1a9917030813191aa3479003a731f376fd853bdad5ede65db89aaf5802"
@@ -124,6 +174,66 @@
       "path": "games/minecraft-java/game.json",
       "size": 4968,
       "sha256": "9bc848bf347966bd0f72bdd53c3c813dee713bd803a9a0aaf95db23f00cae230"
+    },
+    {
+      "path": "games/palworld/README.md",
+      "size": 2928,
+      "sha256": "bff0daacbe5ede7174535c24699325fdc582c35187d4da9f40d77364fcafa735"
+    },
+    {
+      "path": "games/palworld/game.json",
+      "size": 3801,
+      "sha256": "76389f60925ca1336484db1a3ca7968b4d95491f9fdb77210d27d5a63358b7a9"
+    },
+    {
+      "path": "games/rust/README.md",
+      "size": 2706,
+      "sha256": "0d11c09978a7eb2c6ac7d88534a86855f28c19dbe78d15ae3e889de0d136c2a5"
+    },
+    {
+      "path": "games/rust/game.json",
+      "size": 3376,
+      "sha256": "f900f26d26eba7ad05b31b1909b2bd21fb05ea59a2e93df734a20f88d3513938"
+    },
+    {
+      "path": "games/satisfactory/README.md",
+      "size": 2164,
+      "sha256": "8ab4b855d1fa36903f9fc32f1d1e8a738210fa0f7244dfe3229891fe2ff98f45"
+    },
+    {
+      "path": "games/satisfactory/game.json",
+      "size": 2423,
+      "sha256": "5a89b27a983122533f1077ed2ad8bda990f253f8f42202ac73a3e257386a06bb"
+    },
+    {
+      "path": "games/sons-of-the-forest/README.md",
+      "size": 2063,
+      "sha256": "590df9bce9691f958b10b25cb47361a091236a3ac34d14df270705d3ded190b4"
+    },
+    {
+      "path": "games/sons-of-the-forest/game.json",
+      "size": 3235,
+      "sha256": "f6ec3aa5e467283bd06ceafbed8289864642ac021c1726c2768b1da87939091f"
+    },
+    {
+      "path": "games/team-fortress-2/README.md",
+      "size": 3309,
+      "sha256": "6907721c73be2a5f7d399887d07f3ff337d2b623a2dd3533b8d64021b577b506"
+    },
+    {
+      "path": "games/team-fortress-2/game.json",
+      "size": 3552,
+      "sha256": "cc7667347b6e59e37de7ddcc8a19fe9ef515802bb77db3e41ca50a7a7e99e8ab"
+    },
+    {
+      "path": "games/unturned/README.md",
+      "size": 3289,
+      "sha256": "1671b3cbc94b4226a92c46f98e0fac56f9f6703f34a7edc0636339c88a252cc2"
+    },
+    {
+      "path": "games/unturned/game.json",
+      "size": 3381,
+      "sha256": "38086ebe314beab7c7b0ed2f4ff156425cc3cd54ea5b36ac1fdc2313551d5937"
     },
     {
       "path": "games/valheim/README.md",
@@ -373,8 +483,74 @@
   ],
   "games": [
     {
+      "slug": "ark-survival-ascended",
+      "path": "games/ark-survival-ascended/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "ark-survival-evolved",
+      "path": "games/ark-survival-evolved/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "counter-strike-2",
+      "path": "games/counter-strike-2/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "garrys-mod",
+      "path": "games/garrys-mod/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "left-4-dead-2",
+      "path": "games/left-4-dead-2/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
       "slug": "minecraft-java",
       "path": "games/minecraft-java/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "palworld",
+      "path": "games/palworld/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "rust",
+      "path": "games/rust/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "satisfactory",
+      "path": "games/satisfactory/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "sons-of-the-forest",
+      "path": "games/sons-of-the-forest/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "team-fortress-2",
+      "path": "games/team-fortress-2/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "unturned",
+      "path": "games/unturned/game.json",
       "min_server_version": "0.3.0",
       "min_woven_version": "0.1.0"
     },

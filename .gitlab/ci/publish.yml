@@ -1,0 +1,79 @@
+# Publishing: main and its weekly schedule only. docs/pipeline.md#publishing.
+#
+# Two jobs hold a secret, each in an environment of its own, and scripts/ci/check-environment-scope.sh
+# fails every pipeline in which another job names the environment or the shape of the two changes:
+#   publish:stable   production   GW_CATALOG_MINISIGN_SECRET_KEY, GW_CATALOG_MINISIGN_PASSWORD
+#   mirror:github    github       WT_GITHUB_MIRROR_TOKEN
+# Both start from a fresh clone of the commit on main, without a cache, on the pinned image. The one
+# thing publish:stable takes from another job is the unsigned index, which it checks before signing.
+# `action: access` gives the job the variables without making a deployment: GitLab would fail a job
+# of an older pipeline as outdated otherwise, and the scripts look at main themselves.
+
+.publish-rules:
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule") && $CI_COMMIT_BRANCH == "main"
+
+# Runs the downloaded gw-server, so it holds no secret.
+publish:index:
+  extends: [.linux, .publish-rules]
+  stage: publish
+  timeout: 15m
+  needs:
+    - job: lint:structure
+    - job: lint:format
+    - job: lint:ci-config
+    - job: test:scripts
+    - job: compat:release
+    - job: compat:develop
+    - job: security:gate
+      artifacts: false
+  script:
+    - bash scripts/ci/make-index.sh dist/index.json
+  artifacts:
+    name: unsigned-index
+    expire_in: 4 weeks
+    paths:
+      - dist/index.json
+
+publish:stable:
+  extends: [.linux]
+  stage: publish
+  image: $PIPELINE_IMAGE_DIGEST
+  interruptible: false
+  cache: []
+  environment:
+    name: production
+    action: access
+  resource_group: catalog-publish
+  needs:
+    - job: publish:index
+      artifacts: true
+  variables:
+    GIT_STRATEGY: clone
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule") && $CI_COMMIT_BRANCH == "main"
+  script:
+    - bash scripts/ci/publish-stable.sh dist/index.json
+
+# Pushes the branches GitLab has when the job starts. A push with the job token starts no pipeline, so
+# the mirror runs here and not on stable.
+mirror:github:
+  extends: [.linux]
+  stage: publish
+  image: $PIPELINE_IMAGE_DIGEST
+  interruptible: false
+  cache: []
+  environment:
+    name: github
+    action: access
+  resource_group: github
+  needs:
+    - job: publish:stable
+      artifacts: false
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"
+  rules:
+    - if: ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "schedule") && $CI_COMMIT_BRANCH == "main"
+  script:
+    - bash scripts/ci/mirror-github.sh

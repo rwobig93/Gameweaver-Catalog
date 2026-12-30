@@ -1,0 +1,209 @@
+{
+  "id": "minecraft-java",
+  "game": {
+    "slug": "minecraft-java",
+    "name": "Minecraft Java Edition",
+    "description": "Minecraft Java Edition dedicated server from Mojang. Needs Java on the host and acceptance of the Minecraft EULA.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://www.minecraft.net/",
+    "developers": [
+      "Mojang Studios"
+    ],
+    "publishers": [
+      "Mojang Studios"
+    ],
+    "genres": [
+      "Sandbox",
+      "Survival"
+    ]
+  },
+  "eula": {
+    "url": "https://www.minecraft.net/en-us/eula",
+    "placeholder": "eula_accepted"
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "launchermeta.mojang.com",
+      "piston-meta.mojang.com",
+      "piston-data.mojang.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+      "version_selector": "$.latest.release",
+      "download_url_selector": "$.downloads.server.url",
+      "hash_selector": "$.downloads.server.sha1",
+      "hash_algo": "sha1",
+      "follow": {
+        "url_selector": "$.versions[?@.id=='{version}'].url"
+      }
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-jar",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "server.jar",
+        "path_linux": "server.jar"
+      },
+      {
+        "key": "eula",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "eula.txt",
+        "path_linux": "eula.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "eula={{gw.eula_accepted}}",
+            "friendly_name": "EULA accepted"
+          }
+        ]
+      },
+      {
+        "key": "server-properties",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "server-port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "key": "max-players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "motd",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Message of the day"
+          },
+          {
+            "key": "enable-status",
+            "value": "true"
+          },
+          {
+            "key": "enable-rcon",
+            "value": "true",
+            "friendly_name": "Enable RCON"
+          },
+          {
+            "key": "rcon.port",
+            "value": "{{gw.rcon_port}}",
+            "friendly_name": "RCON port"
+          },
+          {
+            "key": "rcon.password",
+            "value": "{{gw.rcon_password}}",
+            "friendly_name": "RCON password"
+          }
+        ]
+      },
+      {
+        "key": "latest-log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "logs/latest.log",
+        "path_linux": "logs/latest.log"
+      },
+      {
+        "key": "world",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "world",
+        "path_linux": "world"
+      },
+      {
+        "key": "backup-world",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "world",
+        "path_linux": "world"
+      },
+      {
+        "key": "backup-properties",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "server.jar",
+        "interpreter": "java",
+        "interpreter_args": [
+          "-Xms{{gw.memory_min}}",
+          "-Xmx{{gw.memory_max}}"
+        ],
+        "args": [
+          "--nogui"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "stop",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Done \\("
+        },
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "minecraft",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        },
+        {
+          "role": "rcon",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "requires": {
+      "java_min_major": 25
+    },
+    "backup": {
+      "exclude_globs": [
+        "session.lock"
+      ],
+      "quiesce": {
+        "before": [
+          "save-off",
+          "save-all flush"
+        ],
+        "after": [
+          "save-on"
+        ],
+        "wait_secs": 5
+      }
+    }
+  }
+}

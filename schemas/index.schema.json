@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "IndexFile": {
+      "description": "One file of the archive.",
+      "properties": {
+        "path": {
+          "description": "Path relative to the root, `/`-separated.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256, lowercase hex.",
+          "type": "string"
+        },
+        "size": {
+          "description": "Size in bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "IndexGame": {
+      "description": "What one entry needs.",
+      "properties": {
+        "min_server_version": {
+          "description": "Lowest server version.",
+          "type": "string"
+        },
+        "min_woven_version": {
+          "description": "Lowest Woven version.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path of its document.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug of the entry.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "path",
+        "min_server_version",
+        "min_woven_version"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`index.json`. Readers ignore fields they do not know.",
+  "properties": {
+    "commit": {
+      "description": "Commit the files come from.",
+      "type": "string"
+    },
+    "created_at": {
+      "description": "When the index was made, RFC 3339 in UTC.",
+      "type": "string"
+    },
+    "files": {
+      "description": "Every file but the index and its signature, ordered by path.",
+      "items": {
+        "$ref": "#/$defs/IndexFile"
+      },
+      "type": "array"
+    },
+    "format": {
+      "description": "Always `gameweaver-catalog-index`.",
+      "type": "string"
+    },
+    "games": {
+      "description": "The entries, ordered by slug.",
+      "items": {
+        "$ref": "#/$defs/IndexGame"
+      },
+      "type": "array"
+    },
+    "min_server_version": {
+      "description": "Lowest Gameweaver server version that may use this catalog.",
+      "type": "string"
+    },
+    "sequence": {
+      "description": "Grows with every publish.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "format",
+    "sequence",
+    "created_at",
+    "commit",
+    "min_server_version",
+    "files",
+    "games"
+  ],
+  "title": "Index",
+  "type": "object"
+}

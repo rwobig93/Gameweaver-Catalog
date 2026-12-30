@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The repository's `catalog.json`.",
+  "properties": {
+    "format": {
+      "description": "Always `gameweaver-catalog-repository`.",
+      "type": "string"
+    },
+    "min_server_version": {
+      "description": "Lowest Gameweaver server version that may use this catalog.",
+      "type": "string"
+    },
+    "schema_version": {
+      "description": "Always 1.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "min_server_version"
+  ],
+  "title": "CatalogFile",
+  "type": "object"
+}

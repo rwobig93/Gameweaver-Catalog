@@ -1,0 +1,3 @@
+# Servers compare a download byte for byte with the index, so nothing here may make an archive differ
+# from the commit: no export-ignore, no export-subst, no Windows line ends (check-structure.mjs).
+* text=auto eol=lf

@@ -1,0 +1,12 @@
+# Issues for the catalog are opened in the Gameweaver repository: GitHub only has a copy of this one.
+blank_issues_enabled: false
+contact_links:
+  - name: Ask for a game
+    url: https://github.com/rwobig93/Gameweaver/issues/new?template=game_request.yml
+    about: Ask for a game server to be added.
+  - name: Report a test or a mistake
+    url: https://github.com/rwobig93/Gameweaver/issues/new/choose
+    about: Say which game and version, your operating system, the date and what worked or went wrong.
+  - name: Report a security vulnerability
+    url: https://github.com/rwobig93/Gameweaver/blob/main/SECURITY.md
+    about: Do not open a public issue. Read how to report it privately.

@@ -1,0 +1,21 @@
+# Scratch files and downloads
+temp/
+dist/
+
+# The pipeline makes these for the branch stable; `gw-server catalog index` writes one locally
+/index.json
+/index.json.minisig2
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

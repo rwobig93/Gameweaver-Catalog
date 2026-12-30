@@ -1,0 +1,388 @@
+{
+  "format": "gameweaver-catalog-index",
+  "sequence": 1,
+  "created_at": "2026-12-30T02:33:39Z",
+  "commit": "d7425a2c86b6fee8482582ae87ff28453d6630c1",
+  "min_server_version": "0.3.0",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "size": 199,
+      "sha256": "6793d6f0b65c15574cb062e2c6e72297616021a6e1482cc681162d84482045bb"
+    },
+    {
+      "path": ".gitattributes",
+      "size": 219,
+      "sha256": "ae134c886269963cd851af62a5434a4d3286bf4b3b5f3281fb2b3c4c7b5fca63"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "size": 690,
+      "sha256": "e9948ba71c32d4f04cb3b1f1d93c0375214391bc77d504945b59e99d430d4c2a"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "size": 532,
+      "sha256": "d46f5a1275de5b81035f8eca041c66e10d7f440a5a662ad15b6f688113044032"
+    },
+    {
+      "path": ".gitignore",
+      "size": 283,
+      "sha256": "5884b43fad8b919532219375bfc6332b47e141c23b040449b9adb9f00638409f"
+    },
+    {
+      "path": ".gitlab-ci.yml",
+      "size": 1622,
+      "sha256": "a54b2a80045b7203767039544f75de5030f7804a0de5ef006212f75390ba8357"
+    },
+    {
+      "path": ".gitlab/ci/check.yml",
+      "size": 2422,
+      "sha256": "d2bdc90bb710c8c3becf3f0326136d41096bf8e5978da4401e95d8c3d863f7bc"
+    },
+    {
+      "path": ".gitlab/ci/publish.yml",
+      "size": 2576,
+      "sha256": "9cc7d17620b48a751c40cc4b2d38677a32c92863792facba6c270ec42228f912"
+    },
+    {
+      "path": ".gitlab/ci/schedule.yml",
+      "size": 490,
+      "sha256": "a7995407951819ac3aeb076b27bd7f88bf812679119312ac78d89bb41e4d60c4"
+    },
+    {
+      "path": ".gitlab/ci/templates.yml",
+      "size": 507,
+      "sha256": "40e15c949efbb45f66c9b752b7b3a297c44f96342aac5c307a25c4d8e7f70d0e"
+    },
+    {
+      "path": ".gitlab/image-pins.env",
+      "size": 295,
+      "sha256": "30be66fd75045631237ec21dd195a28b26e13acdd052a7e6270270f601e60c19"
+    },
+    {
+      "path": ".gitlab/merge_request_templates/Default.md",
+      "size": 579,
+      "sha256": "a875655bb11d5a1752f0432c8796eb8ac7f25cc56ce5f0873e2fe9154b3d0a48"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 2097,
+      "sha256": "6f7ecad0b2bdb04a7e74769dec403f5769e29f1d8374246f96cd14d2a0a24236"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1080,
+      "sha256": "42a50d2f6eab874da4eb40bb9feeb2b9e5ed34687228ba62ff9c1c8050425f30"
+    },
+    {
+      "path": "README.md",
+      "size": 3449,
+      "sha256": "bc3baca6c73bf0ba8c806469bb4ac27a18dcfa40922a8ab8a9273b307ae352ed"
+    },
+    {
+      "path": "catalog.json",
+      "size": 104,
+      "sha256": "c12357c49e140d6df3c14b585fa8c35fe7f82e4f7c54517b9a7bafa68e05cd6a"
+    },
+    {
+      "path": "docs/entries.md",
+      "size": 3773,
+      "sha256": "966d7c159050766304d41b7d4d8ef4286144f6b766f026902788680710971600"
+    },
+    {
+      "path": "docs/pipeline.md",
+      "size": 5204,
+      "sha256": "5583fe7cb3f6a8f1c2c81473a16965b74721c64ffc8defabbe6b88b08a2280c8"
+    },
+    {
+      "path": "docs/review.md",
+      "size": 1679,
+      "sha256": "b424fe0ef53f38fa82677000c2ba4dcd35571cb4ca0eeae71f193665e27d91bd"
+    },
+    {
+      "path": "docs/testing.md",
+      "size": 2531,
+      "sha256": "991c790e0dded652bd785973ea4c9cb2196524e3a1ddf4180a2756d714901f1f"
+    },
+    {
+      "path": "docs/third-party.md",
+      "size": 1288,
+      "sha256": "2c67359a90679bc60b5772a0a4029d262a77c51a56367ae248056de37de962b8"
+    },
+    {
+      "path": "docs/trust.md",
+      "size": 1504,
+      "sha256": "8a0eff284ddaaa2bd779a888631c36dce68be99014c3b82a21c03454f1b2bae4"
+    },
+    {
+      "path": "games/minecraft-java/README.md",
+      "size": 1319,
+      "sha256": "bd1cbb1a9917030813191aa3479003a731f376fd853bdad5ede65db89aaf5802"
+    },
+    {
+      "path": "games/minecraft-java/game.json",
+      "size": 4968,
+      "sha256": "9bc848bf347966bd0f72bdd53c3c813dee713bd803a9a0aaf95db23f00cae230"
+    },
+    {
+      "path": "games/valheim/README.md",
+      "size": 1840,
+      "sha256": "cf276c7bea9db14a56de78d46bedd0c885c95f43d5670053d4303be87916a5c0"
+    },
+    {
+      "path": "games/valheim/game.json",
+      "size": 4091,
+      "sha256": "c61525bb042497ea37b15f286eb82ec42877f211ea1d5a9ef8fc9a575b26c12d"
+    },
+    {
+      "path": "keys/README.md",
+      "size": 990,
+      "sha256": "06bee0d2312de5a07cde02b4778e45eb0413e07318235fd0b1569f4322aa9e65"
+    },
+    {
+      "path": "keys/catalog-signing-next.pub",
+      "size": 114,
+      "sha256": "ac29de47f8be22ac09d3d07b8cea0860df21e85579fbd3739802a3088d5abd9f"
+    },
+    {
+      "path": "keys/catalog-signing.pub",
+      "size": 114,
+      "sha256": "1f98795bc2be7f45f1f53e109f1171b9a6a1d0ca627cf3e89ec2a9ade9ef351e"
+    },
+    {
+      "path": "keys/gameweaver-release-next.pub",
+      "size": 114,
+      "sha256": "078a09427c9f45996bea6eff7f3181024f5eb4772fb8327da0f66838861dbf17"
+    },
+    {
+      "path": "keys/gameweaver-release.pub",
+      "size": 114,
+      "sha256": "5e85ea0d11426a1701360ea93cdea1efcb16b5a87d46f5ed053514053fba144f"
+    },
+    {
+      "path": "schemas/catalog.schema.json",
+      "size": 687,
+      "sha256": "36b3131ab65d74dd941890cce69161dc9c6ef9c3069edf1a2501c4c810e72692"
+    },
+    {
+      "path": "schemas/game.schema.json",
+      "size": 40992,
+      "sha256": "0f32ddc35c2330507e0f9e31c5c126aadd11fde0d597097d5a69e994a85f4e90"
+    },
+    {
+      "path": "schemas/index.schema.json",
+      "size": 2597,
+      "sha256": "6bff9b47e0dfc2e1ccc08b76854b4279d3de4e26ece1d9dd4c1f60e813c10b2e"
+    },
+    {
+      "path": "scripts/check.sh",
+      "size": 1904,
+      "sha256": "2bb8f993ca1f0e83ec1666eb6ad15bd3ad4a8933cb07066dbe75ee54d4990b35"
+    },
+    {
+      "path": "scripts/ci/check-compatibility.sh",
+      "size": 4402,
+      "sha256": "32ccd0fd049f129e22073387ff06489aa063fc26273796772d98c0322ec599c5"
+    },
+    {
+      "path": "scripts/ci/check-environment-scope.sh",
+      "size": 11807,
+      "sha256": "c45e94f009cadd3e9e1d95ac965056a087d17b78be58fb16b8cd2340279faf41"
+    },
+    {
+      "path": "scripts/ci/check-spelling.sh",
+      "size": 5838,
+      "sha256": "1880205ef3bb5eed5d60c7d018e66856147c7aafb12ea4541d684cc4a1458e0b"
+    },
+    {
+      "path": "scripts/ci/check-structure.mjs",
+      "size": 5912,
+      "sha256": "9c8bb126ddf5fd4858281cb7b4db382aebdae990847396c7a260c8ce78f5d9e9"
+    },
+    {
+      "path": "scripts/ci/check-upstream.mjs",
+      "size": 3541,
+      "sha256": "72c846c6cb3542370be078044414d70870257eeb0e6fc36bdda92e608def81e9"
+    },
+    {
+      "path": "scripts/ci/gate-report.sh",
+      "size": 2541,
+      "sha256": "c2cb2c271ee7f943d5265a55c5ea48bd34ab01d7cfefec8c87b8ef601a005fc9"
+    },
+    {
+      "path": "scripts/ci/lint-commits.sh",
+      "size": 1551,
+      "sha256": "b642a049d2d39212bd23f6cdee7dbc4e5133f0b6743c670c264b2518bb17fc77"
+    },
+    {
+      "path": "scripts/ci/lint-json.mjs",
+      "size": 4665,
+      "sha256": "a93ab47f80b8d6f4beb250a5e1cd56687519762b74e07835a59156d78a50300c"
+    },
+    {
+      "path": "scripts/ci/lint-text.mjs",
+      "size": 7893,
+      "sha256": "b53b7f252d3a82325c9fdba44d98978ee21456c175b6b22b3aad9a060f371b50"
+    },
+    {
+      "path": "scripts/ci/make-index.sh",
+      "size": 1845,
+      "sha256": "7a1bc2e53c630a597412e2c16325a9ece545f17c026bd5bf4f0a3a18f649bdc6"
+    },
+    {
+      "path": "scripts/ci/mirror-github.sh",
+      "size": 1998,
+      "sha256": "ff444275ed7ca84aee616b86ea391f3698580cd8072aaf4564aa690494aacc36"
+    },
+    {
+      "path": "scripts/ci/pin-images.sh",
+      "size": 4845,
+      "sha256": "09fb434a76d220218ae53ae67cdcf4cca8226a5137e7bd8edc13749aaf1d213e"
+    },
+    {
+      "path": "scripts/ci/publish-stable.sh",
+      "size": 11479,
+      "sha256": "9b47b01a0369316928825ccacb8233e82a710baa4b4a78045f85d426d856a867"
+    },
+    {
+      "path": "scripts/ci/stamp-index.mjs",
+      "size": 1720,
+      "sha256": "eb3f367fd21782d28ccb3855d6667c92b60bdd81a2214efaa4ce26e569087b00"
+    },
+    {
+      "path": "scripts/ci/tests/check-environment-scope.sh",
+      "size": 11038,
+      "sha256": "3a7cbe35a4922d39a52afb4e623e018e3f5f09e1934fbbe44c5b762002a3df18"
+    },
+    {
+      "path": "scripts/ci/tests/check-spelling.sh",
+      "size": 2961,
+      "sha256": "50b6975a6fb12b3c725c9c75735d9fce6f3ff985350a9189070df371616aad91"
+    },
+    {
+      "path": "scripts/ci/tests/checks.mjs",
+      "size": 15599,
+      "sha256": "f41a9734f76bece67d94a2544a77b0c84e683371cdd89d68401f38592f65b450"
+    },
+    {
+      "path": "scripts/ci/tests/compatibility.sh",
+      "size": 8647,
+      "sha256": "660a7d76d969d97603e26f3a088383987a82a20fbf2ebb398728d8e2113f92cc"
+    },
+    {
+      "path": "scripts/ci/tests/helpers.sh",
+      "size": 3621,
+      "sha256": "5d5e32a605959a5325f1f19aee9714136bea977ace90bc7d38e970062d88e728"
+    },
+    {
+      "path": "scripts/ci/tests/make-index.mjs",
+      "size": 1281,
+      "sha256": "766c147c5380d6296a287dca2e8f3c16e01f2262999de259c14b3032cc2eaebe"
+    },
+    {
+      "path": "scripts/ci/tests/mirror-github.sh",
+      "size": 12211,
+      "sha256": "d69fb74d73560934a45ccd112fb762991f8d4ed8b05e25b02abfe1315917bed3"
+    },
+    {
+      "path": "scripts/ci/tests/publish-stable.sh",
+      "size": 14231,
+      "sha256": "447e31ad3fd985747ccdf692d7b2732ba1d20238ef039074ba94af974550553c"
+    },
+    {
+      "path": "scripts/ci/tests/run.sh",
+      "size": 1053,
+      "sha256": "2ad678f7ff97b960caca02b94a1f13f5b3aaf26f1c5e0c96c45a7771f3093700"
+    },
+    {
+      "path": "scripts/ci/tests/steam-server-list.mjs",
+      "size": 14648,
+      "sha256": "a1f4482bc7c3378f810b5c57cc64bca75bf852a2669e2ab73f361c5b5aabc07c"
+    },
+    {
+      "path": "scripts/ci/tests/stub-github.mjs",
+      "size": 4523,
+      "sha256": "c7ddbff80f12d404f5bfb6986187ffba5f30b5dcf6bdf75c211c3798a0f9efbc"
+    },
+    {
+      "path": "scripts/ci/tests/stub-packages.mjs",
+      "size": 1055,
+      "sha256": "98a7e1c61aae45be861764513c14f980b04183f439038e5c6398bf39c32ae9d3"
+    },
+    {
+      "path": "scripts/lib/catalog-index.mjs",
+      "size": 4742,
+      "sha256": "b814ad1e464432a5f7009d4392b31e7b43c94dc4afe5da7597b4d041701ef0c4"
+    },
+    {
+      "path": "scripts/lib/common.sh",
+      "size": 901,
+      "sha256": "9a58c041d923da816582c5120cd0d0a2935a1a0acaa22da22a3596f45e7a8118"
+    },
+    {
+      "path": "scripts/lib/gameweaver.sh",
+      "size": 8885,
+      "sha256": "2960107e05b8525d8c01a1d8719dd987121f8c0d8a807764fa25d548a9e71bf7"
+    },
+    {
+      "path": "scripts/lib/github.sh",
+      "size": 14325,
+      "sha256": "888be69879b217ed94fcac8bdb6640d41240728b5c91ab7c98ffb537bdc83553"
+    },
+    {
+      "path": "scripts/lib/repository.mjs",
+      "size": 2156,
+      "sha256": "4160830f0baead7493c8d22bda2aea4b5f53d3dd107020d592a40820f621f847"
+    },
+    {
+      "path": "scripts/lib/steam-server-list.mjs",
+      "size": 23389,
+      "sha256": "71442145bc96415ad951885dc48eda037fccbbbd1ae4909b1dfddd3ffe7a6a89"
+    },
+    {
+      "path": "scripts/lib/strict-json.mjs",
+      "size": 4119,
+      "sha256": "70c4836626061c200563d898af97366c3d7280b60caf7e4a4f8cc4b0036ea072"
+    },
+    {
+      "path": "scripts/setup-gitlab-project.sh",
+      "size": 5918,
+      "sha256": "dfb128523f613d2f031b5a82a1e425efae6fa56cb167c9d70c25a2f455d56bd0"
+    },
+    {
+      "path": "scripts/update-games-table.mjs",
+      "size": 4003,
+      "sha256": "f882be3b3eadb4cda59c78b82c1b105096f32b1e2d94f95b29c378ebf9b5703c"
+    },
+    {
+      "path": "scripts/update-steam-servers.mjs",
+      "size": 4614,
+      "sha256": "47b153e37b93abb2c5d5d723541e4bf3f4a39cc7268ad087a8357131ed6faf9d"
+    },
+    {
+      "path": "steam/overrides.json",
+      "size": 12814,
+      "sha256": "cf461ba987c5ea7947eda071078747bcda2e732a1d4b710afa8682f2780cef46"
+    },
+    {
+      "path": "steam/servers.json",
+      "size": 102732,
+      "sha256": "82809b4c187eb0729204053c0ce7b4b68fdc06987884d32158f495ef60574b7d"
+    }
+  ],
+  "games": [
+    {
+      "slug": "minecraft-java",
+      "path": "games/minecraft-java/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    },
+    {
+      "slug": "valheim",
+      "path": "games/valheim/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,1456 @@
+{
+  "$defs": {
+    "BackupSpec": {
+      "additionalProperties": false,
+      "description": "What a backup includes. Without a spec (or with an empty `include`), every save, backup\nand config resource of the definition is included.",
+      "properties": {
+        "exclude_globs": {
+          "description": "Patterns of paths (relative to the server directory) to leave out: `*` and `?` stay\nwithin one path segment, `**` spans segments.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "include": {
+          "description": "Keys of the resources to archive.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "quiesce": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuiesceSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Console commands sent around the backup of a running server."
+        }
+      },
+      "type": "object"
+    },
+    "Changes": {
+      "additionalProperties": false,
+      "description": "Everything an entry ever renamed or removed. Records stay, because a server may skip\nmany versions of an entry.",
+      "properties": {
+        "removed": {
+          "description": "Elements removed on purpose.",
+          "items": {
+            "$ref": "#/$defs/Element"
+          },
+          "type": "array"
+        },
+        "renamed": {
+          "description": "Renamed elements.",
+          "items": {
+            "$ref": "#/$defs/Rename"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ConfigItem": {
+      "additionalProperties": false,
+      "description": "A structured setting rendered into a config file.",
+      "properties": {
+        "category": {
+          "description": "INI section.",
+          "type": "string"
+        },
+        "duplicate_key": {
+          "description": "The key may repeat (INI duplicate keys); items with the same identity form one group.",
+          "type": "boolean"
+        },
+        "friendly_name": {
+          "description": "Display name in the UI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Key inside the section or path.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Format-specific locator (XML path, JSON Pointer, raw line).",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Template",
+          "description": "Value template; placeholders are escaped for the resource format when rendered."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "ContentType": {
+      "description": "Content format of a resource.\n\nThe original `VisualBasic`, `Lua` and `Python` script types are dropped: no interpreter on\nthe allowlist runs them. `Shell` is added for `.sh` scripts run by the `bash` interpreter.",
+      "oneOf": [
+        {
+          "const": "raw",
+          "description": "Plain text, edited by line or as a whole.",
+          "type": "string"
+        },
+        {
+          "const": "ini",
+          "description": "INI file with sections and keys.",
+          "type": "string"
+        },
+        {
+          "const": "json",
+          "description": "JSON document edited by JSON Pointer.",
+          "type": "string"
+        },
+        {
+          "const": "xml",
+          "description": "XML document edited by element and attribute path.",
+          "type": "string"
+        },
+        {
+          "const": "ignore",
+          "description": "Not touched by config apply.",
+          "type": "string"
+        },
+        {
+          "const": "batch",
+          "description": "Windows batch script.",
+          "type": "string"
+        },
+        {
+          "const": "powershell",
+          "description": "PowerShell script.",
+          "type": "string"
+        },
+        {
+          "const": "shell",
+          "description": "POSIX shell script.",
+          "type": "string"
+        },
+        {
+          "const": "binary",
+          "description": "Binary file.",
+          "type": "string"
+        },
+        {
+          "const": "deleted",
+          "description": "The file is deleted on config apply.",
+          "type": "string"
+        }
+      ]
+    },
+    "Definition": {
+      "additionalProperties": false,
+      "description": "A complete game definition: the game default layer.",
+      "properties": {
+        "backup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackupSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What backups include and how the game is quiesced for them."
+        },
+        "launch": {
+          "default": [],
+          "description": "Processes started for the server, in ascending priority order.",
+          "items": {
+            "$ref": "#/$defs/LaunchStep"
+          },
+          "type": "array"
+        },
+        "mods": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the game loads mods; absent when it does not support them."
+        },
+        "ports": {
+          "$ref": "#/$defs/PortSpec",
+          "default": {
+            "ports": []
+          },
+          "description": "Ports the server needs."
+        },
+        "query": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuerySpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Status query protocol, if the game supports one."
+        },
+        "readiness": {
+          "$ref": "#/$defs/ReadinessSpec",
+          "default": {
+            "checks": [],
+            "stall_timeout_secs": 900
+          },
+          "description": "How a started server is detected as ready."
+        },
+        "requires": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Requirements"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the host must provide before the server can be installed or started."
+        },
+        "resources": {
+          "default": [],
+          "description": "Files and directories the definition manages or refers to.",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "description": "Schema version; must equal [`SCHEMA_VERSION`].",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stop": {
+          "$ref": "#/$defs/StopSpec",
+          "default": {
+            "graceful_timeout_secs": 60,
+            "method": "signal"
+          },
+          "description": "How a running server is stopped."
+        }
+      },
+      "required": [
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "Element": {
+      "description": "A part of a definition that servers may have their own settings for.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A resource.",
+          "properties": {
+            "key": {
+              "description": "Resource key.",
+              "type": "string"
+            },
+            "type": {
+              "const": "resource",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A config item.",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/ItemRef",
+              "description": "Its identity."
+            },
+            "resource": {
+              "description": "Key of its resource.",
+              "type": "string"
+            },
+            "type": {
+              "const": "item",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "resource",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A launch step.",
+          "properties": {
+            "key": {
+              "description": "Step key.",
+              "type": "string"
+            },
+            "type": {
+              "const": "step",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A launch option.",
+          "properties": {
+            "key": {
+              "description": "Option key.",
+              "type": "string"
+            },
+            "step": {
+              "description": "Key of its step.",
+              "type": "string"
+            },
+            "type": {
+              "const": "option",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "step",
+            "key"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "EntryCheck": {
+      "additionalProperties": false,
+      "description": "How new versions of the server files are found.",
+      "properties": {
+        "allowed_download_hosts": {
+          "description": "Hosts every request and redirect must stay within.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "auto_fetch": {
+          "default": false,
+          "description": "A new file is downloaded and stored; only where the vendor publishes its hash.",
+          "type": "boolean"
+        },
+        "config": {
+          "$ref": "#/$defs/VersionCheckConfig",
+          "description": "What to fetch."
+        }
+      },
+      "required": [
+        "allowed_download_hosts",
+        "config"
+      ],
+      "type": "object"
+    },
+    "Eula": {
+      "additionalProperties": false,
+      "description": "A license agreement a user must accept explicitly; it is never accepted automatically.",
+      "properties": {
+        "placeholder": {
+          "description": "The definition placeholder that renders the acceptance (`true` or `false`).",
+          "type": "string"
+        },
+        "url": {
+          "description": "Where the agreement is published.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "placeholder"
+      ],
+      "type": "object"
+    },
+    "Follow": {
+      "additionalProperties": false,
+      "description": "A second request to make after the first, such as Minecraft's version manifest pointing at\none JSON document per version.",
+      "properties": {
+        "url_selector": {
+          "description": "Selector on the first response giving the URL of the second. `{version}` stands for\nthe selected version, for example `$.versions[?@.id=='{version}'].url`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url_selector"
+      ],
+      "type": "object"
+    },
+    "GameInfo": {
+      "additionalProperties": false,
+      "description": "Catalog metadata of a game.",
+      "properties": {
+        "cover_image_url": {
+          "description": "Cover image link on a Steam image host.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Free text.",
+          "type": "string"
+        },
+        "developers": {
+          "description": "Developers.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "description": "Genres.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "header_image_url": {
+          "description": "Header image link on a Steam image host.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name shown in the UI.",
+          "type": "string"
+        },
+        "publishers": {
+          "description": "Publishers.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Unique URL-safe name the game gets in the catalog.",
+          "type": "string"
+        },
+        "store_url": {
+          "description": "Store or project page.",
+          "type": "string"
+        },
+        "supports_linux": {
+          "description": "A Linux build exists.",
+          "type": "boolean"
+        },
+        "supports_windows": {
+          "description": "A Windows build exists.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "description",
+        "supports_windows",
+        "supports_linux",
+        "store_url",
+        "developers",
+        "publishers",
+        "genres"
+      ],
+      "type": "object"
+    },
+    "HashAlgo": {
+      "description": "Hash algorithm of an upstream-published checksum. SHA-1 only detects corruption, it is no\ndefense against a malicious mirror.",
+      "oneOf": [
+        {
+          "const": "sha1",
+          "description": "SHA-1, 40 hex characters.",
+          "type": "string"
+        },
+        {
+          "const": "sha256",
+          "description": "SHA-256, 64 hex characters.",
+          "type": "string"
+        }
+      ]
+    },
+    "Interpreter": {
+      "description": "Interpreter allowlist. Woven resolves each to an absolute path; nothing else runs scripts.",
+      "oneOf": [
+        {
+          "const": "java",
+          "description": "`java -jar <executable>`; JVM options come from `interpreter_args`.",
+          "type": "string"
+        },
+        {
+          "const": "powershell",
+          "description": "`powershell`/`pwsh -NoProfile -NonInteractive -File <executable>`.",
+          "type": "string"
+        },
+        {
+          "const": "bash",
+          "description": "`bash --noprofile --norc -- <executable>` (Linux only).",
+          "type": "string"
+        },
+        {
+          "const": "cmd",
+          "description": "Windows batch file (Windows only). The batch file itself is the program, so the\nspawner's batch argument escaping applies; `cmd /c` is never built by hand.",
+          "type": "string"
+        }
+      ]
+    },
+    "ItemRef": {
+      "additionalProperties": false,
+      "description": "The identity of a config item; absent parts are empty.",
+      "properties": {
+        "category": {
+          "description": "INI section.",
+          "type": "string"
+        },
+        "key": {
+          "description": "Key inside the section or path.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Format-specific locator.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LaunchOption": {
+      "additionalProperties": false,
+      "description": "An optional group of arguments declared by the definition.",
+      "properties": {
+        "args": {
+          "description": "Arguments appended after the step args when enabled.",
+          "items": {
+            "$ref": "#/$defs/Template"
+          },
+          "type": "array"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Whether the option is on.",
+          "type": "boolean"
+        },
+        "friendly_name": {
+          "description": "Display name in the UI.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Stable key that overlays use to toggle the option.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "args"
+      ],
+      "type": "object"
+    },
+    "LaunchStep": {
+      "additionalProperties": false,
+      "description": "One process started for the server.",
+      "properties": {
+        "args": {
+          "default": [],
+          "description": "Arguments; each renders to exactly one argv element.",
+          "items": {
+            "$ref": "#/$defs/Template"
+          },
+          "type": "array"
+        },
+        "env": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Template"
+          },
+          "description": "Extra environment variables for the process.",
+          "type": "object"
+        },
+        "executable": {
+          "description": "Relative path inside the install dir: the program, or the script or jar for an interpreter.",
+          "type": "string"
+        },
+        "extra_args": {
+          "description": "Free-form extra arguments; setting any requires an admin.",
+          "items": {
+            "$ref": "#/$defs/Template"
+          },
+          "type": "array"
+        },
+        "interpreter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interpreter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Allowlisted interpreter that runs `executable`."
+        },
+        "interpreter_args": {
+          "description": "Interpreter options before the script (JVM options for `java` only).",
+          "items": {
+            "$ref": "#/$defs/Template"
+          },
+          "type": "array"
+        },
+        "key": {
+          "description": "Stable key that overlays use to toggle options and set extra args.",
+          "type": "string"
+        },
+        "options": {
+          "description": "Allowlisted optional arguments that profiles may toggle.",
+          "items": {
+            "$ref": "#/$defs/LaunchOption"
+          },
+          "type": "array"
+        },
+        "os": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Os"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Restrict the step to one OS; `None` runs on both."
+        },
+        "primary": {
+          "description": "The step whose process is the game: the server counts as running while it runs, and\nreadiness, stop, RCON and the query probe apply to it. At most one applicable step per\nOS may set it; without one the last step in start order is the primary.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "priority": {
+          "default": 0,
+          "description": "Lower priorities start first; equal priorities keep declaration order.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "executable"
+      ],
+      "type": "object"
+    },
+    "ModFileLayout": {
+      "description": "How each mod's files are placed in the mods directory.",
+      "oneOf": [
+        {
+          "const": "folder",
+          "description": "Every mod gets its own folder (named after the workshop item or the file).",
+          "type": "string"
+        },
+        {
+          "const": "flat",
+          "description": "Files go straight into the mods directory (plugin jars, flat archives).",
+          "type": "string"
+        }
+      ]
+    },
+    "ModSpec": {
+      "additionalProperties": false,
+      "description": "Where and how a game loads mods.",
+      "properties": {
+        "file_layout": {
+          "$ref": "#/$defs/ModFileLayout",
+          "default": "folder",
+          "description": "How each mod's files are placed in the mods directory."
+        },
+        "mod_dir": {
+          "description": "Key of the `mod_path_root` resource whose path is the mods directory.",
+          "type": "string"
+        },
+        "workshop_app_id": {
+          "description": "Steam app whose workshop items the game loads; workshop mods need it.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mod_dir"
+      ],
+      "type": "object"
+    },
+    "Os": {
+      "description": "Target operating system of a path or launch step.",
+      "oneOf": [
+        {
+          "const": "windows",
+          "description": "Windows hosts.",
+          "type": "string"
+        },
+        {
+          "const": "linux",
+          "description": "Linux hosts.",
+          "type": "string"
+        }
+      ]
+    },
+    "PortOffset": {
+      "additionalProperties": false,
+      "description": "A port fixed relative to another role, such as query = game + 1.",
+      "properties": {
+        "offset": {
+          "description": "Offset added to the base port (1 to 1000).",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "role": {
+          "$ref": "#/$defs/PortRole",
+          "description": "Base role."
+        }
+      },
+      "required": [
+        "role",
+        "offset"
+      ],
+      "type": "object"
+    },
+    "PortProtocol": {
+      "description": "Transport protocol of a port.",
+      "oneOf": [
+        {
+          "const": "tcp",
+          "description": "TCP only.",
+          "type": "string"
+        },
+        {
+          "const": "udp",
+          "description": "UDP only.",
+          "type": "string"
+        },
+        {
+          "const": "both",
+          "description": "TCP and UDP on the same number.",
+          "type": "string"
+        }
+      ]
+    },
+    "PortRequirement": {
+      "additionalProperties": false,
+      "description": "One port the server needs.",
+      "properties": {
+        "offset_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortOffset"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fixed offset from another role instead of free allocation."
+        },
+        "protocol": {
+          "$ref": "#/$defs/PortProtocol",
+          "description": "Transport protocol."
+        },
+        "role": {
+          "$ref": "#/$defs/PortRole",
+          "description": "Port role."
+        }
+      },
+      "required": [
+        "role",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "PortRole": {
+      "description": "Role of a server port.",
+      "oneOf": [
+        {
+          "const": "game",
+          "description": "Main game port.",
+          "type": "string"
+        },
+        {
+          "const": "peer",
+          "description": "Peer or secondary game port.",
+          "type": "string"
+        },
+        {
+          "const": "query",
+          "description": "Query port.",
+          "type": "string"
+        },
+        {
+          "const": "rcon",
+          "description": "RCON port.",
+          "type": "string"
+        }
+      ]
+    },
+    "PortSpec": {
+      "additionalProperties": false,
+      "description": "Ports the server needs.",
+      "properties": {
+        "ports": {
+          "default": [],
+          "description": "One entry per role.",
+          "items": {
+            "$ref": "#/$defs/PortRequirement"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "QueryProtocol": {
+      "description": "Status query protocol.",
+      "oneOf": [
+        {
+          "const": "a2s",
+          "description": "Valve A2S over UDP.",
+          "type": "string"
+        },
+        {
+          "const": "minecraft",
+          "description": "Minecraft Server List Ping over TCP.",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "description": "No query support.",
+          "type": "string"
+        }
+      ]
+    },
+    "QuerySpec": {
+      "additionalProperties": false,
+      "description": "Query specification.",
+      "properties": {
+        "port_role": {
+          "$ref": "#/$defs/PortRole",
+          "description": "Port role the query targets."
+        },
+        "protocol": {
+          "$ref": "#/$defs/QueryProtocol",
+          "description": "Query protocol."
+        }
+      },
+      "required": [
+        "protocol",
+        "port_role"
+      ],
+      "type": "object"
+    },
+    "QuiesceChannel": {
+      "description": "How quiesce commands reach the game.",
+      "oneOf": [
+        {
+          "const": "console",
+          "description": "The game's console input.",
+          "type": "string"
+        },
+        {
+          "const": "rcon",
+          "description": "The game's RCON port, with the server's RCON password.",
+          "type": "string"
+        }
+      ]
+    },
+    "QuiesceSpec": {
+      "additionalProperties": false,
+      "description": "Console commands that pause and flush the game's saves while a backup is written, for\nexample `save-off` and `save-all flush` before and `save-on` after.",
+      "properties": {
+        "after": {
+          "default": [],
+          "description": "Sent in order after the archive is written, also when it failed.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "before": {
+          "default": [],
+          "description": "Sent in order before the archive is written.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "via": {
+          "$ref": "#/$defs/QuiesceChannel",
+          "description": "Where the commands go: the game's console (default) or its RCON port."
+        },
+        "wait_secs": {
+          "default": 0,
+          "description": "Seconds to wait after the `before` commands.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ReadinessCheck": {
+      "description": "One readiness signal; any passing signal marks the server ready.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The port for `role` is listening.",
+          "properties": {
+            "role": {
+              "$ref": "#/$defs/PortRole",
+              "description": "Port role from the port spec."
+            },
+            "type": {
+              "const": "port",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The query probe succeeds.",
+          "properties": {
+            "type": {
+              "const": "query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A console line matches `pattern` (Rust `regex` syntax).",
+          "properties": {
+            "pattern": {
+              "description": "Regular expression.",
+              "type": "string"
+            },
+            "type": {
+              "const": "log_regex",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "pattern"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReadinessSpec": {
+      "additionalProperties": false,
+      "description": "Readiness specification.",
+      "properties": {
+        "checks": {
+          "default": [],
+          "description": "Signals checked after start; empty means ready once the process runs.",
+          "items": {
+            "$ref": "#/$defs/ReadinessCheck"
+          },
+          "type": "array"
+        },
+        "stall_timeout_secs": {
+          "default": 900,
+          "description": "Seconds after start without readiness before the server is reported stalled.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Rename": {
+      "description": "A renamed element; servers move their own settings from the old name to the new one.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A renamed resource.",
+          "properties": {
+            "key": {
+              "description": "New key.",
+              "type": "string"
+            },
+            "renamed_from": {
+              "description": "Old key.",
+              "type": "string"
+            },
+            "type": {
+              "const": "resource",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "renamed_from"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A renamed config item.",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/ItemRef",
+              "description": "New identity."
+            },
+            "renamed_from": {
+              "$ref": "#/$defs/ItemRef",
+              "description": "Old identity."
+            },
+            "resource": {
+              "description": "Key of its resource, after any rename of the resource.",
+              "type": "string"
+            },
+            "type": {
+              "const": "item",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "resource",
+            "item",
+            "renamed_from"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A renamed launch step.",
+          "properties": {
+            "key": {
+              "description": "New key.",
+              "type": "string"
+            },
+            "renamed_from": {
+              "description": "Old key.",
+              "type": "string"
+            },
+            "type": {
+              "const": "step",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "renamed_from"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A renamed launch option.",
+          "properties": {
+            "key": {
+              "description": "New key.",
+              "type": "string"
+            },
+            "renamed_from": {
+              "description": "Old key.",
+              "type": "string"
+            },
+            "step": {
+              "description": "Key of its step, after any rename of the step.",
+              "type": "string"
+            },
+            "type": {
+              "const": "option",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "step",
+            "key",
+            "renamed_from"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Requirements": {
+      "additionalProperties": false,
+      "description": "Host prerequisites of a game. The definition only carries them; Woven checks them.",
+      "properties": {
+        "java_min_major": {
+          "description": "Lowest Java major version the game runs on (1 to 99); the operator installs Java.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min_disk_gb": {
+          "description": "Disk space the host needs free for one server, in GB (1 to 1,048,576). The server\nchecks it when a server is created; Woven does not enforce it.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min_ram_mb": {
+          "description": "Memory the host needs free for one server, in MB (1 to 16,777,216). The server checks\nit when a server is created; Woven does not enforce it.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "description": "A file or directory inside the install dir.",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/ContentType",
+          "description": "Content format."
+        },
+        "items": {
+          "default": [],
+          "description": "Config items rendered into the file.",
+          "items": {
+            "$ref": "#/$defs/ConfigItem"
+          },
+          "type": "array"
+        },
+        "key": {
+          "description": "Stable key that overlays use to patch this resource.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ResourceType",
+          "description": "Resource role."
+        },
+        "load_existing": {
+          "default": true,
+          "description": "Merge items into the existing file (true) or overwrite it (false).",
+          "type": "boolean"
+        },
+        "path_linux": {
+          "description": "Relative path on Linux hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path_windows": {
+          "description": "Relative path on Windows hosts.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "restart_required": {
+          "description": "Applying a change to this resource needs a server restart to take effect.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "kind",
+        "content"
+      ],
+      "type": "object"
+    },
+    "ResourceType": {
+      "description": "Resource role, kept from the original vocabulary.",
+      "oneOf": [
+        {
+          "const": "mod_path_root",
+          "description": "Root directory for mods.",
+          "type": "string"
+        },
+        {
+          "const": "config_path_root",
+          "description": "Root directory for config files.",
+          "type": "string"
+        },
+        {
+          "const": "log_path_root",
+          "description": "Root directory for log files.",
+          "type": "string"
+        },
+        {
+          "const": "log_file",
+          "description": "A single log file.",
+          "type": "string"
+        },
+        {
+          "const": "config_file",
+          "description": "A config file rendered from config items.",
+          "type": "string"
+        },
+        {
+          "const": "script_file",
+          "description": "A script file run by an interpreter.",
+          "type": "string"
+        },
+        {
+          "const": "executable",
+          "description": "An executable file.",
+          "type": "string"
+        },
+        {
+          "const": "save_data",
+          "description": "A save data file.",
+          "type": "string"
+        },
+        {
+          "const": "save_path_root",
+          "description": "Root directory for save data.",
+          "type": "string"
+        },
+        {
+          "const": "backup_path",
+          "description": "A path included in backups.",
+          "type": "string"
+        }
+      ]
+    },
+    "StopMethod": {
+      "description": "How a server is asked to stop before it is killed.",
+      "oneOf": [
+        {
+          "const": "signal",
+          "description": "SIGTERM to the process group (Linux) or `CTRL_BREAK_EVENT` (Windows).",
+          "type": "string"
+        },
+        {
+          "const": "stdin",
+          "description": "Write `command` to the server's stdin.",
+          "type": "string"
+        },
+        {
+          "const": "rcon",
+          "description": "Send `command` over RCON.",
+          "type": "string"
+        }
+      ]
+    },
+    "StopSpec": {
+      "additionalProperties": false,
+      "description": "Graceful stop specification.",
+      "properties": {
+        "command": {
+          "description": "Single-line command for `stdin` and `rcon`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "graceful_timeout_secs": {
+          "default": 60,
+          "description": "Seconds to wait before killing the process tree.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "method": {
+          "$ref": "#/$defs/StopMethod",
+          "default": "signal",
+          "description": "Stop method."
+        }
+      },
+      "type": "object"
+    },
+    "Template": {
+      "description": "Text with placeholders `{{gw.<name>}}`; names: server_name, password, admin_password, rcon_password, game_port, peer_port, query_port, rcon_port, max_players, install_dir, memory_min, memory_max, eula_accepted",
+      "maxLength": 65536,
+      "type": "string"
+    },
+    "Tested": {
+      "additionalProperties": false,
+      "description": "A combination somebody ran the entry on.",
+      "properties": {
+        "date": {
+          "description": "Day of the test, `YYYY-MM-DD`.",
+          "type": "string"
+        },
+        "game_version": {
+          "description": "Version of the game.",
+          "type": "string"
+        },
+        "os": {
+          "$ref": "#/$defs/Os",
+          "description": "Operating system of the host."
+        }
+      },
+      "required": [
+        "game_version",
+        "os",
+        "date"
+      ],
+      "type": "object"
+    },
+    "VersionCheckConfig": {
+      "additionalProperties": false,
+      "description": "What to fetch and which parts of the answer to use.",
+      "properties": {
+        "download_url_selector": {
+          "default": null,
+          "description": "Selector of the download URL, in the second response when `follow` is set.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "follow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Follow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One further request whose response the download selectors read."
+        },
+        "hash_algo": {
+          "$ref": "#/$defs/HashAlgo",
+          "default": "sha256",
+          "description": "Algorithm of the published hash."
+        },
+        "hash_selector": {
+          "default": null,
+          "description": "Selector of the published hash of the download, in the same response.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "URL to fetch; https unless the host is on `net.allowed_private_hosts`.",
+          "type": "string"
+        },
+        "version_selector": {
+          "description": "Selector of the version in the first response: `.` for the whole body or a `JSONPath`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "version_selector"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The document of one game.",
+  "properties": {
+    "changes": {
+      "$ref": "#/$defs/Changes",
+      "description": "Renamed and removed parts of the definition."
+    },
+    "definition": {
+      "$ref": "#/$defs/Definition",
+      "description": "The definition of the default profile."
+    },
+    "eula": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Eula"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "License agreement the user must accept."
+    },
+    "game": {
+      "$ref": "#/$defs/GameInfo",
+      "description": "Catalog metadata."
+    },
+    "id": {
+      "description": "Stable id; equal to the slug and to the name of the entry's folder.",
+      "type": "string"
+    },
+    "paths_revision": {
+      "description": "Raised by every change of the save or backup paths; such an update waits for an admin.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "steam_app_id": {
+      "description": "Steam app id of the game.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "steam_server_app_id": {
+      "description": "Steam app id of the dedicated server; an entry with one is a Steam game.",
+      "format": "int64",
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tested": {
+      "default": [],
+      "description": "Where the entry was tried; empty means untested.",
+      "items": {
+        "$ref": "#/$defs/Tested"
+      },
+      "type": "array"
+    },
+    "version_check": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EntryCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Version check of a game that does not come from Steam."
+    }
+  },
+  "required": [
+    "id",
+    "game",
+    "definition"
+  ],
+  "title": "Entry",
+  "type": "object"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "soulmask-linux",
+  "game": {
+    "slug": "soulmask-linux",
+    "name": "Soulmask (Linux)",
+    "description": "Soulmask dedicated server for Linux from CampFire Studio. Steam installs it without an account.",
+    "supports_windows": false,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/2646460/",
+    "developers": [
+      "CampFire Studio"
+    ],
+    "publishers": [
+      "Qooland Games"
+    ],
+    "genres": [
+      "Adventure",
+      "Indie",
+      "RPG",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 2646460,
+  "steam_server_app_id": 3017300,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "WS/Saved/Worlds/Dedicated",
+        "path_linux": "WS/Saved/Worlds/Dedicated"
+      },
+      {
+        "key": "gameplay-settings",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "WS/Saved/GameplaySettings/GameXishu.json",
+        "path_linux": "WS/Saved/GameplaySettings/GameXishu.json"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "linux",
+        "executable": "WSServer.sh",
+        "interpreter": "bash",
+        "args": [
+          "Level01_Main",
+          "-server",
+          "-log",
+          "-UTF8Output",
+          "-forcepassthrough",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-SteamServerName={{gw.server_name}}",
+          "-PSW={{gw.password}}",
+          "-adminpsw={{gw.admin_password}}"
+        ],
+        "options": [
+          {
+            "key": "player-limit",
+            "args": [
+              "-MaxPlayers={{gw.max_players}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Set the player limit",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

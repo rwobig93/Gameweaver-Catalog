@@ -1,0 +1,173 @@
+{
+  "id": "humanitz",
+  "game": {
+    "slug": "humanitz",
+    "name": "HumanitZ",
+    "description": "HumanitZ dedicated server from Yodubzz Studios. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1766060/",
+    "developers": [
+      "Yodubzz Studios"
+    ],
+    "publishers": [
+      "indie.io"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1766060,
+  "steam_server_app_id": 2728330,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "HumanitZServer/GameServerSettings.ini",
+        "path_linux": "HumanitZServer/GameServerSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "Host Settings",
+            "key": "ServerName",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "Host Settings",
+            "key": "Password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          },
+          {
+            "category": "Host Settings",
+            "key": "AdminPass",
+            "value": "\"{{gw.admin_password}}\"",
+            "friendly_name": "Admin password"
+          },
+          {
+            "category": "Host Settings",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "category": "Host Settings",
+            "key": "SaveName",
+            "value": "\"{{gw.var.world}}\"",
+            "friendly_name": "Save name"
+          },
+          {
+            "category": "Host Settings",
+            "key": "SearchID",
+            "value": "\"{{gw.var.search_id}}\"",
+            "friendly_name": "Search ID"
+          },
+          {
+            "category": "Host Settings",
+            "key": "RCONEnabled",
+            "value": "false",
+            "friendly_name": "Enable RCON"
+          }
+        ]
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "HumanitZServer/Saved/SaveGames",
+        "path_linux": "HumanitZServer/Saved/SaveGames"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "TSSGameServer.exe",
+        "args": [
+          "-log",
+          "-port={{gw.game_port}}",
+          "-queryport={{gw.query_port}}",
+          "-steamservername={{gw.server_name}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "HumanitZServer/Binaries/Linux/HumanitZServer-Linux-Shipping",
+        "args": [
+          "-log",
+          "-port={{gw.game_port}}",
+          "-queryport={{gw.query_port}}",
+          "-steamservername={{gw.server_name}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "steam_branch": {
+      "linux": "linuxbranch"
+    },
+    "variables": {
+      "world": {
+        "label": "Save name",
+        "default": "DedicatedSaveMP"
+      },
+      "search_id": {
+        "label": "Search ID",
+        "default": "Gameweaver_Private",
+        "help": "HumanitZ_Dedicated lists the server publicly. With another ID players search for that ID"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

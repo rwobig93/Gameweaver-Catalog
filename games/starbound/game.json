@@ -1,0 +1,137 @@
+{
+  "id": "starbound",
+  "game": {
+    "slug": "starbound",
+    "name": "Starbound",
+    "description": "Starbound dedicated server from Chucklefish. Steam installs it only with an account that owns Starbound.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/211820/",
+    "developers": [
+      "Chucklefish"
+    ],
+    "publishers": [
+      "Chucklefish"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 211820,
+  "steam_server_app_id": 211820,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "storage/starbound_server.config",
+        "path_linux": "storage/starbound_server.config",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/gameServerPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/serverName",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/maxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/allowAnonymousConnections",
+            "value": "false",
+            "friendly_name": "Let players join without an account"
+          },
+          {
+            "path": "/serverUsers/player",
+            "value": "{\"admin\":false,\"password\":\"{{gw.password}}\"}",
+            "friendly_name": "Account \"player\" and its password"
+          },
+          {
+            "path": "/serverUsers/admin",
+            "value": "{\"admin\":true,\"password\":\"{{gw.admin_password}}\"}",
+            "friendly_name": "Account \"admin\" and its password",
+            "omit_when_empty": true
+          },
+          {
+            "path": "/runRconServer",
+            "value": "false",
+            "friendly_name": "Enable RCON"
+          }
+        ]
+      },
+      {
+        "key": "universe",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "storage/universe",
+        "path_linux": "storage/universe"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "win64/starbound_server.exe",
+        "args": [],
+        "working_dir": "win64"
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "linux/run-server.sh",
+        "interpreter": "bash",
+        "args": [],
+        "working_dir": "linux"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 8
+      }
+    }
+  }
+}

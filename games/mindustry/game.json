@@ -1,0 +1,128 @@
+{
+  "id": "mindustry",
+  "game": {
+    "slug": "mindustry",
+    "name": "Mindustry",
+    "description": "Mindustry dedicated server from the GitHub releases of its developer. Needs Java 17 or newer on the host. A restart begins a new game.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1127400/",
+    "developers": [
+      "AnukenDev"
+    ],
+    "publishers": [
+      "AnukenDev"
+    ],
+    "genres": [
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 1127400,
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/Anuken/Mindustry/releases/latest",
+      "version_selector": "$.tag_name",
+      "download_url_selector": "$.assets[?@.name=='server-release.jar'].browser_download_url",
+      "hash_selector": "$.assets[?@.name=='server-release.jar'].digest",
+      "hash_algo": "sha256"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-jar",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "server-release.jar",
+        "path_linux": "server-release.jar"
+      },
+      {
+        "key": "data",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "config",
+        "path_linux": "config"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "server-release.jar",
+        "interpreter": "java",
+        "args": [
+          "config port {{gw.game_port}},config name {{gw.var.server_name}},config autosave true,host"
+        ],
+        "options": [
+          {
+            "key": "map",
+            "args": [
+              "{{gw.var.map}}",
+              "{{gw.var.mode}}"
+            ],
+            "enabled": false,
+            "friendly_name": "Choose the map and mode (else a random survival map)"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "requires": {
+      "java_min_major": 17
+    },
+    "variables": {
+      "server_name": {
+        "label": "Server name",
+        "default": "Mindustry Server",
+        "help": "Shown to players. Letters, digits, spaces, _ - and ."
+      },
+      "map": {
+        "label": "Map",
+        "default": "Maze",
+        "help": "Used with the option to choose the map. Write spaces in a map name as _"
+      },
+      "mode": {
+        "label": "Mode",
+        "default": "survival",
+        "choices": [
+          "survival",
+          "sandbox",
+          "attack",
+          "pvp"
+        ]
+      }
+    }
+  }
+}

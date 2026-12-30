@@ -1,0 +1,126 @@
+{
+  "id": "return-to-moria",
+  "game": {
+    "slug": "return-to-moria",
+    "name": "The Lord of the Rings: Return to Moria",
+    "description": "Return to Moria dedicated server from Free Range Games. Steam installs it without an account, on Windows only.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/2933130/",
+    "developers": [
+      "Free Range Games"
+    ],
+    "publishers": [
+      "North Beach Games"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 2933130,
+  "steam_server_app_id": 3349480,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "MoriaServerConfig.ini",
+        "path_linux": "MoriaServerConfig.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "Main",
+            "key": "OptionalPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Server password"
+          },
+          {
+            "category": "World",
+            "key": "Name",
+            "value": "\"{{gw.var.world}}\"",
+            "friendly_name": "World name"
+          },
+          {
+            "category": "Host",
+            "key": "ListenPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          }
+        ]
+      },
+      {
+        "key": "permissions",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "MoriaServerPermissions.txt",
+        "path_linux": "MoriaServerPermissions.txt"
+      },
+      {
+        "key": "rules",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "MoriaServerRules.txt",
+        "path_linux": "MoriaServerRules.txt"
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Moria/Saved/SaveGamesDedicated",
+        "path_linux": "Moria/Saved/SaveGamesDedicated"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "MoriaServer.exe",
+        "args": []
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "Gameweaver",
+        "help": "A world with this name is loaded, else it is made. Players see the name"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

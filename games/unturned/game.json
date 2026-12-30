@@ -60,17 +60,17 @@
           },
           {
             "path": "line:4",
-            "value": "MaxPlayers 8",
+            "value": "MaxPlayers {{gw.max_players}}",
             "friendly_name": "Player limit (MaxPlayers, 1 to 200)"
           },
           {
             "path": "line:5",
-            "value": "Map PEI",
+            "value": "Map {{gw.var.map}}",
             "friendly_name": "Map (Map)"
           },
           {
             "path": "line:6",
-            "value": "Mode Normal",
+            "value": "Mode {{gw.var.difficulty}}",
             "friendly_name": "Difficulty (Mode: Easy, Normal or Hard)"
           }
         ]
@@ -83,7 +83,7 @@
         "executable": "ServerHelper.bat",
         "interpreter": "cmd",
         "args": [
-          "+LanServer/Gameweaver"
+          "+{{gw.var.server_type}}/Gameweaver"
         ]
       },
       {
@@ -92,7 +92,7 @@
         "executable": "ServerHelper.sh",
         "interpreter": "bash",
         "args": [
-          "+LanServer/Gameweaver"
+          "+{{gw.var.server_type}}/Gameweaver"
         ]
       }
     ],
@@ -139,6 +139,34 @@
           "Save"
         ],
         "wait_secs": 10
+      }
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "PEI"
+      },
+      "difficulty": {
+        "label": "Difficulty",
+        "default": "Normal",
+        "choices": [
+          "Easy",
+          "Normal",
+          "Hard"
+        ]
+      },
+      "server_type": {
+        "label": "Server type",
+        "default": "LanServer",
+        "choices": [
+          "LanServer",
+          "InternetServer"
+        ]
       }
     }
   }

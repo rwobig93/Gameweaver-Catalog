@@ -1,0 +1,244 @@
+{
+  "id": "openttd",
+  "game": {
+    "slug": "openttd",
+    "name": "OpenTTD",
+    "description": "OpenTTD dedicated server. You upload a graphics set such as OpenGFX before the first start.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://www.openttd.org/",
+    "developers": [
+      "OpenTTD Team"
+    ],
+    "publishers": [
+      "OpenTTD Team"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 1536610,
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "cdn.openttd.org"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/OpenTTD/OpenTTD/releases/latest",
+      "version_selector": "$.tag_name",
+      "hash_algo": "sha256",
+      "os_names": {
+        "windows": "windows-win64.zip",
+        "linux": "linux-generic-amd64.tar.xz"
+      },
+      "download_url_template": "https://cdn.openttd.org/openttd-releases/{version}/openttd-{version}-{os}",
+      "file_name_template": "openttd-{version}-{os}",
+      "hash_file": {
+        "url_template": "https://cdn.openttd.org/openttd-releases/{version}/openttd-{version}-{os}.sha256sum"
+      }
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "openttd.cfg",
+        "path_linux": "openttd.cfg",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "network",
+            "key": "server_port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "category": "network",
+            "key": "max_clients",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "category": "network",
+            "key": "server_game_type",
+            "value": "{{gw.var.visibility}}",
+            "friendly_name": "Visibility"
+          },
+          {
+            "category": "network",
+            "key": "server_name",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name (first start)"
+          },
+          {
+            "category": "network",
+            "key": "server_password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password (first start)",
+            "omit_when_empty": true
+          },
+          {
+            "category": "network",
+            "key": "rcon_password",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "RCON password (first start)",
+            "omit_when_empty": true
+          },
+          {
+            "category": "gui",
+            "key": "autosave_on_exit",
+            "value": "true",
+            "friendly_name": "Save on stop"
+          }
+        ]
+      },
+      {
+        "key": "private",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "private.cfg",
+        "path_linux": "private.cfg",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "network",
+            "key": "server_name",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          }
+        ]
+      },
+      {
+        "key": "secrets",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "secrets.cfg",
+        "path_linux": "secrets.cfg",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "network",
+            "key": "server_password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password",
+            "omit_when_empty": true
+          },
+          {
+            "category": "network",
+            "key": "rcon_password",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "RCON password",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "save",
+        "path_linux": "save"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "openttd.exe",
+        "args": [
+          "-D",
+          "-X",
+          "-c",
+          "openttd.cfg"
+        ],
+        "options": [
+          {
+            "key": "continue",
+            "args": [
+              "-g",
+              "save/autosave/exit.sav"
+            ],
+            "enabled": false,
+            "friendly_name": "Continue the game saved at the last stop"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "openttd",
+        "args": [
+          "-D",
+          "-X",
+          "-c",
+          "openttd.cfg"
+        ],
+        "options": [
+          {
+            "key": "continue",
+            "args": [
+              "-g",
+              "save/autosave/exit.sav"
+            ],
+            "enabled": false,
+            "friendly_name": "Continue the game saved at the last stop"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "archive_folder": {
+      "windows": "*",
+      "linux": "*"
+    },
+    "values": {
+      "max_players": {
+        "default": 25,
+        "help": "2 to 255"
+      }
+    },
+    "variables": {
+      "visibility": {
+        "label": "Visibility",
+        "default": "local",
+        "choices": [
+          "local",
+          "invite-only",
+          "public"
+        ],
+        "help": "local is not announced, public is listed"
+      }
+    }
+  }
+}

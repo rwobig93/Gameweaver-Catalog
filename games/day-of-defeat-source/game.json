@@ -1,0 +1,180 @@
+{
+  "id": "day-of-defeat-source",
+  "game": {
+    "slug": "day-of-defeat-source",
+    "name": "Day of Defeat: Source",
+    "description": "Day of Defeat: Source dedicated server from Valve. Steam installs it without an account. The server can be listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/300/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 300,
+  "steam_server_app_id": 232290,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "dod/cfg/gameweaver.cfg",
+        "path_linux": "dod/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "dod/cfg/server.cfg",
+        "path_linux": "dod/cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "srcds.exe",
+        "args": [
+          "-console",
+          "-game",
+          "dod",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "srcds_run",
+        "args": [
+          "-console",
+          "-norestart",
+          "-game",
+          "dod",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "dod_Anzio",
+        "help": "Map the server starts on"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16
+      },
+      "game_token": {
+        "help": "Steam game server login token for app id 300. Make one for each server",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
+    }
+  }
+}

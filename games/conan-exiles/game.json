@@ -1,0 +1,154 @@
+{
+  "id": "conan-exiles",
+  "game": {
+    "slug": "conan-exiles",
+    "name": "Conan Exiles Enhanced",
+    "description": "Conan Exiles Enhanced dedicated server from Funcom. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/440900/",
+    "developers": [
+      "Funcom",
+      "Inflexion Games"
+    ],
+    "publishers": [
+      "Funcom"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Massively Multiplayer",
+      "RPG",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 440900,
+  "steam_server_app_id": 443030,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "engine",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ConanSandbox/Saved/Config/WindowsServer/Engine.ini",
+        "path_linux": "ConanSandbox/Saved/Config/LinuxServer/Engine.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "OnlineSubsystem",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "OnlineSubsystem",
+            "key": "ServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          }
+        ]
+      },
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ConanSandbox/Saved/Config/WindowsServer/ServerSettings.ini",
+        "path_linux": "ConanSandbox/Saved/Config/LinuxServer/ServerSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "ServerSettings",
+            "key": "AdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "ConanSandbox/Saved",
+        "path_linux": "ConanSandbox/Saved"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "ConanSandboxServer.exe",
+        "args": [
+          "-log",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-MaxPlayers={{gw.max_players}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "ConanSandbox/Binaries/Linux/ConanSandboxServer",
+        "args": [
+          "ConanSandbox",
+          "-log",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-MaxPlayers={{gw.max_players}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 40
+      }
+    }
+  }
+}

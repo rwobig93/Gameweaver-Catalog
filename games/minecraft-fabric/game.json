@@ -1,0 +1,259 @@
+{
+  "id": "minecraft-fabric",
+  "game": {
+    "slug": "minecraft-fabric",
+    "name": "Minecraft Fabric",
+    "description": "Fabric server for Minecraft Java Edition with mod support. Needs Java 25 on the host and acceptance of the Minecraft EULA.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://www.minecraft.net/",
+    "developers": [
+      "FabricMC"
+    ],
+    "publishers": [
+      "FabricMC"
+    ],
+    "genres": [
+      "Sandbox",
+      "Survival"
+    ]
+  },
+  "eula": {
+    "url": "https://www.minecraft.net/en-us/eula",
+    "placeholder": "eula_accepted"
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "meta.fabricmc.net"
+    ],
+    "auto_fetch": false,
+    "config": {
+      "url": "https://meta.fabricmc.net/v2/versions",
+      "version_selector": "$.game[?@.stable==true].version",
+      "values": {
+        "loader": "$.loader[?@.stable==true].version",
+        "installer": "$.installer[?@.stable==true].version"
+      },
+      "version_template": "{version}-{loader}-{installer}",
+      "download_url_template": "https://meta.fabricmc.net/v2/versions/loader/{version}/{loader}/{installer}/server/jar",
+      "file_name_template": "fabric-server.jar"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-jar",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "fabric-server.jar",
+        "path_linux": "fabric-server.jar"
+      },
+      {
+        "key": "eula",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "eula.txt",
+        "path_linux": "eula.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "eula={{gw.eula_accepted}}",
+            "friendly_name": "EULA accepted"
+          }
+        ]
+      },
+      {
+        "key": "server-properties",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "server-port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "key": "max-players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "motd",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Message of the day"
+          },
+          {
+            "key": "enable-status",
+            "value": "true"
+          },
+          {
+            "key": "enable-rcon",
+            "value": "true",
+            "friendly_name": "Enable RCON"
+          },
+          {
+            "key": "rcon.port",
+            "value": "{{gw.rcon_port}}",
+            "friendly_name": "RCON port"
+          },
+          {
+            "key": "rcon.password",
+            "value": "{{gw.rcon_password}}",
+            "friendly_name": "RCON password"
+          }
+        ]
+      },
+      {
+        "key": "latest-log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "logs/latest.log",
+        "path_linux": "logs/latest.log"
+      },
+      {
+        "key": "world",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "world",
+        "path_linux": "world"
+      },
+      {
+        "key": "backup-world",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "world",
+        "path_linux": "world"
+      },
+      {
+        "key": "backup-properties",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server.properties",
+        "path_linux": "server.properties"
+      },
+      {
+        "key": "backup-mods",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "mods",
+        "path_linux": "mods"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "config",
+        "path_linux": "config"
+      },
+      {
+        "key": "backup-ops",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "ops.json",
+        "path_linux": "ops.json"
+      },
+      {
+        "key": "backup-whitelist",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "whitelist.json",
+        "path_linux": "whitelist.json"
+      },
+      {
+        "key": "backup-banned-players",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "banned-players.json",
+        "path_linux": "banned-players.json"
+      },
+      {
+        "key": "backup-banned-ips",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "banned-ips.json",
+        "path_linux": "banned-ips.json"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "fabric-server.jar",
+        "interpreter": "java",
+        "interpreter_args": [
+          "-Xms{{gw.memory_min}}",
+          "-Xmx{{gw.memory_max}}"
+        ],
+        "args": [
+          "--nogui"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "stop",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Done \\("
+        },
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "minecraft",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        },
+        {
+          "role": "rcon",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "requires": {
+      "java_min_major": 25
+    },
+    "backup": {
+      "exclude_globs": [
+        "session.lock"
+      ],
+      "quiesce": {
+        "before": [
+          "save-off",
+          "save-all flush"
+        ],
+        "after": [
+          "save-on"
+        ],
+        "wait_secs": 5
+      }
+    },
+    "values": {
+      "max_players": {
+        "default": 20
+      },
+      "rcon_password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

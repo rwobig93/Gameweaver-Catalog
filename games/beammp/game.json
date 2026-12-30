@@ -1,0 +1,142 @@
+{
+  "id": "beammp",
+  "game": {
+    "slug": "beammp",
+    "name": "BeamMP",
+    "description": "BeamMP multiplayer server for BeamNG.drive, for Windows hosts. Needs your own AuthKey and the Visual C++ Redistributable.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://beammp.com/",
+    "developers": [
+      "BeamMP"
+    ],
+    "publishers": [
+      "BeamMP"
+    ],
+    "genres": [
+      "Racing",
+      "Simulation"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/BeamMP/BeamMP-Server/releases/latest",
+      "version_selector": "$.tag_name",
+      "download_url_selector": "$.assets[?@.name=='BeamMP-Server.exe'].browser_download_url",
+      "hash_selector": "$.assets[?@.name=='BeamMP-Server.exe'].digest",
+      "hash_algo": "sha256"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "BeamMP-Server.exe"
+      },
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "ServerConfig.toml"
+      },
+      {
+        "key": "resources",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "Resources"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "ServerConfig.toml"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "BeamMP-Server.exe",
+        "env": {
+          "BEAMMP_AUTH_KEY": "{{gw.game_token}}",
+          "BEAMMP_PORT": "{{gw.game_port}}",
+          "BEAMMP_NAME": "{{gw.server_name}}",
+          "BEAMMP_MAX_PLAYERS": "{{gw.max_players}}",
+          "BEAMMP_MAX_CARS": "{{gw.var.max_cars}}",
+          "BEAMMP_MAP": "/levels/{{gw.var.map}}/info.json",
+          "BEAMMP_PRIVATE": "{{gw.var.private}}",
+          "BEAMMP_ALLOW_GUESTS": "{{gw.var.allow_guests}}"
+        }
+      }
+    ],
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      },
+      "game_token": {
+        "required": true,
+        "help": "Your own BeamMP AuthKey, made on the Keymaster page under Keys",
+        "url": "https://keymaster.beammp.com/"
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "gridmap_v2",
+        "help": "Folder name of the level, as in /levels/gridmap_v2/info.json"
+      },
+      "max_cars": {
+        "label": "Cars per player",
+        "default": "1"
+      },
+      "private": {
+        "label": "Private server",
+        "default": "true",
+        "choices": [
+          "true",
+          "false"
+        ],
+        "help": "false lists the server publicly"
+      },
+      "allow_guests": {
+        "label": "Allow guests",
+        "default": "true",
+        "choices": [
+          "true",
+          "false"
+        ]
+      }
+    }
+  }
+}

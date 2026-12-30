@@ -90,9 +90,9 @@
           "+servercfgfile",
           "gameweaver.cfg",
           "+gamemode",
-          "sandbox",
+          "{{gw.var.gamemode}}",
           "+map",
-          "gm_construct"
+          "{{gw.var.map}}"
         ],
         "options": [
           {
@@ -103,6 +103,16 @@
             ],
             "enabled": true,
             "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
           }
         ]
       },
@@ -122,9 +132,9 @@
           "+servercfgfile",
           "gameweaver.cfg",
           "+gamemode",
-          "sandbox",
+          "{{gw.var.gamemode}}",
           "+map",
-          "gm_construct"
+          "{{gw.var.map}}"
         ],
         "options": [
           {
@@ -135,6 +145,16 @@
             ],
             "enabled": true,
             "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
           }
         ]
       }
@@ -174,6 +194,22 @@
         "addon-data",
         "database"
       ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "gm_construct"
+      },
+      "gamemode": {
+        "label": "Gamemode",
+        "default": "sandbox"
+      }
+    },
+    "values": {
+      "game_token": {
+        "help": "Steam game server login token for app id 4000. Make one for each server",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
     }
   }
 }

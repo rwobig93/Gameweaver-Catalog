@@ -1,0 +1,151 @@
+{
+  "id": "astroneer",
+  "game": {
+    "slug": "astroneer",
+    "name": "ASTRONEER",
+    "description": "ASTRONEER dedicated server from System Era, for Windows hosts. Set the public IP address of your host in the game options of the server, or players cannot find it.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/361420/",
+    "developers": [
+      "System Era Softworks"
+    ],
+    "publishers": [
+      "System Era Softworks"
+    ],
+    "genres": [
+      "Adventure",
+      "Indie"
+    ]
+  },
+  "steam_app_id": 361420,
+  "steam_server_app_id": 728470,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "engine",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "Astro/Saved/Config/WindowsServer/Engine.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "URL",
+            "key": "Port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          }
+        ]
+      },
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "Astro/Saved/Config/WindowsServer/AstroServerSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "PublicIP",
+            "value": "{{gw.var.public_ip}}",
+            "friendly_name": "Public IP address"
+          },
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "ServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "MaxPlayerCount",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit (at most 8)"
+          },
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "ConsolePort",
+            "value": "{{gw.rcon_port}}",
+            "friendly_name": "Remote console port"
+          },
+          {
+            "category": "/Script/Astro.AstroServerSettings",
+            "key": "ConsolePassword",
+            "value": "{{gw.rcon_password}}",
+            "friendly_name": "Remote console password"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Astro/Saved/SaveGames"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "AstroServer.exe"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "rcon",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 8
+      },
+      "rcon_password": {
+        "required": true,
+        "generate": true
+      }
+    },
+    "variables": {
+      "public_ip": {
+        "label": "Public IP address",
+        "default": "0.0.0.0",
+        "help": "The address players connect to. Set the public IPv4 address of your host"
+      }
+    }
+  }
+}

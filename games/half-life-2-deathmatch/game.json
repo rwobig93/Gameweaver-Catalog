@@ -1,0 +1,152 @@
+{
+  "id": "half-life-2-deathmatch",
+  "game": {
+    "slug": "half-life-2-deathmatch",
+    "name": "Half-Life 2: Deathmatch",
+    "description": "Half-Life 2: Deathmatch dedicated server from Valve. Steam installs it without an account. The server can be listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/320/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 320,
+  "steam_server_app_id": 232370,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "hl2mp/cfg/gameweaver.cfg",
+        "path_linux": "hl2mp/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "hl2mp/cfg/server.cfg",
+        "path_linux": "hl2mp/cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "srcds.exe",
+        "args": [
+          "-console",
+          "-game",
+          "hl2mp",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "srcds_run",
+        "args": [
+          "-console",
+          "-norestart",
+          "-game",
+          "hl2mp",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "dm_lockdown",
+        "help": "Map the server starts on"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

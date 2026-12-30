@@ -1,0 +1,159 @@
+{
+  "id": "luanti",
+  "game": {
+    "slug": "luanti",
+    "name": "Luanti",
+    "description": "Luanti (formerly Minetest) server, for Windows hosts. You upload a game before the first start.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://www.luanti.org/",
+    "developers": [
+      "Luanti Team"
+    ],
+    "publishers": [
+      "Luanti Team"
+    ],
+    "genres": [
+      "Sandbox"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/luanti-org/luanti/releases/latest",
+      "version_selector": "$.tag_name",
+      "download_url_selector": "$.assets[?@.name=='luanti-{version}-win64.zip'].browser_download_url",
+      "hash_selector": "$.assets[?@.name=='luanti-{version}-win64.zip'].digest",
+      "hash_algo": "sha256"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "minetest.conf",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "server_name",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "key": "max_users",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "default_password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Password of new players",
+            "omit_when_empty": true
+          },
+          {
+            "key": "server_announce",
+            "value": "false",
+            "friendly_name": "List publicly"
+          }
+        ]
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "worlds"
+      },
+      {
+        "key": "backup-mods",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "mods"
+      },
+      {
+        "key": "log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "debug.txt"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "bin/luanti.exe",
+        "args": [
+          "--server",
+          "--config",
+          "{{gw.install_dir}}/minetest.conf",
+          "--world",
+          "{{gw.install_dir}}/worlds/{{gw.var.world}}",
+          "--port",
+          "{{gw.game_port}}",
+          "--logfile",
+          "{{gw.install_dir}}/debug.txt"
+        ],
+        "options": [
+          {
+            "key": "game",
+            "args": [
+              "--gameid",
+              "{{gw.var.game}}"
+            ],
+            "enabled": false,
+            "friendly_name": "Choose the game (needed with more than one installed game)"
+          }
+        ]
+      }
+    ],
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "archive_folder": {
+      "windows": "*"
+    },
+    "values": {
+      "max_players": {
+        "default": 15
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "world",
+        "help": "Folder below worlds. Another name loads or creates another world"
+      },
+      "game": {
+        "label": "Game",
+        "default": "minetest_game",
+        "help": "Id of an installed game, used with the option to choose the game"
+      }
+    }
+  }
+}

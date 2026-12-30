@@ -1,0 +1,126 @@
+{
+  "id": "enshrouded",
+  "game": {
+    "slug": "enshrouded",
+    "name": "Enshrouded",
+    "description": "Enshrouded dedicated server from Keen Games, for Windows hosts. Steam installs it without an account. The server is visible to all players, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/1203620/",
+    "developers": [
+      "Keen Games GmbH"
+    ],
+    "publishers": [
+      "Keen Games GmbH"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1203620,
+  "steam_server_app_id": 2278520,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "savegame"
+      },
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "enshrouded_server.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/name",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/saveDirectory",
+            "value": "\"./savegame\""
+          },
+          {
+            "path": "/logDirectory",
+            "value": "\"./logs\""
+          },
+          {
+            "path": "/queryPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Server port"
+          },
+          {
+            "path": "/slotCount",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/userGroups",
+            "value": "[{\"name\":\"Friend\",\"password\":\"{{gw.password}}\",\"canKickBan\":false,\"canAccessInventories\":true,\"canEditBase\":true,\"canExtendBase\":true,\"reservedSlots\":0}]",
+            "friendly_name": "Player groups and join password"
+          },
+          {
+            "path": "/userGroups/1",
+            "value": "{\"name\":\"Admin\",\"password\":\"{{gw.admin_password}}\",\"canKickBan\":true,\"canAccessInventories\":true,\"canEditBase\":true,\"canExtendBase\":true,\"reservedSlots\":0}",
+            "friendly_name": "Admin group and password",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "enshrouded_server.exe"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "'HostOnline' \\(up\\)"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 6144
+    },
+    "values": {
+      "max_players": {
+        "default": 16
+      },
+      "password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

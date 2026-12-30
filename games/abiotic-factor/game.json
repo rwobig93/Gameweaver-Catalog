@@ -1,0 +1,107 @@
+{
+  "id": "abiotic-factor",
+  "game": {
+    "slug": "abiotic-factor",
+    "name": "Abiotic Factor",
+    "description": "Abiotic Factor dedicated server from Deep Field Games, for Windows hosts. Steam installs it without an account. The server is listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/427410/",
+    "developers": [
+      "Deep Field Games"
+    ],
+    "publishers": [
+      "Playstack"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 427410,
+  "steam_server_app_id": 2857200,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "AbioticFactor/Saved/SaveGames/Server"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "AbioticFactor/Binaries/Win64/AbioticFactorServer-Win64-Shipping.exe",
+        "args": [
+          "-log",
+          "-useperfthreads",
+          "-PORT={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-ServerPassword={{gw.password}}",
+          "-MaxServerPlayers={{gw.max_players}}",
+          "-WorldSaveName={{gw.var.world}}",
+          "-SteamServerName={{gw.server_name}}"
+        ],
+        "options": [
+          {
+            "key": "admin-password",
+            "args": [
+              "-AdminPassword={{gw.admin_password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Admin password in the game",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "Cascade",
+        "help": "Folder of the world below AbioticFactor/Saved/SaveGames/Server/Worlds"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 6,
+        "help": "1 to 24. The developer does not recommend more than 6"
+      }
+    }
+  }
+}

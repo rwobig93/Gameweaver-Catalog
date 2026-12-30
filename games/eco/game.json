@@ -1,0 +1,140 @@
+{
+  "id": "eco",
+  "game": {
+    "slug": "eco",
+    "name": "Eco",
+    "description": "Eco server from Strange Loop Games. Steam installs it without an account, but the server needs a token of your play.eco account. It is not listed publicly unless you change that.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/382310/",
+    "developers": [
+      "Strange Loop Games"
+    ],
+    "publishers": [
+      "Strange Loop Games"
+    ],
+    "genres": [
+      "Adventure",
+      "Indie",
+      "Simulation",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 382310,
+  "steam_server_app_id": 739590,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "network",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "Configs/Network.eco",
+        "path_linux": "Configs/Network.eco",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/Description",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/Password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "/PublicServer",
+            "value": "false",
+            "friendly_name": "Show in the public server list"
+          },
+          {
+            "path": "/GameServerPort",
+            "value": "{{gw.game_port}}"
+          },
+          {
+            "path": "/WebServerPort",
+            "value": "{{gw.peer_port}}"
+          },
+          {
+            "path": "/DefaultSlots",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Maximum players",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "configs",
+        "kind": "config_path_root",
+        "content": "ignore",
+        "path_windows": "Configs",
+        "path_linux": "Configs"
+      },
+      {
+        "key": "storage",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Storage",
+        "path_linux": "Storage"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "EcoServer.exe",
+        "args": [
+          "-nogui",
+          "-userToken={{gw.game_token}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "EcoServer",
+        "args": [
+          "-nogui",
+          "-userToken={{gw.game_token}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 180
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "peer"
+        }
+      ],
+      "stall_timeout_secs": 3600
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "tcp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "values": {
+      "game_token": {
+        "required": true,
+        "help": "User token of your play.eco account. The server needs it to sign in",
+        "url": "https://play.eco"
+      }
+    }
+  }
+}

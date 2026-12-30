@@ -2,6 +2,8 @@
 
 For everyone who wants to report a problem with a game, ask for one, or add one
 
+Some games are [left out](docs/left-out.md) for now, and help with them is welcome
+
 ## Report a problem
 
 [Open an issue on GitHub](https://github.com/rwobig93/Gameweaver/issues/new/choose) in the main Gameweaver repository. Name the game and its version, your system and its version, and what went wrong. Reports that a profile works help as well, because none is tested yet: see [how to test](docs/testing.md)

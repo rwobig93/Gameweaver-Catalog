@@ -1,0 +1,127 @@
+{
+  "id": "space-station-14",
+  "game": {
+    "slug": "space-station-14",
+    "name": "Space Station 14",
+    "description": "Space Station 14 server. Needs the .NET 10 runtime. You download the server zip from the builds page and upload it.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://spacestation14.com/",
+    "developers": [
+      "Space Wizards Federation"
+    ],
+    "publishers": [
+      "Space Wizards Federation"
+    ],
+    "genres": [
+      "Simulation"
+    ]
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "server_config.toml",
+        "path_linux": "server_config.toml"
+      },
+      {
+        "key": "data",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "data",
+        "path_linux": "data"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server_config.toml",
+        "path_linux": "server_config.toml"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "Robust.Server.exe",
+        "args": [
+          "--cvar",
+          "net.port={{gw.game_port}}",
+          "--cvar",
+          "game.hostname={{gw.server_name}}",
+          "--cvar",
+          "game.soft_max_players={{gw.max_players}}",
+          "--cvar",
+          "console.loginlocal=false"
+        ],
+        "options": [
+          {
+            "key": "hub",
+            "args": [
+              "--cvar",
+              "hub.advertise=true"
+            ],
+            "enabled": false,
+            "friendly_name": "List on the public hub (accepts the hub rules)"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "Robust.Server",
+        "args": [
+          "--cvar",
+          "net.port={{gw.game_port}}",
+          "--cvar",
+          "game.hostname={{gw.server_name}}",
+          "--cvar",
+          "game.soft_max_players={{gw.max_players}}",
+          "--cvar",
+          "console.loginlocal=false"
+        ],
+        "options": [
+          {
+            "key": "hub",
+            "args": [
+              "--cvar",
+              "hub.advertise=true"
+            ],
+            "enabled": false,
+            "friendly_name": "List on the public hub (accepts the hub rules)"
+          }
+        ]
+      }
+    ],
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 30
+      }
+    }
+  }
+}

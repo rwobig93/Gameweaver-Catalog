@@ -1,0 +1,162 @@
+{
+  "id": "runescape-dragonwilds",
+  "game": {
+    "slug": "runescape-dragonwilds",
+    "name": "RuneScape: Dragonwilds",
+    "description": "RuneScape: Dragonwilds dedicated server from Jagex. Steam installs it without an account. It starts only with your Player ID, shown at the bottom of the Settings menu in the game.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1374490/",
+    "developers": [
+      "Jagex Ltd"
+    ],
+    "publishers": [
+      "Jagex Ltd"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1374490,
+  "steam_server_app_id": 4019830,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "RSDragonwilds/Saved/Config/WindowsServer/DedicatedServer.ini",
+        "path_linux": "RSDragonwilds/Saved/Config/Linux/DedicatedServer.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "/Script/Dominion.DedicatedServerSettings",
+            "key": "OwnerId",
+            "value": "{{gw.game_token}}",
+            "friendly_name": "Owner ID (your Player ID)"
+          },
+          {
+            "category": "/Script/Dominion.DedicatedServerSettings",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "/Script/Dominion.DedicatedServerSettings",
+            "key": "DefaultWorldName",
+            "value": "{{gw.var.world}}",
+            "friendly_name": "Name of a new world"
+          },
+          {
+            "category": "/Script/Dominion.DedicatedServerSettings",
+            "key": "AdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          },
+          {
+            "category": "/Script/Dominion.DedicatedServerSettings",
+            "key": "WorldPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "RSDragonwilds/Saved/Savegames",
+        "path_linux": "RSDragonwilds/Saved/Savegames"
+      },
+      {
+        "key": "backup-saved",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "RSDragonwilds/Saved",
+        "path_linux": "RSDragonwilds/Saved"
+      },
+      {
+        "key": "log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "RSDragonwilds/Saved/Logs/RSDragonwilds.log",
+        "path_linux": "RSDragonwilds/Saved/Logs/RSDragonwilds.log"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "RSDragonwildsServer.exe",
+        "args": [
+          "-log",
+          "-Port={{gw.game_port}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "RSDragonwildsServer.sh",
+        "interpreter": "bash",
+        "args": [
+          "-log",
+          "-Port={{gw.game_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 4096
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "game_token": {
+        "required": true,
+        "help": "Your Player ID, not a secret token. Copy it from the bottom of the Settings menu in the game. The server does not start without it.",
+        "url": "https://dragonwilds.runescape.com/news/how-to-dedicated-servers"
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "Name of a new world",
+        "default": "Gameweaver",
+        "help": "Used only while there is no saved world"
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "7-days-to-die",
+  "game": {
+    "slug": "7-days-to-die",
+    "name": "7 Days to Die",
+    "description": "7 Days to Die dedicated server from The Fun Pimps. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/251570/",
+    "developers": [
+      "The Fun Pimps"
+    ],
+    "publishers": [
+      "The Fun Pimps Entertainment LLC"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 251570,
+  "steam_server_app_id": 294420,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "xml",
+        "path_windows": "serverconfig.xml",
+        "path_linux": "serverconfig.xml",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "ServerSettings/property[@name='ServerName']/@value",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "ServerSettings/property[@name='ServerPassword']/@value",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "ServerSettings/property[@name='ServerPort']/@value",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "ServerSettings/property[@name='ServerMaxPlayerCount']/@value",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "ServerSettings/property[@name='ServerVisibility']/@value",
+            "value": "0",
+            "friendly_name": "Server list (2 public, 1 friends, 0 not listed)"
+          },
+          {
+            "path": "ServerSettings/property[@name='GameWorld']/@value",
+            "value": "{{gw.var.world}}",
+            "friendly_name": "World"
+          },
+          {
+            "path": "ServerSettings/property[@name='WorldGenSeed']/@value",
+            "value": "{{gw.var.seed}}",
+            "friendly_name": "Seed of a random world"
+          },
+          {
+            "path": "ServerSettings/property[@name='WorldGenSize']/@value",
+            "value": "{{gw.var.world_size}}",
+            "friendly_name": "Size of a random world"
+          },
+          {
+            "path": "ServerSettings/property[@name='GameName']/@value",
+            "value": "{{gw.var.game_name}}",
+            "friendly_name": "Name of the save game"
+          },
+          {
+            "path": "ServerSettings/property[@name='TelnetEnabled']/@value",
+            "value": "false",
+            "friendly_name": "Telnet console"
+          },
+          {
+            "path": "ServerSettings/property[@name='WebDashboardEnabled']/@value",
+            "value": "false",
+            "friendly_name": "Web dashboard"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "profile/AppData/Roaming/7DaysToDie",
+        "path_linux": ".local/share/7DaysToDie"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "7DaysToDieServer.exe",
+        "args": [
+          "-logfile",
+          "-",
+          "-quit",
+          "-batchmode",
+          "-nographics",
+          "-configfile=serverconfig.xml",
+          "-dedicated"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "7DaysToDieServer.x86_64",
+        "args": [
+          "-logfile",
+          "-",
+          "-quit",
+          "-batchmode",
+          "-nographics",
+          "-configfile=serverconfig.xml",
+          "-dedicated"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        },
+        {
+          "type": "log_regex",
+          "pattern": "StartGame done"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 2
+          }
+        }
+      ]
+    },
+    "profile_folder": {
+      "windows": "profile"
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "World",
+        "default": "Navezgane",
+        "help": "Navezgane, RWG for a random world, or the name of an existing world"
+      },
+      "seed": {
+        "label": "Seed of a random world",
+        "default": "MyGame",
+        "help": "Used only when the world is RWG"
+      },
+      "world_size": {
+        "label": "Size of a random world",
+        "default": "6144",
+        "choices": [
+          "6144",
+          "8192",
+          "10240"
+        ],
+        "help": "Used only when the world is RWG"
+      },
+      "game_name": {
+        "label": "Save game name",
+        "default": "My Game",
+        "help": "Another name starts another save game"
+      }
+    }
+  }
+}

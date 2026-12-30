@@ -1,0 +1,186 @@
+{
+  "id": "avorion",
+  "game": {
+    "slug": "avorion",
+    "name": "Avorion",
+    "description": "Avorion dedicated server from Boxelware. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/445220/",
+    "developers": [
+      "Boxelware"
+    ],
+    "publishers": [
+      "Boxelware"
+    ],
+    "genres": [
+      "Action",
+      "Indie",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 445220,
+  "steam_server_app_id": 565060,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "galaxy/avorion_galaxy/server.ini",
+        "path_linux": "galaxy/avorion_galaxy/server.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "Administration",
+            "key": "password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "galaxies",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "galaxy",
+        "path_linux": "galaxy"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "bin/AvorionServer.exe",
+        "args": [
+          "--galaxy-name",
+          "avorion_galaxy",
+          "--datapath",
+          "galaxy",
+          "--port",
+          "{{gw.game_port}}",
+          "--steam-query-port",
+          "{{gw.query_port}}",
+          "--steam-master-port",
+          "{{gw.peer_port}}",
+          "--server-name",
+          "{{gw.server_name}}"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "--listed",
+              "false"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "player-limit",
+            "args": [
+              "--max-players",
+              "{{gw.max_players}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Set the player limit",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "bin/AvorionServer",
+        "args": [
+          "--galaxy-name",
+          "avorion_galaxy",
+          "--datapath",
+          "galaxy",
+          "--port",
+          "{{gw.game_port}}",
+          "--steam-query-port",
+          "{{gw.query_port}}",
+          "--steam-master-port",
+          "{{gw.peer_port}}",
+          "--server-name",
+          "{{gw.server_name}}"
+        ],
+        "env": {
+          "LD_LIBRARY_PATH": ".:./linux64"
+        },
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "--listed",
+              "false"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "player-limit",
+            "args": [
+              "--max-players",
+              "{{gw.max_players}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Set the player limit",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "/stop",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "quiesce": {
+        "before": [
+          "/save"
+        ],
+        "wait_secs": 10
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

@@ -78,8 +78,9 @@
         "os": "windows",
         "executable": "ShooterGame/Binaries/Win64/ArkAscendedServer.exe",
         "args": [
-          "TheIsland_WP?listen",
-          "-port={{gw.game_port}}"
+          "{{gw.var.map}}?listen",
+          "-port={{gw.game_port}}",
+          "-WinLiveMaxPlayers={{gw.max_players}}"
         ],
         "options": [
           {
@@ -126,6 +127,17 @@
       "exclude_globs": [
         "ShooterGame/Saved/Logs/**"
       ]
+    },
+    "values": {
+      "max_players": {
+        "default": 70
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "TheIsland_WP"
+      }
     }
   }
 }

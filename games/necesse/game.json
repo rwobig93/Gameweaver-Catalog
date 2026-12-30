@@ -1,0 +1,172 @@
+{
+  "id": "necesse",
+  "game": {
+    "slug": "necesse",
+    "name": "Necesse",
+    "description": "Necesse dedicated server from Fair Games. Steam installs it without an account, with its own Java.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1169040/",
+    "developers": [
+      "Fair Games ApS"
+    ],
+    "publishers": [
+      "Fireshine Games",
+      "Fair Games ApS"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1169040,
+  "steam_server_app_id": 1169370,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "saves",
+        "path_linux": "saves"
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "cfg/server.cfg",
+        "path_linux": "cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "jre/bin/java.exe",
+        "args": [
+          "-jar",
+          "Server.jar",
+          "-nogui",
+          "-localdir",
+          "-world",
+          "{{gw.var.world}}",
+          "-port",
+          "{{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "player-limit",
+            "args": [
+              "-slots",
+              "{{gw.max_players}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Set the player limit",
+            "omit_when_empty": true
+          },
+          {
+            "key": "join-password",
+            "args": [
+              "-password",
+              "{{gw.password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Ask for the password when somebody joins",
+            "omit_when_empty": true
+          },
+          {
+            "key": "motd",
+            "args": [
+              "-motd",
+              "{{gw.server_name}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Show the server name as the message of the day"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "jre/bin/java",
+        "args": [
+          "-jar",
+          "Server.jar",
+          "-nogui",
+          "-localdir",
+          "-world",
+          "{{gw.var.world}}",
+          "-port",
+          "{{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "player-limit",
+            "args": [
+              "-slots",
+              "{{gw.max_players}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Set the player limit",
+            "omit_when_empty": true
+          },
+          {
+            "key": "join-password",
+            "args": [
+              "-password",
+              "{{gw.password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Ask for the password when somebody joins",
+            "omit_when_empty": true
+          },
+          {
+            "key": "motd",
+            "args": [
+              "-motd",
+              "{{gw.server_name}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Show the server name as the message of the day"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "stop",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "world"
+      }
+    }
+  }
+}

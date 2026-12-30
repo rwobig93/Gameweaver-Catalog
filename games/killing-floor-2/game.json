@@ -1,0 +1,138 @@
+{
+  "id": "killing-floor-2",
+  "game": {
+    "slug": "killing-floor-2",
+    "name": "Killing Floor 2",
+    "description": "Killing Floor 2 dedicated server from Tripwire Interactive. Steam installs it without an account. The server is listed publicly, so Gameweaver generates a join password and an admin password unless you set them.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/232090/",
+    "developers": [
+      "Tripwire Interactive"
+    ],
+    "publishers": [
+      "Tripwire Interactive"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 232090,
+  "steam_server_app_id": 232130,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "KFGame/Config/PCServer-KFGame.ini",
+        "path_linux": "KFGame/Config/LinuxServer-KFGame.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "Engine.GameReplicationInfo",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "Engine.AccessControl",
+            "key": "GamePassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "Engine.AccessControl",
+            "key": "AdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          }
+        ]
+      },
+      {
+        "key": "settings",
+        "kind": "config_path_root",
+        "content": "ignore",
+        "path_windows": "KFGame/Config",
+        "path_linux": "KFGame/Config"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "Binaries/Win64/KFServer.exe",
+        "args": [
+          "{{gw.var.map}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "Binaries/Win64/KFGameSteamServer.bin.x86_64",
+        "args": [
+          "{{gw.var.map}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "settings"
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "KF-BioticsLab"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    }
+  }
+}

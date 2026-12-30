@@ -75,7 +75,7 @@
           "+servercfgfile",
           "gameweaver.cfg",
           "+map",
-          "ctf_2fort"
+          "{{gw.var.map}}"
         ],
         "options": [
           {
@@ -86,6 +86,16 @@
             ],
             "enabled": true,
             "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
           }
         ]
       },
@@ -106,7 +116,7 @@
           "+servercfgfile",
           "gameweaver.cfg",
           "+map",
-          "ctf_2fort"
+          "{{gw.var.map}}"
         ],
         "options": [
           {
@@ -117,6 +127,16 @@
             ],
             "enabled": true,
             "friendly_name": "Hide from the server list"
+          },
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
           }
         ]
       }
@@ -154,6 +174,21 @@
       "include": [
         "server-cfg"
       ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "ctf_2fort"
+      }
+    },
+    "values": {
+      "game_token": {
+        "help": "Steam game server login token for app id 440. Make one for each server",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      },
+      "max_players": {
+        "default": 24
+      }
     }
   }
 }

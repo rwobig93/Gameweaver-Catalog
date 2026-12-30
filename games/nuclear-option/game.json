@@ -1,0 +1,180 @@
+{
+  "id": "nuclear-option",
+  "game": {
+    "slug": "nuclear-option",
+    "name": "Nuclear Option",
+    "description": "Nuclear Option dedicated server from Shockfront Studios. Steam installs it without an account. Players find it in the server list, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/2168680/",
+    "developers": [
+      "Shockfront Studios"
+    ],
+    "publishers": [
+      "Shockfront Studios"
+    ],
+    "genres": [
+      "Action",
+      "Indie",
+      "Simulation",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 2168680,
+  "steam_server_app_id": 3930080,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-config",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "DedicatedServerConfig.json",
+        "path_linux": "DedicatedServerConfig.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/ServerName",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/Password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "/MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/Hidden",
+            "value": "false",
+            "friendly_name": "Hide from the server list"
+          },
+          {
+            "path": "/Port/IsOverride",
+            "value": "true"
+          },
+          {
+            "path": "/Port/Value",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/QueryPort/IsOverride",
+            "value": "true"
+          },
+          {
+            "path": "/QueryPort/Value",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "Query port"
+          },
+          {
+            "path": "/RotationType",
+            "value": "\"Sequence\"",
+            "friendly_name": "Mission order (Sequence, PureRandom, RandomQueue)"
+          },
+          {
+            "path": "/MissionRotation",
+            "value": "[{\"Key\":{\"Group\":\"BuiltIn\",\"Name\":\"Escalation\"},\"MaxTime\":7200},{\"Key\":{\"Group\":\"BuiltIn\",\"Name\":\"Terminal Control\"},\"MaxTime\":7200},{\"Key\":{\"Group\":\"BuiltIn\",\"Name\":\"Cold Front\"},\"MaxTime\":7200}]",
+            "friendly_name": "Mission rotation"
+          },
+          {
+            "path": "/BanListPaths",
+            "value": "[\"ban_list.txt\"]",
+            "friendly_name": "Ban list files"
+          }
+        ]
+      },
+      {
+        "key": "ban-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "ban_list.txt",
+        "path_linux": "ban_list.txt"
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "logs",
+        "path_linux": "logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "NuclearOptionServer.exe",
+        "args": [
+          "-limitframerate",
+          "30",
+          "-logFile",
+          "logs/server.log",
+          "-DedicatedServer",
+          "DedicatedServerConfig.json"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "NuclearOptionServer.x86_64",
+        "args": [
+          "-batchmode",
+          "-nographics",
+          "-limitframerate",
+          "30",
+          "-logFile",
+          "logs/server.log",
+          "-DedicatedServer",
+          "DedicatedServerConfig.json"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16,
+        "help": "Over 16 shows players a performance warning"
+      }
+    }
+  }
+}

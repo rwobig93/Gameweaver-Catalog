@@ -1,0 +1,135 @@
+{
+  "id": "vintage-story",
+  "game": {
+    "slug": "vintage-story",
+    "name": "Vintage Story",
+    "description": "Vintage Story dedicated server from Anego Studios. Needs the .NET 10 runtime on the host. New players are let in with the whitelist.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://www.vintagestory.at/",
+    "developers": [
+      "Anego Studios"
+    ],
+    "publishers": [
+      "Anego Studios"
+    ],
+    "genres": [
+      "Survival",
+      "Sandbox"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.vintagestory.at"
+    ],
+    "auto_fetch": false,
+    "config": {
+      "url": "https://api.vintagestory.at/lateststable.txt",
+      "version_selector": "."
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "data/serverconfig.json",
+        "path_linux": "data/serverconfig.json"
+      },
+      {
+        "key": "saves",
+        "kind": "save_data",
+        "content": "ignore",
+        "path_windows": "data/Saves",
+        "path_linux": "data/Saves"
+      },
+      {
+        "key": "backup-data",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "data",
+        "path_linux": "data"
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "data/Logs",
+        "path_linux": "data/Logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "VintagestoryServer.exe",
+        "args": [
+          "--dataPath",
+          "{{gw.install_dir}}/data",
+          "--port",
+          "{{gw.game_port}}",
+          "--maxclients",
+          "{{gw.max_players}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "VintagestoryServer.dll",
+        "interpreter": "dotnet",
+        "args": [
+          "--dataPath",
+          "{{gw.install_dir}}/data",
+          "--port",
+          "{{gw.game_port}}",
+          "--maxclients",
+          "{{gw.max_players}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "/stop",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Dedicated Server now running"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "backup": {
+      "exclude_globs": [
+        "data/Logs/**",
+        "data/Cache/**"
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

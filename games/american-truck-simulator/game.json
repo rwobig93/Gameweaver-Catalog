@@ -1,0 +1,266 @@
+{
+  "id": "american-truck-simulator",
+  "game": {
+    "slug": "american-truck-simulator",
+    "name": "American Truck Simulator",
+    "description": "American Truck Simulator convoy server from SCS Software. Steam installs it without an account. It needs the files server_packages.sii and server_packages.dat that you export from your own game.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/270880/",
+    "developers": [
+      "SCS Software"
+    ],
+    "publishers": [
+      "SCS Software"
+    ],
+    "genres": [
+      "Indie",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 270880,
+  "steam_server_app_id": 2239530,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "profile/Documents/American Truck Simulator/server_config.sii",
+        "path_linux": ".local/share/American Truck Simulator/server_config.sii",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "SiiNunit"
+          },
+          {
+            "path": "line:2",
+            "value": "{"
+          },
+          {
+            "path": "line:3",
+            "value": "server_config : Server {"
+          },
+          {
+            "path": "line:4",
+            "value": "lobby_name: \"{{gw.server_name}}\"",
+            "friendly_name": "Session name"
+          },
+          {
+            "path": "line:5",
+            "value": "description: \"\"",
+            "friendly_name": "Description"
+          },
+          {
+            "path": "line:6",
+            "value": "welcome_message: \"\"",
+            "friendly_name": "Welcome message"
+          },
+          {
+            "path": "line:7",
+            "value": "password: \"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "line:8",
+            "value": "max_players: {{gw.max_players}}",
+            "friendly_name": "Player limit (at most 8)"
+          },
+          {
+            "path": "line:9",
+            "value": "max_vehicles_total: 100"
+          },
+          {
+            "path": "line:10",
+            "value": "max_ai_vehicles_player: 50"
+          },
+          {
+            "path": "line:11",
+            "value": "max_ai_vehicles_player_spawn: 50"
+          },
+          {
+            "path": "line:12",
+            "value": "connection_virtual_port: 100"
+          },
+          {
+            "path": "line:13",
+            "value": "query_virtual_port: 101"
+          },
+          {
+            "path": "line:14",
+            "value": "connection_dedicated_port: {{gw.game_port}}"
+          },
+          {
+            "path": "line:15",
+            "value": "query_dedicated_port: {{gw.query_port}}"
+          },
+          {
+            "path": "line:16",
+            "value": "server_logon_token: \"{{gw.game_token}}\"",
+            "friendly_name": "Steam game server token"
+          },
+          {
+            "path": "line:17",
+            "value": "player_damage: true",
+            "friendly_name": "Damage between players"
+          },
+          {
+            "path": "line:18",
+            "value": "traffic: true",
+            "friendly_name": "Traffic"
+          },
+          {
+            "path": "line:19",
+            "value": "hide_in_company: false"
+          },
+          {
+            "path": "line:20",
+            "value": "hide_colliding: true"
+          },
+          {
+            "path": "line:21",
+            "value": "force_speed_limiter: false",
+            "friendly_name": "Force the speed limiter"
+          },
+          {
+            "path": "line:22",
+            "value": "mods_optioning: false"
+          },
+          {
+            "path": "line:23",
+            "value": "timezones: 0",
+            "friendly_name": "Time zones (0 to 2)"
+          },
+          {
+            "path": "line:24",
+            "value": "service_no_collision: false"
+          },
+          {
+            "path": "line:25",
+            "value": "in_menu_ghosting: false"
+          },
+          {
+            "path": "line:26",
+            "value": "name_tags: true",
+            "friendly_name": "Name tags over trucks"
+          },
+          {
+            "path": "line:27",
+            "value": "friends_only: false"
+          },
+          {
+            "path": "line:28",
+            "value": "show_server: true"
+          },
+          {
+            "path": "line:29",
+            "value": "moderator_list: 1"
+          },
+          {
+            "path": "line:30",
+            "value": "moderator_list[0]: {{gw.var.moderator}}",
+            "friendly_name": "Moderator (SteamID64)"
+          },
+          {
+            "path": "line:31",
+            "value": "}"
+          },
+          {
+            "path": "line:32",
+            "value": "}"
+          }
+        ]
+      },
+      {
+        "key": "backup-home",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "profile/Documents/American Truck Simulator",
+        "path_linux": ".local/share/American Truck Simulator"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "bin/win_x64/amtrucks_server.exe",
+        "args": [
+          "-nosingle"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "bin/linux_x64/amtrucks_server",
+        "args": [
+          "-nosingle"
+        ],
+        "env": {
+          "LD_LIBRARY_PATH": "{{gw.install_dir}}/linux64"
+        },
+        "working_dir": "bin/linux_x64"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "query",
+          "protocol": "both",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "profile_folder": {
+      "windows": "profile"
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 8
+      },
+      "game_token": {
+        "help": "Optional. Keeps the same search ID. Create a token for the game app ID 270880; your account must own the game.",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
+    },
+    "variables": {
+      "moderator": {
+        "label": "Moderator (SteamID64)",
+        "default": "0",
+        "help": "SteamID64 of one player who may moderate, 0 for nobody"
+      }
+    }
+  }
+}

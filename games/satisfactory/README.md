@@ -8,7 +8,8 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - The server is claimed, named and protected with passwords from the Server Manager in the game
 - The game port uses TCP and UDP, the reliable messaging port TCP
-- The player limit goes into `Game.ini`; the default of the game is 4
+- The player limit goes into `Game.ini`; it is 4 unless you set one, the default of the game
+- Gameweaver stops the server with `SIGINT`, as the official wiki asks
 - Backups hold the save folder, which is `.config/Epic/FactoryGame/Saved/SaveGames` in the server folder, and the settings files
 
 ## Sources
@@ -25,7 +26,8 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Windows is left out: there the saves lie in the profile of the Windows account, outside the server folder, where Gameweaver cannot back them up
 - Gameweaver sets `HOME` to the server folder. It is inferred that the server follows it for `~` in the save path. Check that your first backup holds the saves
 - Claim the server right after its first start: until then, whoever connects first can set the admin password
-- The server does not save when it stops, says the wiki, so save in the game first or turn on **Auto-Save on Player Disconnect**. The wiki wants `SIGINT`; Gameweaver sends `SIGTERM`, which ends the server at once
+- The server does not save when it stops, says the wiki, so save in the game first or turn on **Auto-Save on Player Disconnect**
 - The game port cannot be changed by a router: forward it with the same number
+- A `MaxPlayers` you wrote into `Game.ini` by hand is replaced by 4. Set the player limit of the server instead
 - Join and admin passwords of Gameweaver are not used
 - Gameweaver does not ask the server for its status

@@ -1,0 +1,203 @@
+{
+  "id": "tmodloader",
+  "game": {
+    "slug": "tmodloader",
+    "name": "tModLoader",
+    "description": "tModLoader dedicated server, Terraria with mods, from the GitHub releases of the tModLoader team. Needs the .NET 8 runtime on the host.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1281930/",
+    "developers": [
+      "TML Team"
+    ],
+    "publishers": [
+      "Re-Logic",
+      "TML Team"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1281930,
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/tModLoader/tModLoader/releases/latest",
+      "version_selector": "$.tag_name",
+      "download_url_selector": "$.assets[?@.name=='tModLoader.zip'].browser_download_url",
+      "hash_selector": "$.assets[?@.name=='tModLoader.zip'].digest",
+      "hash_algo": "sha256"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "serverconfig.txt",
+        "path_linux": "serverconfig.txt",
+        "restart_required": true,
+        "items": [
+          {
+            "key": "worldname",
+            "value": "{{gw.var.world}}",
+            "friendly_name": "World name"
+          },
+          {
+            "key": "autocreate",
+            "value": "{{gw.var.world_size}}",
+            "friendly_name": "Size of a new world (1 small, 2 medium, 3 large)"
+          },
+          {
+            "key": "difficulty",
+            "value": "{{gw.var.difficulty}}",
+            "friendly_name": "Difficulty of a new world"
+          },
+          {
+            "key": "seed",
+            "value": "",
+            "friendly_name": "Seed of a new world"
+          },
+          {
+            "key": "maxplayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "key": "port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "key": "password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password",
+            "omit_when_empty": true
+          },
+          {
+            "key": "motd",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Message of the day"
+          },
+          {
+            "key": "secure",
+            "value": "1",
+            "friendly_name": "Extra cheat protection"
+          },
+          {
+            "key": "upnp",
+            "value": "0",
+            "friendly_name": "Forward the port with UPnP"
+          }
+        ]
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "saves/Worlds",
+        "path_linux": "saves/Worlds"
+      },
+      {
+        "key": "backup-saves",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "saves",
+        "path_linux": "saves"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "serverconfig.txt",
+        "path_linux": "serverconfig.txt"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "tModLoader.dll",
+        "interpreter": "dotnet",
+        "args": [
+          "-server",
+          "-config",
+          "serverconfig.txt",
+          "-tmlsavedirectory",
+          "{{gw.install_dir}}/saves",
+          "-world",
+          "{{gw.install_dir}}/saves/Worlds/{{gw.var.world}}.wld"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 16
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "World",
+        "help": "Another name loads or creates another world"
+      },
+      "world_size": {
+        "label": "Size of a new world",
+        "default": "1",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "help": "1 small, 2 medium, 3 large"
+      },
+      "difficulty": {
+        "label": "Difficulty of a new world",
+        "default": "0",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "help": "0 classic, 1 expert, 2 master, 3 journey"
+      }
+    }
+  }
+}

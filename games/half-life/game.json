@@ -1,0 +1,150 @@
+{
+  "id": "half-life",
+  "game": {
+    "slug": "half-life",
+    "name": "Half-Life",
+    "description": "Half-Life Deathmatch dedicated server from Valve. Steam installs it without an account. Mods of Half-Life are not set up.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/70/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 70,
+  "steam_server_app_id": 90,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "valve/gameweaver.cfg",
+        "path_linux": "valve/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "valve/server.cfg",
+        "path_linux": "valve/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "hlds.exe",
+        "args": [
+          "-steam",
+          "-console",
+          "-game",
+          "valve",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "hlds_run",
+        "args": [
+          "-console",
+          "-game",
+          "valve",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 10
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "crossfire"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

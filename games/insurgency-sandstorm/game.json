@@ -1,0 +1,154 @@
+{
+  "id": "insurgency-sandstorm",
+  "game": {
+    "slug": "insurgency-sandstorm",
+    "name": "Insurgency: Sandstorm",
+    "description": "Insurgency: Sandstorm dedicated server from New World Interactive. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/581320/",
+    "developers": [
+      "New World Interactive"
+    ],
+    "publishers": [
+      "Focus Entertainment"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 581320,
+  "steam_server_app_id": 581330,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "Insurgency/Saved/Config/WindowsServer/Game.ini",
+        "path_linux": "Insurgency/Saved/Config/LinuxServer/Game.ini"
+      },
+      {
+        "key": "engine-ini",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "Insurgency/Saved/Config/WindowsServer/Engine.ini",
+        "path_linux": "Insurgency/Saved/Config/LinuxServer/Engine.ini"
+      },
+      {
+        "key": "lists",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "Insurgency/Config/Server",
+        "path_linux": "Insurgency/Config/Server"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "InsurgencyServer.exe",
+        "args": [
+          "{{gw.var.map}}?Scenario={{gw.var.scenario}}?MaxPlayers={{gw.max_players}}?password={{gw.password}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-hostname={{gw.server_name}}",
+          "-log"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "-GSLTToken={{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "List the server with your Steam login token",
+            "omit_when_empty": true
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping",
+        "args": [
+          "{{gw.var.map}}?Scenario={{gw.var.scenario}}?MaxPlayers={{gw.max_players}}?password={{gw.password}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "-hostname={{gw.server_name}}",
+          "-log"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "-GSLTToken={{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "List the server with your Steam login token",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60,
+      "signal": "sigint"
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "Oilfield"
+      },
+      "scenario": {
+        "label": "Scenario",
+        "default": "Scenario_Refinery_Push_Security",
+        "help": "Must be a scenario of the chosen map"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "game_token": {
+        "help": "Steam game server login token for app id 581320. Needed to show up in the server list",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      },
+      "max_players": {
+        "default": 28
+      }
+    }
+  }
+}

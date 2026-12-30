@@ -1,0 +1,151 @@
+{
+  "id": "barotrauma",
+  "game": {
+    "slug": "barotrauma",
+    "name": "Barotrauma",
+    "description": "Barotrauma dedicated server from FakeFish. Steam installs it without an account. The server is not listed publicly until you turn that on.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/602960/",
+    "developers": [
+      "FakeFish",
+      "Undertow Games"
+    ],
+    "publishers": [
+      "Daedalic Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 602960,
+  "steam_server_app_id": 1026340,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "serversettings.xml",
+        "path_linux": "serversettings.xml"
+      },
+      {
+        "key": "permissions",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "Data/clientpermissions.xml",
+        "path_linux": "Data/clientpermissions.xml"
+      },
+      {
+        "key": "banned",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "Data/bannedplayers.xml",
+        "path_linux": "Data/bannedplayers.xml"
+      },
+      {
+        "key": "campaigns",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "profile/AppData/Local/Daedalic Entertainment GmbH/Barotrauma/Multiplayer",
+        "path_linux": ".local/share/Daedalic Entertainment GmbH/Barotrauma/Multiplayer"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "DedicatedServer.exe",
+        "args": [
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-queryport",
+          "{{gw.query_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "-password",
+          "{{gw.password}}",
+          "-public",
+          "{{gw.var.listed}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "DedicatedServer",
+        "args": [
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-queryport",
+          "{{gw.query_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "-password",
+          "{{gw.password}}",
+          "-public",
+          "{{gw.var.listed}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "profile_folder": {
+      "windows": "profile"
+    },
+    "values": {
+      "max_players": {
+        "default": 10
+      }
+    },
+    "variables": {
+      "listed": {
+        "label": "List in the server browser",
+        "default": "false",
+        "choices": [
+          "false",
+          "true"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "sven-co-op",
+  "game": {
+    "slug": "sven-co-op",
+    "name": "Sven Co-op",
+    "description": "Sven Co-op dedicated server. Steam installs it without an account. The server is not put in the server browser, and Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/225840/",
+    "developers": [
+      "Sven Co-op team"
+    ],
+    "publishers": [
+      "Sven Co-op team"
+    ],
+    "genres": [
+      "Action",
+      "Casual",
+      "Indie",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 225840,
+  "steam_server_app_id": 276060,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "svencoop/gameweaver.cfg",
+        "path_linux": "svencoop/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "line:4",
+            "value": "sv_region -1",
+            "friendly_name": "Server browser region (-1 is not listed)"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "svencoop/server.cfg",
+        "path_linux": "svencoop/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "svends.exe",
+        "args": [
+          "-console",
+          "-game",
+          "svencoop",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "svends_run",
+        "args": [
+          "-console",
+          "-game",
+          "svencoop",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "{{gw.var.map}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 10
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "svencoop1",
+        "help": "Map the server starts on"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 12,
+        "help": "2 to 32. The developer says most maps get crowded with more than 12"
+      }
+    }
+  }
+}

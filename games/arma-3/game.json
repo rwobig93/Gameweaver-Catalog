@@ -1,0 +1,181 @@
+{
+  "id": "arma-3",
+  "game": {
+    "slug": "arma-3",
+    "name": "Arma 3",
+    "description": "Arma 3 dedicated server from Bohemia Interactive. Use a Steam account that owns Arma 3, as Steam may refuse an anonymous login.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/107410/",
+    "developers": [
+      "Bohemia Interactive"
+    ],
+    "publishers": [
+      "Bohemia Interactive"
+    ],
+    "genres": [
+      "Action",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 107410,
+  "steam_server_app_id": 233780,
+  "eula": {
+    "url": "https://store.steampowered.com/eula/233780_eula_0",
+    "placeholder": "eula_accepted"
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "server.cfg",
+        "path_linux": "server.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "hostname = \"{{gw.server_name}}\";",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:2",
+            "value": "password = \"{{gw.password}}\";",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "line:3",
+            "value": "passwordAdmin = \"{{gw.admin_password}}\";",
+            "friendly_name": "Admin password"
+          },
+          {
+            "path": "line:4",
+            "value": "maxPlayers = {{gw.max_players}};",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:5",
+            "value": "persistent = 1;",
+            "friendly_name": "Keep the mission running while empty"
+          },
+          {
+            "path": "line:6",
+            "value": "BattlEye = 1;",
+            "friendly_name": "BattlEye anti-cheat"
+          },
+          {
+            "path": "line:7",
+            "value": "verifySignatures = 2;",
+            "friendly_name": "Check mod signatures"
+          }
+        ]
+      },
+      {
+        "key": "missions",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "mpmissions",
+        "path_linux": "mpmissions"
+      },
+      {
+        "key": "backup-profiles",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "profile",
+        "path_linux": ".local/share"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server.cfg",
+        "path_linux": "server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "arma3server_x64.exe",
+        "args": [
+          "-port={{gw.game_port}}",
+          "-config=server.cfg"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "arma3server_x64",
+        "args": [
+          "-port={{gw.game_port}}",
+          "-config=server.cfg"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 2
+          }
+        }
+      ]
+    },
+    "profile_folder": {
+      "windows": "profile"
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 32
+      }
+    }
+  }
+}

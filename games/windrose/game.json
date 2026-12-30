@@ -1,0 +1,62 @@
+{
+  "id": "windrose",
+  "game": {
+    "slug": "windrose",
+    "name": "Windrose",
+    "description": "Windrose dedicated server from Kraken Express, for Windows hosts. Steam installs it without an account. Players join with an invite code.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/3041230/",
+    "developers": [
+      "Kraken Express"
+    ],
+    "publishers": [
+      "Kraken Express",
+      "Pocketpair Publishing (Japan)"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 3041230,
+  "steam_server_app_id": 4129620,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "R5/Saved/SaveProfiles"
+      },
+      {
+        "key": "server-description",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "R5/ServerDescription.json"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "WindroseServer.exe",
+        "args": [
+          "-log"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "requires": {
+      "min_ram_mb": 8192,
+      "min_disk_gb": 35
+    }
+  }
+}

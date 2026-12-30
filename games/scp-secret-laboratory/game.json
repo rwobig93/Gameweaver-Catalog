@@ -1,0 +1,113 @@
+{
+  "id": "scp-secret-laboratory",
+  "game": {
+    "slug": "scp-secret-laboratory",
+    "name": "SCP: Secret Laboratory",
+    "description": "SCP: Secret Laboratory dedicated server from Northwood Studios, started through its LocalAdmin program. Steam installs it without an account. Needs acceptance of the SCP:SL EULA.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/700330/",
+    "developers": [
+      "Northwood Studios"
+    ],
+    "publishers": [
+      "Northwood Studios"
+    ],
+    "genres": [
+      "Action",
+      "Casual",
+      "Indie",
+      "RPG",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 700330,
+  "steam_server_app_id": 996560,
+  "eula": {
+    "url": "https://link.scpslgame.com/eula",
+    "placeholder": "eula_accepted"
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "settings",
+        "kind": "config_path_root",
+        "content": "ignore",
+        "path_windows": "profile/AppData/Roaming/SCP Secret Laboratory/config",
+        "path_linux": ".config/SCP Secret Laboratory/config"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "LocalAdmin.exe",
+        "args": [
+          "{{gw.game_port}}",
+          "--useDefault",
+          "--noSetCursor",
+          "--noTerminalTitle",
+          "--printStd",
+          "--restartsLimit",
+          "0"
+        ],
+        "env": {
+          "ACCEPT_SCPSL_EULA": "{{gw.eula_accepted}}"
+        }
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "LocalAdmin",
+        "args": [
+          "{{gw.game_port}}",
+          "--useDefault",
+          "--noSetCursor",
+          "--noTerminalTitle",
+          "--printStd",
+          "--restartsLimit",
+          "0"
+        ],
+        "env": {
+          "ACCEPT_SCPSL_EULA": "{{gw.eula_accepted}}"
+        }
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 3072,
+      "min_disk_gb": 4
+    },
+    "backup": {
+      "include": [
+        "settings"
+      ]
+    },
+    "profile_folder": {
+      "windows": "profile"
+    }
+  }
+}

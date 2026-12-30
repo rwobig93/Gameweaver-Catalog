@@ -1,0 +1,265 @@
+{
+  "id": "the-forest",
+  "game": {
+    "slug": "the-forest",
+    "name": "The Forest",
+    "description": "The Forest dedicated server from Endnight Games, for Windows hosts. Set the local network address of your host in the game options of the server.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/242760/",
+    "developers": [
+      "Endnight Games Ltd"
+    ],
+    "publishers": [
+      "Endnight Games Ltd"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 242760,
+  "steam_server_app_id": 556450,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "config/Server.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "serverIP {{gw.var.server_ip}}:{{gw.game_port}}",
+            "friendly_name": "Local IP address of the host"
+          },
+          {
+            "path": "line:2",
+            "value": "serverSteamPort {{gw.peer_port}}"
+          },
+          {
+            "path": "line:3",
+            "value": "serverGamePort {{gw.game_port}}"
+          },
+          {
+            "path": "line:4",
+            "value": "serverQueryPort {{gw.query_port}}"
+          },
+          {
+            "path": "line:5",
+            "value": "serverName {{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:6",
+            "value": "serverPlayers {{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:7",
+            "value": "serverPassword {{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "line:8",
+            "value": "serverPasswordAdmin {{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          },
+          {
+            "path": "line:9",
+            "value": "serverSteamAccount {{gw.game_token}}",
+            "friendly_name": "Steam game server token"
+          },
+          {
+            "path": "line:10",
+            "value": "enableVAC off",
+            "friendly_name": "Valve Anti-Cheat"
+          },
+          {
+            "path": "line:11",
+            "value": "serverAutoSaveInterval 15",
+            "friendly_name": "Minutes between autosaves"
+          },
+          {
+            "path": "line:12",
+            "value": "difficulty {{gw.var.difficulty}}",
+            "friendly_name": "Difficulty"
+          },
+          {
+            "path": "line:13",
+            "value": "initType {{gw.var.init_type}}",
+            "friendly_name": "New or continued game"
+          },
+          {
+            "path": "line:14",
+            "value": "slot {{gw.var.slot}}",
+            "friendly_name": "Save slot"
+          },
+          {
+            "path": "line:15",
+            "value": "showLogs off"
+          },
+          {
+            "path": "line:16",
+            "value": "veganMode off",
+            "friendly_name": "No enemies"
+          },
+          {
+            "path": "line:17",
+            "value": "vegetarianMode off",
+            "friendly_name": "No enemies during the day"
+          },
+          {
+            "path": "line:18",
+            "value": "resetHolesMode off",
+            "friendly_name": "Reset floor holes on load"
+          },
+          {
+            "path": "line:19",
+            "value": "treeRegrowMode off",
+            "friendly_name": "Trees regrow"
+          },
+          {
+            "path": "line:20",
+            "value": "allowBuildingDestruction on",
+            "friendly_name": "Buildings can be destroyed"
+          },
+          {
+            "path": "line:21",
+            "value": "allowEnemiesCreativeMode off",
+            "friendly_name": "Enemies in creative games"
+          },
+          {
+            "path": "line:22",
+            "value": "allowCheat off",
+            "friendly_name": "Developer console for players"
+          },
+          {
+            "path": "line:23",
+            "value": "targetFpsIdle 5"
+          },
+          {
+            "path": "line:24",
+            "value": "targetFpsActive 60"
+          }
+        ]
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "saves"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "TheForestDedicatedServer.exe",
+        "args": [
+          "-batchmode",
+          "-configfilepath",
+          "{{gw.install_dir}}/config/Server.cfg",
+          "-savefolderpath",
+          "{{gw.install_dir}}/saves"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "query",
+          "protocol": "both",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        },
+        {
+          "role": "peer",
+          "protocol": "both"
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 8
+      },
+      "game_token": {
+        "help": "Optional. Helps players find the server again. Create a token for the game app ID 242760.",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
+    },
+    "variables": {
+      "server_ip": {
+        "label": "Local IP address of the host",
+        "default": "0.0.0.0",
+        "help": "The address of the host in your network, such as 192.168.1.20"
+      },
+      "difficulty": {
+        "label": "Difficulty",
+        "default": "Normal",
+        "choices": [
+          "Peaceful",
+          "Normal",
+          "Hard"
+        ]
+      },
+      "init_type": {
+        "label": "New or continued game",
+        "default": "Continue",
+        "choices": [
+          "Continue",
+          "New"
+        ],
+        "help": "New starts over at each start of the server"
+      },
+      "slot": {
+        "label": "Save slot",
+        "default": "1",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    }
+  }
+}

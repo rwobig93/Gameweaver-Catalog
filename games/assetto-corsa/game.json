@@ -1,0 +1,147 @@
+{
+  "id": "assetto-corsa",
+  "game": {
+    "slug": "assetto-corsa",
+    "name": "Assetto Corsa",
+    "description": "Assetto Corsa dedicated server from Kunos Simulazioni, for Windows hosts. Steam may refuse an anonymous login. The server is not listed publicly until you turn that on.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/244210/",
+    "developers": [
+      "Kunos Simulazioni"
+    ],
+    "publishers": [
+      "505 Games"
+    ],
+    "genres": [
+      "Indie",
+      "Racing",
+      "Simulation",
+      "Sports"
+    ]
+  },
+  "steam_app_id": 244210,
+  "steam_server_app_id": 302550,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "cfg/server_cfg.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "SERVER",
+            "key": "NAME",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "SERVER",
+            "key": "PASSWORD",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "SERVER",
+            "key": "ADMIN_PASSWORD",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          },
+          {
+            "category": "SERVER",
+            "key": "UDP_PORT",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port (UDP)"
+          },
+          {
+            "category": "SERVER",
+            "key": "TCP_PORT",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port (TCP)"
+          },
+          {
+            "category": "SERVER",
+            "key": "HTTP_PORT",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "HTTP port"
+          },
+          {
+            "category": "SERVER",
+            "key": "REGISTER_TO_LOBBY",
+            "value": "{{gw.var.listed}}",
+            "friendly_name": "List in the public lobby"
+          }
+        ]
+      },
+      {
+        "key": "entry-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "cfg/entry_list.ini"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "acServer.exe"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        },
+        {
+          "role": "query",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "values": {
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    },
+    "variables": {
+      "listed": {
+        "label": "List in the public lobby",
+        "default": "0",
+        "choices": [
+          "0",
+          "1"
+        ],
+        "help": "1 lists the server publicly, 0 does not"
+      }
+    }
+  }
+}

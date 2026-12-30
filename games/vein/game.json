@@ -1,0 +1,119 @@
+{
+  "id": "vein",
+  "game": {
+    "slug": "vein",
+    "name": "VEIN",
+    "description": "VEIN dedicated server from Ramjet Studios, for Windows hosts. Steam installs it without an account. Not listed publicly by default: players use Direct Connect.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/1857950/",
+    "developers": [
+      "Ramjet Studios"
+    ],
+    "publishers": [
+      "Ramjet Studios"
+    ],
+    "genres": [
+      "Action",
+      "RPG",
+      "Simulation",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 1857950,
+  "steam_server_app_id": 2131400,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Vein/Saved/SaveGames"
+      },
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "Vein/Saved/Config/WindowsServer/Game.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "/Script/Vein.VeinGameSession",
+            "key": "bPublic",
+            "value": "False",
+            "friendly_name": "List in the server browser"
+          },
+          {
+            "category": "/Script/Vein.VeinGameSession",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "/Script/Vein.VeinGameSession",
+            "key": "Password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Server password",
+            "omit_when_empty": true
+          },
+          {
+            "category": "/Script/Engine.GameSession",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          }
+        ]
+      },
+      {
+        "key": "engine-ini",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "Vein/Saved/Config/WindowsServer/Engine.ini"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "VeinServer.exe",
+        "args": [
+          "-log",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "v-rising",
+  "game": {
+    "slug": "v-rising",
+    "name": "V Rising",
+    "description": "V Rising dedicated server from Stunlock Studios, for Windows hosts. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/1604030/",
+    "developers": [
+      "Stunlock Studios"
+    ],
+    "publishers": [
+      "Stunlock Studios"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Massively Multiplayer"
+    ]
+  },
+  "steam_app_id": 1604030,
+  "steam_server_app_id": 1829350,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "userdata/Saves"
+      },
+      {
+        "key": "host-settings",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "userdata/Settings/ServerHostSettings.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/Name",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/Password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "/Port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/QueryPort",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "Query port"
+          },
+          {
+            "path": "/MaxConnectedUsers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit (up to 128)",
+            "omit_when_empty": true
+          },
+          {
+            "path": "/SaveName",
+            "value": "\"{{gw.var.world}}\"",
+            "friendly_name": "World name"
+          },
+          {
+            "path": "/ListOnSteam",
+            "value": "false",
+            "friendly_name": "List on Steam"
+          },
+          {
+            "path": "/ListOnEOS",
+            "value": "false",
+            "friendly_name": "List on the in-game server list (EOS)"
+          }
+        ]
+      },
+      {
+        "key": "game-settings",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "userdata/Settings/ServerGameSettings.json"
+      },
+      {
+        "key": "admin-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "userdata/Settings/adminlist.txt"
+      },
+      {
+        "key": "ban-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "userdata/Settings/banlist.txt"
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "VRisingServer.exe",
+        "args": [
+          "-persistentDataPath",
+          "{{gw.install_dir}}/userdata",
+          "-logFile",
+          "{{gw.install_dir}}/logs/VRisingServer.log"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "world1",
+        "help": "Folder of the save below userdata/Saves"
+      }
+    }
+  }
+}

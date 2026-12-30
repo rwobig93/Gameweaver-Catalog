@@ -1,0 +1,178 @@
+{
+  "id": "arma-reforger",
+  "game": {
+    "slug": "arma-reforger",
+    "name": "Arma Reforger",
+    "description": "Arma Reforger dedicated server from Bohemia Interactive. Steam installs it without an account. The server is hidden from the server browser until you turn that on.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1874880/",
+    "developers": [
+      "Bohemia Interactive"
+    ],
+    "publishers": [
+      "Bohemia Interactive"
+    ],
+    "genres": [
+      "Action",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 1874880,
+  "steam_server_app_id": 1874900,
+  "eula": {
+    "url": "https://store.steampowered.com/eula/1874900_eula_1",
+    "placeholder": "eula_accepted"
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "config.json",
+        "path_linux": "config.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/bindPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/publicPort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Public game port"
+          },
+          {
+            "path": "/a2s/address",
+            "value": "\"0.0.0.0\""
+          },
+          {
+            "path": "/a2s/port",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "Query port"
+          },
+          {
+            "path": "/game/name",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/game/password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "/game/passwordAdmin",
+            "value": "\"{{gw.admin_password}}\"",
+            "friendly_name": "Admin password"
+          },
+          {
+            "path": "/game/scenarioId",
+            "value": "\"{ECC61978EDCC2B5A}Missions/23_Campaign.conf\"",
+            "friendly_name": "Scenario"
+          },
+          {
+            "path": "/game/maxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/game/visible",
+            "value": "false",
+            "friendly_name": "List in the server browser"
+          },
+          {
+            "path": "/game/gameProperties/battlEye",
+            "value": "true",
+            "friendly_name": "BattlEye anti-cheat"
+          },
+          {
+            "path": "/game/gameProperties/fastValidation",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "key": "profile",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "profile",
+        "path_linux": "profile"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "ArmaReforgerServer.exe",
+        "args": [
+          "-config",
+          "{{gw.install_dir}}/config.json",
+          "-profile",
+          "{{gw.install_dir}}/profile",
+          "-maxFPS",
+          "60"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "ArmaReforgerServer",
+        "args": [
+          "-config",
+          "{{gw.install_dir}}/config.json",
+          "-profile",
+          "{{gw.install_dir}}/profile",
+          "-maxFPS",
+          "60"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "values": {
+      "admin_password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 64
+      }
+    }
+  }
+}

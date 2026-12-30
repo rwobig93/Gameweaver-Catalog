@@ -13,7 +13,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Installs only after you accept the [Cfx.re license](https://redm.net/terms) in Gameweaver. The answer is noted in `license-acceptance.txt`, which the server does not read
+- Installs only after you accept the [Cfx.re license](https://redm.net/terms) in Gameweaver
 - `set gamename rdr3` makes it a RedM server
 - 48 players, private in the server browser, OneSync on, RCON off
 - TCP and UDP on the game port (30120)

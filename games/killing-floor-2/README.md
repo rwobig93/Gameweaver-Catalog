@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The server starts on `KF-BioticsLab`; change it with the value **Map** of a profile
+- The server starts on `KF-BioticsLab`; change it with **Map** under **Game options**
 - Server name, join password and admin password go into `PCServer-KFGame.ini` (Windows) or `LinuxServer-KFGame.ini` (Linux)
 - The server is listed publicly, so Gameweaver generates a join password and an admin password unless you set them
 - Web admin stays as the server has it, which is off

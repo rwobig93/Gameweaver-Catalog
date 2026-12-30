@@ -8,7 +8,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - The server is listed publicly, so Gameweaver generates a join password unless you set one
 - No admin password unless you set one. Without it nobody becomes admin by password
-- The world is called `Cascade`; change it with the value **World name** of a profile
+- The world is called `Cascade`; change it with **World name** under **Game options**
 - The player limit is 6 unless you set one, as in the developer example. The server takes up to 24
 - Two UDP ports: game and query
 - Backups hold `AbioticFactor/Saved/SaveGames/Server` with the worlds and `Admin.ini`

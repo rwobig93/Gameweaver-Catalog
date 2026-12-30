@@ -33,6 +33,6 @@ The files carry the map, DLC and mod setup of your game. Export them again when 
 
 - SCS names a script `server_launch.sh` for Linux without saying exactly where it is. This profile starts the program itself and takes the Steam library from `linux64`, which SCS does not document
 - `server_config.sii` belongs to Gameweaver. Its other lines, such as more moderators, are removed
-- SCS limits the session name to 63 characters
+- SCS limits the session name and the password to 63 characters. Gameweaver refuses longer ones when you set them
 - The server is not asked for its status, and it cannot be hidden from the session browser
 - For LAN games the query port must be from 27015 to 27020

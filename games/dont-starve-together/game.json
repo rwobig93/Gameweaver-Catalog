@@ -1,0 +1,454 @@
+{
+  "id": "dont-starve-together",
+  "game": {
+    "slug": "dont-starve-together",
+    "name": "Don't Starve Together",
+    "description": "Don't Starve Together dedicated server from Klei, with the surface and the caves. Steam installs it without an account. It needs a server token from your Klei account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/322330/",
+    "developers": [
+      "Klei Entertainment"
+    ],
+    "publishers": [
+      "Klei Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG",
+      "Simulation",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 322330,
+  "steam_server_app_id": 343050,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "cluster",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver"
+      },
+      {
+        "key": "cluster-token",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/cluster_token.txt",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/cluster_token.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "{{gw.game_token}}",
+            "friendly_name": "Klei server token"
+          }
+        ]
+      },
+      {
+        "key": "cluster-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/cluster.ini",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/cluster.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "GAMEPLAY",
+            "key": "game_mode",
+            "value": "{{gw.var.game_mode}}",
+            "friendly_name": "Game mode"
+          },
+          {
+            "category": "GAMEPLAY",
+            "key": "max_players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit (1 to 64)"
+          },
+          {
+            "category": "GAMEPLAY",
+            "key": "pvp",
+            "value": "{{gw.var.pvp}}",
+            "friendly_name": "Players can hurt each other"
+          },
+          {
+            "category": "GAMEPLAY",
+            "key": "pause_when_empty",
+            "value": "{{gw.var.pause_when_empty}}",
+            "friendly_name": "Pause while nobody plays"
+          },
+          {
+            "category": "NETWORK",
+            "key": "cluster_name",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "NETWORK",
+            "key": "cluster_password",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password",
+            "omit_when_empty": true
+          },
+          {
+            "category": "MISC",
+            "key": "console_enabled",
+            "value": "true"
+          },
+          {
+            "category": "SHARD",
+            "key": "shard_enabled",
+            "value": "true"
+          },
+          {
+            "category": "SHARD",
+            "key": "bind_ip",
+            "value": "127.0.0.1"
+          },
+          {
+            "category": "SHARD",
+            "key": "master_ip",
+            "value": "127.0.0.1"
+          },
+          {
+            "category": "SHARD",
+            "key": "master_port",
+            "value": "{{gw.var.shard_port}}",
+            "friendly_name": "Port between surface and caves"
+          },
+          {
+            "category": "SHARD",
+            "key": "cluster_key",
+            "value": "{{gw.rcon_password}}",
+            "friendly_name": "Key between surface and caves"
+          }
+        ]
+      },
+      {
+        "key": "master-server-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Master/server.ini",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Master/server.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "NETWORK",
+            "key": "server_port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Master: game port"
+          },
+          {
+            "category": "SHARD",
+            "key": "is_master",
+            "value": "true"
+          },
+          {
+            "category": "STEAM",
+            "key": "master_server_port",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "Master: Steam port"
+          },
+          {
+            "category": "STEAM",
+            "key": "authentication_port",
+            "value": "{{gw.var.surface_auth_port}}",
+            "friendly_name": "Master: Steam authentication port"
+          },
+          {
+            "category": "ACCOUNT",
+            "key": "encode_user_path",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "key": "caves-server-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Caves/server.ini",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Caves/server.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "NETWORK",
+            "key": "server_port",
+            "value": "{{gw.peer_port}}",
+            "friendly_name": "Caves: game port"
+          },
+          {
+            "category": "SHARD",
+            "key": "is_master",
+            "value": "false"
+          },
+          {
+            "category": "SHARD",
+            "key": "name",
+            "value": "Caves"
+          },
+          {
+            "category": "STEAM",
+            "key": "master_server_port",
+            "value": "{{gw.var.caves_steam_port}}",
+            "friendly_name": "Caves: Steam port"
+          },
+          {
+            "category": "STEAM",
+            "key": "authentication_port",
+            "value": "{{gw.var.caves_auth_port}}",
+            "friendly_name": "Caves: Steam authentication port"
+          },
+          {
+            "category": "ACCOUNT",
+            "key": "encode_user_path",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "key": "caves-world",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Caves/worldgenoverride.lua",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Caves/worldgenoverride.lua",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "return { override_enabled = true, preset = \"DST_CAVE\" }",
+            "friendly_name": "World settings of the caves"
+          }
+        ]
+      },
+      {
+        "key": "surface-mods",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Master/modoverrides.lua",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Master/modoverrides.lua"
+      },
+      {
+        "key": "caves-mods",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Caves/modoverrides.lua",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Caves/modoverrides.lua"
+      },
+      {
+        "key": "admin-list",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/adminlist.txt",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/adminlist.txt"
+      },
+      {
+        "key": "surface-log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Master/server_log.txt",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Master/server_log.txt"
+      },
+      {
+        "key": "caves-log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "klei/DoNotStarveTogether/Gameweaver/Caves/server_log.txt",
+        "path_linux": "klei/DoNotStarveTogether/Gameweaver/Caves/server_log.txt"
+      }
+    ],
+    "launch": [
+      {
+        "key": "caves-windows",
+        "os": "windows",
+        "executable": "bin64/dontstarve_dedicated_server_nullrenderer_x64.exe",
+        "args": [
+          "-persistent_storage_root",
+          "{{gw.install_dir}}/klei",
+          "-conf_dir",
+          "DoNotStarveTogether",
+          "-cluster",
+          "Gameweaver",
+          "-shard",
+          "Caves"
+        ],
+        "priority": 0,
+        "working_dir": "bin64",
+        "stop": {
+          "method": "stdin",
+          "command": "c_shutdown()"
+        }
+      },
+      {
+        "key": "master-windows",
+        "os": "windows",
+        "executable": "bin64/dontstarve_dedicated_server_nullrenderer_x64.exe",
+        "args": [
+          "-persistent_storage_root",
+          "{{gw.install_dir}}/klei",
+          "-conf_dir",
+          "DoNotStarveTogether",
+          "-cluster",
+          "Gameweaver",
+          "-shard",
+          "Master"
+        ],
+        "priority": 1,
+        "primary": true,
+        "working_dir": "bin64"
+      },
+      {
+        "key": "caves-linux",
+        "os": "linux",
+        "executable": "bin64/dontstarve_dedicated_server_nullrenderer_x64",
+        "args": [
+          "-persistent_storage_root",
+          "{{gw.install_dir}}/klei",
+          "-conf_dir",
+          "DoNotStarveTogether",
+          "-cluster",
+          "Gameweaver",
+          "-shard",
+          "Caves"
+        ],
+        "priority": 0,
+        "working_dir": "bin64",
+        "stop": {
+          "method": "stdin",
+          "command": "c_shutdown()"
+        }
+      },
+      {
+        "key": "master-linux",
+        "os": "linux",
+        "executable": "bin64/dontstarve_dedicated_server_nullrenderer_x64",
+        "args": [
+          "-persistent_storage_root",
+          "{{gw.install_dir}}/klei",
+          "-conf_dir",
+          "DoNotStarveTogether",
+          "-cluster",
+          "Gameweaver",
+          "-shard",
+          "Master"
+        ],
+        "priority": 1,
+        "primary": true,
+        "working_dir": "bin64"
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "c_shutdown()",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 1024
+    },
+    "backup": {
+      "exclude_globs": [
+        "klei/DoNotStarveTogether/Gameweaver/cluster_token.txt"
+      ],
+      "quiesce": {
+        "before": [
+          "c_save()"
+        ],
+        "wait_secs": 15,
+        "steps": [
+          "caves-windows",
+          "master-windows",
+          "caves-linux",
+          "master-linux"
+        ]
+      }
+    },
+    "values": {
+      "password": {
+        "generate": true
+      },
+      "rcon_password": {
+        "required": true,
+        "generate": true,
+        "help": "The surface and the caves use it to trust each other. Nobody has to type it"
+      },
+      "game_token": {
+        "required": true,
+        "help": "Sign in to your Klei account, open the Don't Starve Together servers, add a server and copy its token",
+        "url": "https://accounts.klei.com/account/game/servers?game=DontStarveTogether"
+      }
+    },
+    "variables": {
+      "game_mode": {
+        "label": "Game mode",
+        "default": "survival"
+      },
+      "pvp": {
+        "label": "Players can hurt each other",
+        "default": "false",
+        "choices": [
+          "false",
+          "true"
+        ]
+      },
+      "pause_when_empty": {
+        "label": "Pause while nobody plays",
+        "default": "true",
+        "choices": [
+          "true",
+          "false"
+        ]
+      },
+      "shard_port": {
+        "label": "Port between surface and caves",
+        "default": "10888",
+        "help": "Give every further Don't Starve Together server on the same host another number"
+      },
+      "surface_auth_port": {
+        "label": "Steam authentication port of the surface",
+        "default": "8766",
+        "help": "Give every further Don't Starve Together server on the same host another number"
+      },
+      "caves_auth_port": {
+        "label": "Steam authentication port of the caves",
+        "default": "8767",
+        "help": "Give every further Don't Starve Together server on the same host another number"
+      },
+      "caves_steam_port": {
+        "label": "Steam port of the caves",
+        "default": "27017",
+        "help": "Give every further Don't Starve Together server on the same host another number"
+      }
+    }
+  }
+}

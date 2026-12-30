@@ -112,6 +112,11 @@
       "admin_password": {
         "required": true,
         "generate": true
+      },
+      "server_name": {
+        "rule": {
+          "max_length": 64
+        }
       }
     }
   }

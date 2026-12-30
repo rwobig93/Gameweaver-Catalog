@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Deathmatch map `dm_bounce`, 16 players. Change the map with the value **Map** of a profile
+- Deathmatch map `dm_bounce`, 16 players. Change the map with **Map** under **Game options**
 - A join password is made for you, because no source names a way to hide the server from the list and still let players join over the internet
 - Optional [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 362890). Without one the argument is left out
 - The server name and password are written to `bms/cfg/gameweaver.cfg` on every change. It runs your `bms/cfg/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`

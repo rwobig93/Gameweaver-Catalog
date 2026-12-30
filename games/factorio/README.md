@@ -4,9 +4,11 @@ Default profile of the Factorio headless server from Wube, for Linux hosts
 
 Nobody has run this profile yet. It is written from the sources below, so expect mistakes and please [report them](../../CONTRIBUTING.md#report-a-problem)
 
-## Before the first start
+## The world
 
-The server needs a save game and this profile cannot create one. Make a new game in your Factorio client, save it and upload the `.zip` file to the folder `saves` of the server. The server loads the newest save in that folder
+At the first start Gameweaver creates a new world in `saves/world.zip`, unless the folder `saves` already holds a save. The server loads the newest save in that folder, so after a crash it goes on from the latest autosave, and a save you upload later is loaded at the next start
+
+To begin with a world of your own, upload the `.zip` file to the folder `saves` before the first start. Any file name works
 
 ## Defaults
 
@@ -20,6 +22,7 @@ The server needs a save game and this profile cannot create one. Make a new game
 
 - Versions, download and hashes: [latest releases](https://factorio.com/api/latest-releases), [SHA-256 list](https://factorio.com/download/sha256sums/)
 - Settings and their defaults: [server-settings.example.json](https://github.com/wube/factorio-data/blob/master/server-settings.example.json) of Wube
+- Creating a save with `--create` and starting it: [Multiplayer](https://wiki.factorio.com/Multiplayer)
 - Start, port, save folder and token: [Multiplayer](https://wiki.factorio.com/Multiplayer), [command line](https://wiki.factorio.com/Command_line_parameters), [application directory](https://wiki.factorio.com/Application_directory)
 - Stop with `SIGINT`, which saves the loaded game: [post on the Factorio forums](https://forums.factorio.com/viewtopic.php?p=138133) from 2016
 - Headless server terms: [terms of service](https://www.factorio.com/terms-of-service)
@@ -27,6 +30,9 @@ The server needs a save game and this profile cannot create one. Make a new game
 ## Known limits
 
 - Windows is not covered, because the headless download exists for Linux only
+- When the folder `saves` holds no save at all, a start you click creates a new world. Scheduled restarts and restarts after a crash never create one
+- **After you restore a backup**, the saves have the times they had in the backup, and the server loads the newest one
+- Map generation settings cannot be chosen; the new world uses the defaults of the game
 - The settings file holds only the settings of this profile and keeps what you add. It is not confirmed that the game accepts a file without its other settings
 - The source for the stop signal is old
 - A public server needs your factorio.com user name and token. An empty token removes the token from the file

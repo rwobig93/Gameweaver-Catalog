@@ -34,24 +34,17 @@
     }
   },
   "tested": [],
+  "changes": {
+    "removed": [
+      {
+        "type": "resource",
+        "key": "license-acceptance"
+      }
+    ]
+  },
   "definition": {
     "schema_version": 1,
     "resources": [
-      {
-        "key": "license-acceptance",
-        "kind": "config_file",
-        "content": "raw",
-        "path_windows": "license-acceptance.txt",
-        "load_existing": false,
-        "restart_required": true,
-        "items": [
-          {
-            "path": "content",
-            "value": "accepted={{gw.eula_accepted}}",
-            "friendly_name": "License accepted"
-          }
-        ]
-      },
       {
         "key": "config",
         "kind": "config_file",

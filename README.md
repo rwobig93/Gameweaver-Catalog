@@ -32,6 +32,7 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 | Day of Defeat\: Source | [games/day-of-defeat-source](games/day-of-defeat-source/README.md) | No | Linux, Windows |
 | DayZ | [games/dayz](games/dayz/README.md) | No | Linux, Windows |
 | DDNet | [games/ddnet](games/ddnet/README.md) | No | Linux, Windows |
+| Don\'t Starve Together | [games/dont-starve-together](games/dont-starve-together/README.md) | No | Linux, Windows |
 | Eco | [games/eco](games/eco/README.md) | No | Linux, Windows |
 | Enshrouded | [games/enshrouded](games/enshrouded/README.md) | No | Windows |
 | Euro Truck Simulator 2 | [games/euro-truck-simulator-2](games/euro-truck-simulator-2/README.md) | No | Linux, Windows |
@@ -69,6 +70,7 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 | RedM | [games/redm](games/redm/README.md) | No | Windows |
 | RuneScape\: Dragonwilds | [games/runescape-dragonwilds](games/runescape-dragonwilds/README.md) | No | Linux, Windows |
 | Rust | [games/rust](games/rust/README.md) | No | Linux, Windows |
+| s\&box | [games/sbox](games/sbox/README.md) | No | Linux |
 | Satisfactory | [games/satisfactory](games/satisfactory/README.md) | No | Linux |
 | SCP\: Secret Laboratory | [games/scp-secret-laboratory](games/scp-secret-laboratory/README.md) | No | Linux, Windows |
 | Sons Of The Forest | [games/sons-of-the-forest](games/sons-of-the-forest/README.md) | No | Windows |
@@ -87,7 +89,7 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 | Unturned | [games/unturned](games/unturned/README.md) | No | Linux, Windows |
 | V Rising | [games/v-rising](games/v-rising/README.md) | No | Windows |
 | Valheim | [games/valheim](games/valheim/README.md) | No | Linux, Windows |
-| VEIN | [games/vein](games/vein/README.md) | No | Windows |
+| VEIN | [games/vein](games/vein/README.md) | No | Linux, Windows |
 | Vintage Story | [games/vintage-story](games/vintage-story/README.md) | No | Linux, Windows |
 | Voyagers of Nera | [games/voyagers-of-nera](games/voyagers-of-nera/README.md) | No | Windows |
 | Windrose | [games/windrose](games/windrose/README.md) | No | Windows |

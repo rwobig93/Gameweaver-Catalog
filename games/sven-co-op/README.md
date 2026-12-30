@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Map `svencoop1`, 12 players. Change the map with the value **Map** of a profile
+- Map `svencoop1`, 12 players. Change the map with **Map** under **Game options**
 - The server is not put in the server browser (`sv_region -1`). To list it, set the item **Server browser region** in a profile to `sv_region 255` for all regions
 - A join password is made for you unless you set one
 - The server name and password are written to `svencoop/gameweaver.cfg` on every change. It runs your `svencoop/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`

@@ -12,7 +12,7 @@ Make a [server token](https://moddocs.bannerlord.com/multiplayer/hosting_server/
 
 - Gameweaver writes `Modules/Native/gameweaver.txt`: server name, game mode, player limit, join password, admin password and `start_game_and_mission`
 - Game mode `TeamDeathmatch`. No map is set; ZAP-Hosting says the server then uses the first map of the mode
-- A join password and an admin password are generated. Read them on the **Config** tab. Clear the join password for a public server
+- A join password and an admin password are generated. Choose **Show** next to them on the **Config** tab to read them. Clear the join password for a public server
 - The game port uses UDP for players and TCP for the web panel and map downloads. The panel is protected by the admin password
 - Logs are in the folder `logs` of the server
 

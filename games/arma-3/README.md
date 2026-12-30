@@ -8,7 +8,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Read the [Arma 3 Server EULA](https://store.steampowered.com/eula/233780_eula_0) before you install. Gameweaver links it but does not ask you to accept it for a server of a Steam game
+- You have to accept the [Arma 3 Server EULA](https://store.steampowered.com/eula/233780_eula_0) for the server in Gameweaver
 - 32 players. A join password and an admin password are made for you, because this profile cannot hide the server from the public list
 - BattlEye and signature check on
 - UDP on the game port (2302) and the two ports after it. The second is the Steam query port

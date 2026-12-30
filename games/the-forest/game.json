@@ -3,7 +3,7 @@
   "game": {
     "slug": "the-forest",
     "name": "The Forest",
-    "description": "The Forest dedicated server from Endnight Games, for Windows hosts. Set the local network address of your host in the game options of the server.",
+    "description": "The Forest dedicated server from Endnight Games, for Windows hosts. Gameweaver asks for the local network address of your host.",
     "supports_windows": true,
     "supports_linux": false,
     "store_url": "https://store.steampowered.com/app/242760/",
@@ -228,7 +228,7 @@
     "variables": {
       "server_ip": {
         "label": "Local IP address of the host",
-        "default": "0.0.0.0",
+        "required": true,
         "help": "The address of the host in your network, such as 192.168.1.20"
       },
       "difficulty": {

@@ -1,8 +1,8 @@
 {
   "format": "gameweaver-catalog-index",
-  "sequence": 3,
-  "created_at": "2026-12-30T14:30:09Z",
-  "commit": "6514a929d0c6fcc8bf18ccb8f7bd2f2f1b676543",
+  "sequence": 4,
+  "created_at": "2026-12-30T21:23:05Z",
+  "commit": "118c6175911f008555797635e84e258885d7c278",
   "min_server_version": "0.3.0",
   "files": [
     {
@@ -77,8 +77,8 @@
     },
     {
       "path": "README.md",
-      "size": 10520,
-      "sha256": "c1f62ae98b83206707acf33165f7e0883c9c88f8f325c03da9331605529a3c82"
+      "size": 10706,
+      "sha256": "cd84e81a69acf86ece09892a207400f535d43de37fccf5c3d299b89b3593bfa2"
     },
     {
       "path": "catalog.json",
@@ -87,13 +87,13 @@
     },
     {
       "path": "docs/entries.md",
-      "size": 9587,
-      "sha256": "23c2f29e138a18c7d0c4398616984b3661af5fd3f857713d7188272b18c0dd1b"
+      "size": 12614,
+      "sha256": "63b30713b3444ecd37901c7d6a0f793cf0312eea53a7eb4609fed393521ee1a3"
     },
     {
       "path": "docs/left-out.md",
-      "size": 4899,
-      "sha256": "acdd1d3f0d53d185fabf9947441a0c942027208f453a0d87e184330d2eb6d9cf"
+      "size": 4656,
+      "sha256": "661a163a9bf4dcb4ef7ecfb20f998d2fe5e2acf7f3737112184aac4b5caf5c0c"
     },
     {
       "path": "docs/pipeline.md",
@@ -133,7 +133,7 @@
     {
       "path": "games/abiotic-factor/README.md",
       "size": 2192,
-      "sha256": "cd6ebd059df77288340998075a3454c52a56ed1982fec1b2d1b722116287ec89"
+      "sha256": "ae6f44058fcace577bebc6cad6714e22c7ec95fc390c04c6f69df5dfb7b258a3"
     },
     {
       "path": "games/abiotic-factor/game.json",
@@ -142,18 +142,18 @@
     },
     {
       "path": "games/american-truck-simulator/README.md",
-      "size": 2451,
-      "sha256": "8b15dd22979563c067e03f6bf74b5a5719c3c51abc6f8d8b4acae05e9f6b7a00"
+      "size": 2518,
+      "sha256": "09316ec43d437ba03a62ca363017985e1ff1113308a158af74456a13f72cfe4e"
     },
     {
       "path": "games/american-truck-simulator/game.json",
-      "size": 7013,
-      "sha256": "ee1a30dc8e44eba7aca0ef60d036afac59f4e568ceb09b4aa02af8ec63ca5950"
+      "size": 7156,
+      "sha256": "20b98766b8ae71b5c0c003c70f4f0108359b760752cf8ad8e7abb82e17858069"
     },
     {
       "path": "games/ark-survival-ascended/README.md",
       "size": 2848,
-      "sha256": "5fa09e49cc24cc4501fc0cb20327ea2db2ef04d0570cc0077532cb445f90560f"
+      "sha256": "0c382fec153dd41598f5a5c69802e9472491e685f43f218c20286c7afc1798fe"
     },
     {
       "path": "games/ark-survival-ascended/game.json",
@@ -163,7 +163,7 @@
     {
       "path": "games/ark-survival-evolved/README.md",
       "size": 3006,
-      "sha256": "dd703674a9b39d08221ac574ddef3d39eb4b94db54be4e922700439b074bc454"
+      "sha256": "4fa07c0433176734c1c437b984c74fd84b882745293048abbb31fc270f502838"
     },
     {
       "path": "games/ark-survival-evolved/game.json",
@@ -172,8 +172,8 @@
     },
     {
       "path": "games/arma-3/README.md",
-      "size": 2586,
-      "sha256": "c9801b9861b8ae4ca2e90ab988938e824cc5211dfcdc7c570650d780f676e388"
+      "size": 2526,
+      "sha256": "f08df7b11b768df06ee22fe18a2f76950b6c432b2253bf3a37325ac6cdd8e9fd"
     },
     {
       "path": "games/arma-3/game.json",
@@ -182,13 +182,13 @@
     },
     {
       "path": "games/arma-reforger/README.md",
-      "size": 2171,
-      "sha256": "021b981245346f23a97cf4e653ecd6e2f2335a22e87315c1a2276becbc43dda6"
+      "size": 2151,
+      "sha256": "0f30d4e72a44bf8031933b0ee4279c9968c668e292a0eb256a15e0e6a2c89fa6"
     },
     {
       "path": "games/arma-reforger/game.json",
-      "size": 4374,
-      "sha256": "2f4809436a08a3c2f24db5fe0ea5316591b8c9461204f0b63c45d542322e2dec"
+      "size": 4428,
+      "sha256": "1806e05168363041338a0658693db1acb250144e3ba23d4f112c4b7ac959b93e"
     },
     {
       "path": "games/assetto-corsa/README.md",
@@ -202,23 +202,23 @@
     },
     {
       "path": "games/astroneer/README.md",
-      "size": 2285,
-      "sha256": "246ff7671f6265ba03f39ec007d190d08b65b1b81a7344007b86ce09f7a4e5f9"
+      "size": 2257,
+      "sha256": "35e52d7a14d021687da870b908a17f91037d1680cfdbca740c2bbcba4a16ed89"
     },
     {
       "path": "games/astroneer/game.json",
-      "size": 3890,
-      "sha256": "749fbbe211a49e657c828da1fd3054824f628fa8580e038738ebe69b02d3a8d1"
+      "size": 3959,
+      "sha256": "ee5cf3a1c30058f4fb4730b34de1c33f777da0b98c2e418dd215e9a2861ba792"
     },
     {
       "path": "games/avorion/README.md",
-      "size": 2993,
-      "sha256": "69ada95b22c1bd933f4d2f1f5ca200b53afd09b7613c1e9636c236b8717ae082"
+      "size": 2969,
+      "sha256": "b3256581a66d591717567d53455f72a6f28610b17ec5dfc6b2cdc15e9c763c07"
     },
     {
       "path": "games/avorion/game.json",
-      "size": 4216,
-      "sha256": "cf6e99fb4e9e037316354a35f81f95d01448fa7790d4edb2c78f5dbc6876db5f"
+      "size": 4281,
+      "sha256": "f58d35005300b5ddb312d8ffd1a1d7208721268e82fc8d75112be7ad1386fbd7"
     },
     {
       "path": "games/barotrauma/README.md",
@@ -243,7 +243,7 @@
     {
       "path": "games/black-mesa/README.md",
       "size": 2520,
-      "sha256": "07156e9f5ce57b215e3748ae71e6e8a954d17b47264bc7179bbe47ecff0d8b7d"
+      "sha256": "ea6ba1a8165f9c9f189a6cf1f967d748b3f5b6c3a9bc18056068d9d528bc8d79"
     },
     {
       "path": "games/black-mesa/game.json",
@@ -262,38 +262,38 @@
     },
     {
       "path": "games/counter-strike-2/README.md",
-      "size": 3469,
-      "sha256": "fddbd544f054517674d412967399a3459f517cb7077a88e9ef2f3e301b2cb818"
+      "size": 3609,
+      "sha256": "6defc28fe1126d83c3222f589bdbe005efa4c4e1c15de37fb84c2d83380b9f52"
     },
     {
       "path": "games/counter-strike-2/game.json",
-      "size": 3983,
-      "sha256": "5ce7c4544c634306adcd56f9ef10e56c4c1f1cfb7d50a38acc2b8bb9b5248010"
+      "size": 4009,
+      "sha256": "3f74c623959eb9892e1b7a391ecdf2f48677cf443ed92ff63e191910d29755ec"
     },
     {
       "path": "games/counter-strike-source/README.md",
-      "size": 3199,
-      "sha256": "f281936824cc3b697daa3b4e44b717c07b867fffe313b4f6ea1c9c82dffa1630"
+      "size": 3288,
+      "sha256": "3eb627f6045d6a8e7883552b3d082c32d61339fa5b445e1afcb7b82902eeb788"
     },
     {
       "path": "games/counter-strike-source/game.json",
-      "size": 4231,
-      "sha256": "d96d6dc99ccdff4625dd0cefe3be3c597972e8c1dfbc3300628f9f1062eda7de"
+      "size": 4257,
+      "sha256": "d73c514469b4df3f5f5db971fd9bb40e23c63530c218ebacfea7271afb9f89a0"
     },
     {
       "path": "games/day-of-defeat-source/README.md",
-      "size": 3480,
-      "sha256": "87521b2e3bf1f7ed0bd9d6ca0decaa897692d8554d545087b52339041be5283d"
+      "size": 3569,
+      "sha256": "e7c7be55215c572214461c5683ef3725683bc43eef4940d33037e414954fb5d7"
     },
     {
       "path": "games/day-of-defeat-source/game.json",
-      "size": 4302,
-      "sha256": "5dcca08957084699918ac894bec1e82ca893b929929948b9c8881821aed4955b"
+      "size": 4328,
+      "sha256": "bacbb7427e9092eb026c3ef722e3496584e1165e64110887527288da83039413"
     },
     {
       "path": "games/dayz/README.md",
-      "size": 2993,
-      "sha256": "65730482bd0e839946b1b22595bd5c76ca8110ad861a0a81a12127c3404da3a6"
+      "size": 2933,
+      "sha256": "5abd5de909ec43501ba1cc46d398ff874a7d8a34d10e0c0e93cc31e860894b13"
     },
     {
       "path": "games/dayz/game.json",
@@ -311,6 +311,16 @@
       "sha256": "b5ad018d4a9f55ae4a351d58448473ada18671f05d634fc13c025389caf0441f"
     },
     {
+      "path": "games/dont-starve-together/README.md",
+      "size": 3626,
+      "sha256": "2ddb5727af2aaf6e725c777437110ccf9da296606cbd1060c07f3aec242168f9"
+    },
+    {
+      "path": "games/dont-starve-together/game.json",
+      "size": 13141,
+      "sha256": "08562d5e601ecea30ab350dcb4bbd41b9f1585c89e81805bb2b01f43dde556e0"
+    },
+    {
       "path": "games/eco/README.md",
       "size": 3126,
       "sha256": "9cfea7dc38a19f0943e276ec5f23f81894e9cb93a4aac34aae11cc37dc78d926"
@@ -322,8 +332,8 @@
     },
     {
       "path": "games/enshrouded/README.md",
-      "size": 2620,
-      "sha256": "441a26cea849b52e9c65ddad0f63a42997e8f76044a90a3a136416ff814225dd"
+      "size": 2636,
+      "sha256": "be942e3f243079e60ac7e3a5a637c8da5b64cadeb9d7828295fcd68c97ba5d03"
     },
     {
       "path": "games/enshrouded/game.json",
@@ -332,58 +342,58 @@
     },
     {
       "path": "games/euro-truck-simulator-2/README.md",
-      "size": 2283,
-      "sha256": "1f46649bfcd592ba1768c99a56bf719c170147c90c609c9121e2020ed51b6512"
+      "size": 2350,
+      "sha256": "4d0eb34a6637f39c44c09050479727d2e3ae51ec805342d7fe01e1b0df050120"
     },
     {
       "path": "games/euro-truck-simulator-2/game.json",
-      "size": 7003,
-      "sha256": "b83820e47b92813b05a3fac29d48dbf9622eca2b810eb4364fb0fc2c3d0a4966"
+      "size": 7146,
+      "sha256": "bf4bac127b538d82327673e5513a6bb3b7cae1294f87715701aa1b0113ad3af6"
     },
     {
       "path": "games/factorio/README.md",
-      "size": 2036,
-      "sha256": "76b4e24df3157f35d41e932294d907089d93874abab769c88198c0927b18fbe2"
+      "size": 2662,
+      "sha256": "df22a92c96e6b3acdd9e849099c3e05e7df4f43a4b7f9e90560ee4261c32bb99"
     },
     {
       "path": "games/factorio/game.json",
-      "size": 4825,
-      "sha256": "72a117a0fcb0ada99c089f5247e314208245cd4ca95253e569f752f144e00cd3"
+      "size": 5119,
+      "sha256": "2bb099ddecc8c15e032e8172e09a65820fda635ce9e21dbd92c694384d40fa4e"
     },
     {
       "path": "games/fivem/README.md",
-      "size": 2350,
-      "sha256": "dd8a7deb6b6783373919b2ed331bcb4e3e26894dca957a7ad331bfc89a3c17bb"
+      "size": 2269,
+      "sha256": "476f2fc0776d0a01578e3d13e3a25eb924ef298b372be23075bc2fee6d84bb25"
     },
     {
       "path": "games/fivem/game.json",
-      "size": 4426,
-      "sha256": "7cb629942acb3c8dc129e3784e8a6e6e0b22407c58dab4db1b99b13685b77257"
+      "size": 4136,
+      "sha256": "b5c200bec2f6766448b75ac3f56e7d61d95c1d53010632d1596eb21bfb13b197"
     },
     {
       "path": "games/garrys-mod/README.md",
-      "size": 3584,
-      "sha256": "ccfc97fcef50bd587cd301566cf74e40fc5be4920febd00a55fe838aa8b1c7ba"
+      "size": 3993,
+      "sha256": "f95a5c2a32a0a052dcf89a47f0bb891afdd57ff70140e0aaf920a25d5a090c30"
     },
     {
       "path": "games/garrys-mod/game.json",
-      "size": 5169,
-      "sha256": "d7e05f0e1374f4d2159c5cfd782c14df48767fc35815636f0253cefab3c930c6"
+      "size": 6100,
+      "sha256": "f29e2d2099bd092acaeec705e905e9bcaaa490b38f8aa7ecea3afb533d5eb04a"
     },
     {
       "path": "games/half-life-2-deathmatch/README.md",
-      "size": 3061,
-      "sha256": "0ce6f8d5058d3bf34477520575664af47337290e884b37de53568fc822ff6335"
+      "size": 3150,
+      "sha256": "498f23f75ec021a2389174e9114486dcc2ce97aeffa89c279a438a5ff413b30f"
     },
     {
       "path": "games/half-life-2-deathmatch/game.json",
-      "size": 3475,
-      "sha256": "ef1e630bb5c4fff513d49017d0dad5b7744b328705f3731741430670376ff2d0"
+      "size": 3501,
+      "sha256": "43daac9287e80ef7e77d184ebf270a21aa8b3842020c9518b360383c558416a0"
     },
     {
       "path": "games/half-life/README.md",
       "size": 2181,
-      "sha256": "cd45c6e8d6690c42f659885694a67a77ae0b5033e3d0abf4fcc1821ae6edcaa3"
+      "sha256": "0879543fa09822608ac2730ba5e957bdca773d91c57a11a27803b43091daf5eb"
     },
     {
       "path": "games/half-life/game.json",
@@ -402,13 +412,13 @@
     },
     {
       "path": "games/icarus/README.md",
-      "size": 2257,
-      "sha256": "b80ef569797cbcb626a59bec443c928984ab09e98afe77dbfc833af2fef3ae05"
+      "size": 2308,
+      "sha256": "6145cc5d27c6a3bca859430e58472f13e3a46f0a84abac9f2a2758fafaa5538c"
     },
     {
       "path": "games/icarus/game.json",
-      "size": 2902,
-      "sha256": "919853d62619d6cedd81effdb940de6e04b423507b31585d61543d4091683061"
+      "size": 2989,
+      "sha256": "f8b04e82104431c76028e920bb4a08431dd221cdbd113cbe020a3e63d8059965"
     },
     {
       "path": "games/insurgency-sandstorm/README.md",
@@ -422,18 +432,18 @@
     },
     {
       "path": "games/insurgency/README.md",
-      "size": 3379,
-      "sha256": "68602bfda2375971a673c68c8f17ce3d1fbd5b807d0a75523fc9ba2caa554bdb"
+      "size": 3467,
+      "sha256": "03c7fb04c2e7370e1b429d0d4d9a07f51961ccba029305f5146eccc0f6464997"
     },
     {
       "path": "games/insurgency/game.json",
-      "size": 5020,
-      "sha256": "48b3a3670f176cec6c2850c5fd608585992c3a0796d97390f4feebec0885650a"
+      "size": 5046,
+      "sha256": "702eb55e72fd32ff2925a77024271e3eccdf2ea6dd04f2e069e2616b9b71e9a9"
     },
     {
       "path": "games/killing-floor-2/README.md",
       "size": 2494,
-      "sha256": "01b91bb8fc3ed4f3db8b5eabc46d0970fdc93a016a12b9922d1de79726060078"
+      "sha256": "85403bfa896685fd3d675a9c3e6cc63564ad7a4e620aee7f9cc640aceb7b08ce"
     },
     {
       "path": "games/killing-floor-2/game.json",
@@ -443,7 +453,7 @@
     {
       "path": "games/left-4-dead-2/README.md",
       "size": 3606,
-      "sha256": "52731c7f472b13bbf3d9ea6977206181c87ba15dbe61392fa3a7d410e1e13944"
+      "sha256": "f5aa706ac07003690b7598afb50eeaeee3586c0e6bddb75242452abc1afc97b4"
     },
     {
       "path": "games/left-4-dead-2/game.json",
@@ -453,7 +463,7 @@
     {
       "path": "games/left-4-dead/README.md",
       "size": 2454,
-      "sha256": "826f3c06b90bacb989568d7acea0b7e9cd370b184149b396078f7508c644f192"
+      "sha256": "4ce4b01b850731850036d87c6898e363390fe0e98692e630b4ea9478177c11ee"
     },
     {
       "path": "games/left-4-dead/game.json",
@@ -472,23 +482,23 @@
     },
     {
       "path": "games/mindustry/README.md",
-      "size": 2605,
-      "sha256": "8c2efab64683cc573d22c116150beb60540264e78fc5a2c68d702d921b6f3df5"
+      "size": 2888,
+      "sha256": "094b641b7aca6b7fbd579b74d2312d1a778653f44f8ad83297b2d9bd21c91d9c"
     },
     {
       "path": "games/mindustry/game.json",
-      "size": 3120,
-      "sha256": "8ed295b2f7c968284216a8a1234a96d9946d79be8d0a332c689e0c37cf27f6de"
+      "size": 3173,
+      "sha256": "7c58e69ec0b96d4ab12312bb068f7d23f90a6dde6146f8d4664a7e77a3ddc637"
     },
     {
       "path": "games/minecraft-bedrock/README.md",
-      "size": 1972,
-      "sha256": "490c71b5cecc3b144e8a55c06166369ffcbd923359a34f946671d14b1aff59b7"
+      "size": 1891,
+      "sha256": "66e3664b8891d24ff8362df34c117e8941715b386f2c0f7c7f106e535b620be2"
     },
     {
       "path": "games/minecraft-bedrock/game.json",
-      "size": 6570,
-      "sha256": "6d0d3ef0d926601afe62cfca887885c82159ad7a87422fae59506af90c05835e"
+      "size": 6232,
+      "sha256": "b7219f8b41d11d8e98c2040514ba6f04134947a99122461e38bc96625195e74a"
     },
     {
       "path": "games/minecraft-fabric/README.md",
@@ -553,7 +563,7 @@
     {
       "path": "games/mordhau/README.md",
       "size": 2763,
-      "sha256": "26e4704477a519a5f180e1584c7b57f9ce70cf85ce0089685ef6726742693137"
+      "sha256": "c9d50b04f10c604b69244ef99f8cf2f5d1b49e3633c592eef79028d381a1734f"
     },
     {
       "path": "games/mordhau/game.json",
@@ -562,8 +572,8 @@
     },
     {
       "path": "games/mount-and-blade-2-bannerlord/README.md",
-      "size": 2855,
-      "sha256": "9fcae5fe245e09e17114146d473f6f3a804571cb8f3a3f185e3bdc905197af0a"
+      "size": 2887,
+      "sha256": "0bd47d1ece382a7f19a8c37bff257e3db0411ce9f1a6833660cccf1000b40996"
     },
     {
       "path": "games/mount-and-blade-2-bannerlord/game.json",
@@ -572,18 +582,18 @@
     },
     {
       "path": "games/natural-selection-2/README.md",
-      "size": 2748,
-      "sha256": "0f1cf8fbfc83872553c84513bd97a8bc877f269026bb77a5798510f9ee8daeb6"
+      "size": 2719,
+      "sha256": "936043c7a15e075bc89a927c4a6f2349aa69f6283cecc42c8429b7ee0b73f21e"
     },
     {
       "path": "games/natural-selection-2/game.json",
-      "size": 3357,
-      "sha256": "b13594375924ae1eb85a1a5d1710b233a41ec288ba40743ac67afe38fa945e1c"
+      "size": 3500,
+      "sha256": "e06a6c4deb8c156d542ae092dd43ab8c27d90e9ee35e9b3967f14a0351d40b8f"
     },
     {
       "path": "games/necesse/README.md",
       "size": 1974,
-      "sha256": "8a31ac83a06006ec2825bbd05773372e02cff30b3fa58abcc12ccb7e109693dd"
+      "sha256": "dadb08156f4eb19941d2a44ed844c207834b391041e26349f0bc2d6b82141db9"
     },
     {
       "path": "games/necesse/game.json",
@@ -592,13 +602,13 @@
     },
     {
       "path": "games/no-more-room-in-hell/README.md",
-      "size": 3452,
-      "sha256": "2c814f1fb3af78865b5898a45b2e19244aa2256652e1b29d5fd4e521e2488753"
+      "size": 3541,
+      "sha256": "6a1c323dae3a345af277ca966f805f5e7de21fa1c1f65367530505bec9843270"
     },
     {
       "path": "games/no-more-room-in-hell/game.json",
-      "size": 4375,
-      "sha256": "6c7ac65551f509ed00fb4b479035b2b4bd40a0e1c136252471f1c050dc533478"
+      "size": 4401,
+      "sha256": "220562ef55500c566183f571e94373ae4dea1dfbb5e208674f17c82d6b2eaca3"
     },
     {
       "path": "games/nuclear-option/README.md",
@@ -642,8 +652,8 @@
     },
     {
       "path": "games/project-zomboid/README.md",
-      "size": 3030,
-      "sha256": "80108a28bf8a6f1cc9239077dad2f3ef757ff43db98778814f858ef89393309b"
+      "size": 3046,
+      "sha256": "d6d28ad359181b30c9028d26412b1139f6dd3af3d9caf94840c6ed8000ebbf34"
     },
     {
       "path": "games/project-zomboid/game.json",
@@ -652,33 +662,33 @@
     },
     {
       "path": "games/redm/README.md",
-      "size": 2286,
-      "sha256": "347c95f2638d410769571a4b9c9e100175bbfe3c744ae5931e6c4cab9d21d418"
+      "size": 2205,
+      "sha256": "4db84620136c2eda9295041ef44bb3029f296e741c47c3af4c083a318ce5c45c"
     },
     {
       "path": "games/redm/game.json",
-      "size": 4428,
-      "sha256": "aa6e34739a895ad464b65be73e7d87878b15108ef0c6482e569dae923c46eaec"
+      "size": 4138,
+      "sha256": "c57472559cdb2d263f496add991cd1a3588273da78b067b76ec3cb45ab6b2f58"
     },
     {
       "path": "games/return-to-moria/README.md",
-      "size": 2187,
-      "sha256": "4e8edb3595531ac40133d19bea01a53abb3edfcd86f89941de2b4e501fcb3bdf"
+      "size": 2142,
+      "sha256": "e1e630c38bf9aa90535951fe6a9adf1fbe1513d8872864285c0e47aa17f220bc"
     },
     {
       "path": "games/return-to-moria/game.json",
-      "size": 3034,
-      "sha256": "fa3c536f752ff39b779ebae83a0ee47f8057236e2b0571908dc8f711666ce483"
+      "size": 3151,
+      "sha256": "4ce47f79928458859f16cd5fc9c04bad57dcd7ce3ce1fab1db1423eec7b8f101"
     },
     {
       "path": "games/runescape-dragonwilds/README.md",
-      "size": 2121,
-      "sha256": "9f9bc637dc7bc5c76d883d32c2c6a3fd3f9b29e93fb467eade5277f9fde92a54"
+      "size": 2253,
+      "sha256": "9a13f48ab6f4ce6c1f90b5c8462a406f65de413da478b1886d38005bcda1b3a9"
     },
     {
       "path": "games/runescape-dragonwilds/game.json",
-      "size": 4429,
-      "sha256": "38e14548e1fe7fe609a3d38656e7624dada0f1f5583fb9738839a5becc28efdc"
+      "size": 4426,
+      "sha256": "8f04e816f323ba2b7c1921881cd6234ac66c157aeb2caf375d02811ff2e270c8"
     },
     {
       "path": "games/rust/README.md",
@@ -699,6 +709,16 @@
       "path": "games/satisfactory/game.json",
       "size": 2524,
       "sha256": "0f1fdfa2877360b20ae10aeabc85dc95a2f47d26f208576b7ef56aec2c5c8aa7"
+    },
+    {
+      "path": "games/sbox/README.md",
+      "size": 1881,
+      "sha256": "c3c39870fbce17243830fe6538e88e1cab86338a18012d42283df5dbd91e8da8"
+    },
+    {
+      "path": "games/sbox/game.json",
+      "size": 2225,
+      "sha256": "1722a8854da7277581064928cdcbefa11b591ac96bbde62ab2a9017aefb9041e"
     },
     {
       "path": "games/scp-secret-laboratory/README.md",
@@ -763,7 +783,7 @@
     {
       "path": "games/sven-co-op/README.md",
       "size": 2769,
-      "sha256": "dda2f2530ce0218cfc8772697c83c5f8b39b35ce9ae9577aea2b3f78b790b6e1"
+      "sha256": "ed200832b3e974c0a1f378a1b2c99165dfc1e19699ce5136365d7f5a50ca2173"
     },
     {
       "path": "games/sven-co-op/game.json",
@@ -772,13 +792,13 @@
     },
     {
       "path": "games/team-fortress-2/README.md",
-      "size": 3562,
-      "sha256": "52b23fa1252ef7b0da1d334c7c1a66aedf263ff00334664196e8877bac6ba3f0"
+      "size": 3684,
+      "sha256": "0310a6d650a24fd70f9c60e007efac3fd17b1825b6891a5dfa342c178e9918f3"
     },
     {
       "path": "games/team-fortress-2/game.json",
-      "size": 4529,
-      "sha256": "f51904e9b7e84f89f0fc57fdf04317c9173f4421c748e89093d18d34426354c8"
+      "size": 4555,
+      "sha256": "305e8631dfcdfcdf6b74fd2e24cefc666cd977f10a0be59e09819d9a1f7f9ffc"
     },
     {
       "path": "games/teamspeak-3/README.md",
@@ -787,8 +807,8 @@
     },
     {
       "path": "games/teamspeak-3/game.json",
-      "size": 3688,
-      "sha256": "9c28b5c55aae320c0b424675226863ed1e880c98f73d2a095ff2da1dc5cbcfaf"
+      "size": 3398,
+      "sha256": "382dc85b6747cf9fb86c9cb45be861e38b6d5429ae78f5735256e56f3cfd9ec2"
     },
     {
       "path": "games/terraria/README.md",
@@ -802,13 +822,13 @@
     },
     {
       "path": "games/the-forest/README.md",
-      "size": 1966,
-      "sha256": "23352e231778265f8f4c19d641ffe807ec0b10210c719bb9e4342b920db8b231"
+      "size": 1938,
+      "sha256": "5648acb771237be9a50d7ee47321f4dae0627c49295a7daf13ea6a9b99a7b799"
     },
     {
       "path": "games/the-forest/game.json",
-      "size": 6841,
-      "sha256": "579751e8e1f03cc0e313c0534816146e51a2b2344c2ad7e36b40482182d13893"
+      "size": 6819,
+      "sha256": "d40f58e3731834ca4c1632e2998c39162496330025e348029f663f66dcfae981"
     },
     {
       "path": "games/tmodloader/README.md",
@@ -832,18 +852,18 @@
     },
     {
       "path": "games/unturned/README.md",
-      "size": 3429,
-      "sha256": "0241c28ad5a348b6eef3bdf9985db984412e128519be80753f04d0e65df51516"
+      "size": 3472,
+      "sha256": "396217291014e37b4af2b338e9232f434ecd47618796fe33788610d29fcb44f7"
     },
     {
       "path": "games/unturned/game.json",
-      "size": 3977,
-      "sha256": "cdae006172b3ad1d08e93e0fb9a0c370747fdd2d98395148540b7fc4f80b16e4"
+      "size": 4584,
+      "sha256": "263677f02b7934f3bbef147e76e650bf10379a4b7d1cbb4a4bf72e8dbbbeaf9c"
     },
     {
       "path": "games/v-rising/README.md",
       "size": 1978,
-      "sha256": "3901415231a2eee07f982fca28b4bd2b8b0582a66040dde32ead7b4899cfde62"
+      "sha256": "6028678a9ec7c10733699280beb0c7a64f4eabbf7b62dfe20d09acaf9b684a77"
     },
     {
       "path": "games/v-rising/game.json",
@@ -853,7 +873,7 @@
     {
       "path": "games/valheim/README.md",
       "size": 2212,
-      "sha256": "babf8351353be497d1ac2acfb8831c5c499915cc402208408e69f9e366997938"
+      "sha256": "a8abe9d3e8d5a55c0d66c2d7720ea78e2f189fb605297b81d1b47010000617fe"
     },
     {
       "path": "games/valheim/game.json",
@@ -862,13 +882,13 @@
     },
     {
       "path": "games/vein/README.md",
-      "size": 2141,
-      "sha256": "cb3dff58aa7d938675ed0dc4f0e5e3cd3384713c2ebc9f822558e101a1fff325"
+      "size": 2382,
+      "sha256": "118fb835de005a285abb1d78349eae560dc03c54404e87b8d257638f7a3f1f14"
     },
     {
       "path": "games/vein/game.json",
-      "size": 2876,
-      "sha256": "ab5cf9a7ca35292d55b37fb0d63585011a362e1fecb0c030b9d9831386e6b0f4"
+      "size": 3345,
+      "sha256": "4ade91ddf4f521943dca3e03bb34d4368d1f2b576f72054212ce708bffd7fb3a"
     },
     {
       "path": "games/vintage-story/README.md",
@@ -882,13 +902,13 @@
     },
     {
       "path": "games/voyagers-of-nera/README.md",
-      "size": 2336,
-      "sha256": "dec2bf1e994f2273ddfb1d62cf848f15536294a13aedf40d8e81c7a079fadefd"
+      "size": 2364,
+      "sha256": "6e6612af058d235c34ab80571d6b8a1b52bf5140ff1e3da11a0dbf60862175d1"
     },
     {
       "path": "games/voyagers-of-nera/game.json",
-      "size": 3468,
-      "sha256": "31912055d5cd5cbad0ee7d84b6601b8e988d9a7b9f003e3f97adba6c07a3bfd9"
+      "size": 3655,
+      "sha256": "9d996100b58a849f06c45acce4fb479f0d4da604f43e76c296e25cf8357c8322"
     },
     {
       "path": "games/windrose/README.md",
@@ -942,8 +962,8 @@
     },
     {
       "path": "schemas/game.schema.json",
-      "size": 40992,
-      "sha256": "0f32ddc35c2330507e0f9e31c5c126aadd11fde0d597097d5a69e994a85f4e90"
+      "size": 56986,
+      "sha256": "52c77412fd2e89c96aacf418dba330b5f02a2eed820e7c893baa4d0e030b919d"
     },
     {
       "path": "schemas/index.schema.json",
@@ -1262,6 +1282,12 @@
       "min_woven_version": "0.3.0"
     },
     {
+      "slug": "dont-starve-together",
+      "path": "games/dont-starve-together/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.3.0"
+    },
+    {
       "slug": "eco",
       "path": "games/eco/game.json",
       "min_server_version": "0.3.0",
@@ -1361,7 +1387,7 @@
       "slug": "mindustry",
       "path": "games/mindustry/game.json",
       "min_server_version": "0.3.0",
-      "min_woven_version": "0.1.0"
+      "min_woven_version": "0.3.0"
     },
     {
       "slug": "minecraft-bedrock",
@@ -1492,6 +1518,12 @@
     {
       "slug": "satisfactory",
       "path": "games/satisfactory/game.json",
+      "min_server_version": "0.3.0",
+      "min_woven_version": "0.3.0"
+    },
+    {
+      "slug": "sbox",
+      "path": "games/sbox/game.json",
       "min_server_version": "0.3.0",
       "min_woven_version": "0.3.0"
     },

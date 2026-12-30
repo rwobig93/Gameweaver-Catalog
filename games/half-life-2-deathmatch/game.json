@@ -147,6 +147,7 @@
       "max_players": {
         "default": 16
       }
-    }
+    },
+    "steam_client": true
   }
 }

@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The server starts on `ctf_2fort`. Change it with the value **Map** of a profile
+- The server starts on `ctf_2fort`. Change it with **Map** under **Game options**
 - Optional [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 440): enter it for the server and Gameweaver passes `+sv_setsteamaccount`. Without one the argument is left out
 - The server name and password are written to `tf/cfg/gameweaver.cfg` on every change. It runs your `tf/cfg/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`
 - No password unless you set one
@@ -14,6 +14,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - One UDP port for players and the status query
 - The profile sets no RCON password, so RCON stays off unless your `server.cfg` sets one
 - The player limit is 24 unless you set one, as in the TF2 Wiki example
+- On Linux, Gameweaver puts a copy of `steamclient.so` of SteamCMD into `.steam` below the server folder
 
 ## Sources
 
@@ -22,6 +23,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - `+servercfgfile`, `-norestart`, ports and stop command: [LinuxGSM defaults](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/tf2server/_default.cfg)
 - App ids and systems: [app info of 232250](https://api.steamcmd.net/v1/info/232250), [store page](https://store.steampowered.com/app/440/)
 - Login tokens: [Steam game server accounts](https://steamcommunity.com/dev/managegameservers)
+- `steamclient.so` in `.steam` on Linux: [LinuxGSM SteamCMD fix](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/modules/fix_steamcmd.sh)
 
 ## Known limits
 
@@ -33,7 +35,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - A map name may only have letters, digits, spaces, `_`, `-` and `.`, so a map path with `/` cannot be set
 - The server is stopped by writing `quit` to its console, as [LinuxGSM](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/tf2server/_default.cfg) does. No document of Valve that could be opened confirms it
 - On Windows `srcds.exe` may not read `quit` from Gameweaver. Gameweaver then ends the process after 30 seconds
-- The TF2 Wiki lists 32-bit libraries that Linux hosts need. If it reports a missing `steamclient.so`, the wiki says to copy it to `.steam/sdk32` in the home folder, which this profile does not do
+- The TF2 Wiki lists 32-bit libraries that Linux hosts need
 - Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - Valve's developer wiki refused automated requests, so no value here comes from it
 - That the server answers the status query on its game port is inferred; no source of this entry says so

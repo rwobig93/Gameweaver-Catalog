@@ -10,7 +10,7 @@ No hash is published, so Gameweaver only tells you about a new version. Download
 
 ## Defaults
 
-- Installs only after you accept the [Minecraft EULA](https://www.minecraft.net/en-us/eula) in Gameweaver. The answer is noted in `license-acceptance.txt`, which the server does not read
+- Installs only after you accept the [Minecraft EULA](https://www.minecraft.net/en-us/eula) in Gameweaver
 - Windows 10 (1703) or later, or Ubuntu 18 or later, the only Linux Mojang supports
 - 10 players, world `Bedrock level`, sign-in required, allow list off, LAN discovery off
 - UDP on the game port (19132) for IPv4 and the next port for IPv6

@@ -140,10 +140,18 @@
     "values": {
       "password": {
         "required": true,
-        "generate": true
+        "generate": true,
+        "rule": {
+          "without": "-+;"
+        }
       },
       "max_players": {
         "default": 20
+      },
+      "server_name": {
+        "rule": {
+          "without": "-+;"
+        }
       }
     }
   }

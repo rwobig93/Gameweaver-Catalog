@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Map `FFA_ThePit`, 16 players. Change the map with the value **Map** of a profile
+- Map `FFA_ThePit`, 16 players. Change the map with **Map** under **Game options**
 - A join password is made for you, because no source names a way to hide the server from the list
 - The admin password is optional. While none is set, the profile leaves `AdminPassword` out of `Game.ini`
 - Server name, password, players and admin password are written into `Game.ini`; your other settings there stay

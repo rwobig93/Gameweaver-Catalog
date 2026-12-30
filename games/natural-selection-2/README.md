@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Map `ns2_summit`, 20 players. Change the map with the value **Map** of a profile
+- Map `ns2_summit`, 20 players. Change the map with **Map** under **Game options**
 - A join password is made for you, because the server is listed publicly
 - `ServerConfig.json`, `MapCycle.json` and the other settings are kept in `configs` below the server folder (on Linux in `x64/configs`) and are backed up
 - Web admin and the mod backup server are off
@@ -25,7 +25,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Known limits
 
-- **Server names with `-`, `+` or `;` may be rejected**: the developer says such values must be quoted on the command line, and the profile passes the name and password as they are. Use letters, digits and spaces
+- The developer says values with `-`, `+` or `;` must be quoted on the command line, which the profile does not do. Gameweaver refuses these characters in the server name and password
 - No source says whether `-config_path` may be a relative path as used here. If your settings do not appear in `configs`, the server uses another folder and they are not backed up
 - `-password` comes from community projects only; no document of the developer names it. Check that the server asks for it
 - On Windows Gameweaver sends Ctrl+Break, and nobody has checked a clean shutdown there

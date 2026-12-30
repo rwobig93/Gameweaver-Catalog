@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- Map `crossfire`, 16 players. Change the map with the value **Map** of a profile
+- Map `crossfire`, 16 players. Change the map with **Map** under **Game options**
 - A join password is made for you, because no source names a way to hide the server from the list and still let players join over the internet
 - The server name and password are written to `valve/gameweaver.cfg` on every change. It runs your `valve/server.cfg` first, so put your other settings there. Do not edit `gameweaver.cfg`
 - One UDP port for players and the status query

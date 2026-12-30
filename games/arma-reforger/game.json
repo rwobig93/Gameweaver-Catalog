@@ -168,7 +168,10 @@
     "values": {
       "admin_password": {
         "required": true,
-        "generate": true
+        "generate": true,
+        "rule": {
+          "without": " "
+        }
       },
       "max_players": {
         "default": 64

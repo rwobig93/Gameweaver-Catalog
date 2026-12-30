@@ -3,7 +3,7 @@
   "game": {
     "slug": "factorio",
     "name": "Factorio",
-    "description": "Factorio headless server from Wube, for Linux hosts. Upload a save game to the folder saves before the first start.",
+    "description": "Factorio headless server from Wube, for Linux hosts. The first start creates a world.",
     "supports_windows": false,
     "supports_linux": true,
     "store_url": "https://store.steampowered.com/app/427520/",
@@ -38,6 +38,7 @@
     }
   },
   "tested": [],
+  "paths_revision": 1,
   "definition": {
     "schema_version": 1,
     "resources": [
@@ -131,6 +132,19 @@
       }
     ],
     "launch": [
+      {
+        "key": "create-world",
+        "os": "linux",
+        "executable": "bin/x64/factorio",
+        "args": [
+          "--create",
+          "saves/world.zip"
+        ],
+        "first_start": {
+          "creates": "saves/world.zip",
+          "unless": "saves/*.zip"
+        }
+      },
       {
         "key": "server",
         "os": "linux",

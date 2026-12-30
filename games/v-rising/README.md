@@ -9,7 +9,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Settings and saves are in the folder `userdata` of the server, the log in `logs`
 - Not listed: both the Steam list and the EOS list are off. Players connect with the address. Set the items **List on Steam** or **List on the in-game server list (EOS)** to `true` to be listed
 - No password unless you set one. RCON stays off
-- The save is called `world1`; change it with the value **World name** of a profile
+- The save is called `world1`; change it with **World name** under **Game options**
 - The player limit is left to the server unless you set one
 - Two UDP ports: game and query
 

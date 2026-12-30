@@ -3,9 +3,9 @@
   "game": {
     "slug": "vein",
     "name": "VEIN",
-    "description": "VEIN dedicated server from Ramjet Studios, for Windows hosts. Steam installs it without an account. Not listed publicly by default: players use Direct Connect.",
+    "description": "VEIN dedicated server from Ramjet Studios. Steam installs it without an account. Not listed publicly by default: players use Direct Connect.",
     "supports_windows": true,
-    "supports_linux": false,
+    "supports_linux": true,
     "store_url": "https://store.steampowered.com/app/1857950/",
     "developers": [
       "Ramjet Studios"
@@ -23,6 +23,7 @@
   "steam_app_id": 1857950,
   "steam_server_app_id": 2131400,
   "tested": [],
+  "paths_revision": 1,
   "definition": {
     "schema_version": 1,
     "resources": [
@@ -30,13 +31,15 @@
         "key": "saves",
         "kind": "save_path_root",
         "content": "ignore",
-        "path_windows": "Vein/Saved/SaveGames"
+        "path_windows": "Vein/Saved/SaveGames",
+        "path_linux": "Vein/Saved/SaveGames"
       },
       {
         "key": "game-ini",
         "kind": "config_file",
         "content": "ini",
         "path_windows": "Vein/Saved/Config/WindowsServer/Game.ini",
+        "path_linux": "Vein/Saved/Config/LinuxServer/Game.ini",
         "restart_required": true,
         "items": [
           {
@@ -70,7 +73,8 @@
         "key": "engine-ini",
         "kind": "config_file",
         "content": "ignore",
-        "path_windows": "Vein/Saved/Config/WindowsServer/Engine.ini"
+        "path_windows": "Vein/Saved/Config/WindowsServer/Engine.ini",
+        "path_linux": "Vein/Saved/Config/LinuxServer/Engine.ini"
       }
     ],
     "launch": [
@@ -78,6 +82,17 @@
         "key": "server",
         "os": "windows",
         "executable": "VeinServer.exe",
+        "args": [
+          "-log",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "VeinServer.sh",
+        "interpreter": "bash",
         "args": [
           "-log",
           "-Port={{gw.game_port}}",
@@ -114,6 +129,7 @@
       "max_players": {
         "default": 16
       }
-    }
+    },
+    "steam_client": true
   }
 }

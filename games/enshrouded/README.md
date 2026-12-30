@@ -10,7 +10,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - One UDP port, which the settings file calls the query port
 - One player group, **Friend**, with the join password. It can use containers and build, but not kick or ban
 - A second group, **Admin**, which can also kick and ban, while an admin password is set. Without one the group is not there
-- The join password is generated unless you set one. Read it on the **Config** tab of the server
+- The join password is generated unless you set one. Choose **Show** next to it on the **Config** tab to read it
 - The player limit is 16 unless you set one: the developer default, and the most the server takes
 - The host needs 6 GB of free memory, the most Keen Games says the server should use. It recommends 16 GB
 

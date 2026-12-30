@@ -6,7 +6,8 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The server starts on `de_dust2` with the game mode the server picks itself. Change the map with the value **Map** of a profile
+- The server starts on `de_dust2` with the game mode the server picks itself. Change the map with **Map** under **Game options**
+- On Linux, Gameweaver puts a copy of `steamclient.so` of SteamCMD into `.steam` below the server folder
 - Optional [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 730): enter it for the server and Gameweaver passes `+sv_setsteamaccount`. Without one the argument is left out
 - The server name and password are written to `game/csgo/cfg/gameweaver.cfg` on every change. It runs your `game/csgo/cfg/server.cfg` first, so put your other settings there, but not `hostname` or `sv_password`. Do not edit `gameweaver.cfg`
 - No password unless you set one
@@ -21,6 +22,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Arguments, port, program and stop command compared with the [LinuxGSM defaults](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/cs2server/_default.cfg)
 - Login tokens: [Steam game server accounts](https://steamcommunity.com/dev/managegameservers)
 - [store page](https://store.steampowered.com/app/730/)
+- `steamclient.so` in `.steam` on Linux: [LinuxGSM SteamCMD fix](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/modules/fix_steamcmd.sh)
 
 ## Known limits
 
@@ -32,7 +34,6 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The server is stopped by writing `quit` to its console, as [LinuxGSM](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/cs2server/_default.cfg) does. No document of Valve that could be opened confirms it
 - On Windows it is unknown whether `cs2.exe` reads `quit` from Gameweaver. Gameweaver then ends the process after 30 seconds
 - On Linux the start script `game/cs2.sh` is run with Bash
-- On Linux, the server may need `steamclient.so` in `.steam` below its home folder, which this profile does not set up
 - The download is very large, about 60 GB according to Hetzner
 - Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - Valve's developer wiki refused automated requests, so no value here comes from it

@@ -12,7 +12,7 @@ Store the Steam account in Gameweaver and choose it for the server, then install
 
 ## Defaults
 
-- Read the [DayZ Server EULA](https://store.steampowered.com/eula/223350_eula_0) before you install. Gameweaver links it but does not ask you to accept it for a server of a Steam game
+- You have to accept the [DayZ Server EULA](https://store.steampowered.com/eula/223350_eula_0) for the server in Gameweaver
 - Chernarus, 60 players, no join password unless you set one, an admin password is made for you
 - UDP on the game port (2302) and the second and third port after it. The third is the Steam query port
 - BattlEye RCon is not set up

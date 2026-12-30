@@ -6,7 +6,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Before the first start
 
-1. After you create the server, open its configuration and set **Public IP address** under **Game options** to the public IPv4 address of your host. Then start or restart it. Players cannot find the server without it
+1. Enter the public IPv4 address of your host as **Public IP address** when you create the server. Players cannot find the server without it. You can change it later under **Game options**
 2. To be the owner, stop the server after its first start and set `OwnerName=` to your Steam name and `OwnerGuid=0` in `Astro/Saved/Config/WindowsServer/AstroServerSettings.ini`
 
 ## Defaults

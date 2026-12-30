@@ -1,0 +1,150 @@
+{
+  "id": "natural-selection-2",
+  "game": {
+    "slug": "natural-selection-2",
+    "name": "Natural Selection 2",
+    "description": "Natural Selection 2 dedicated server from Unknown Worlds. Steam installs it without an account. The server is listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/4920/",
+    "developers": [
+      "Unknown Worlds"
+    ],
+    "publishers": [
+      "Unknown Worlds"
+    ],
+    "genres": [
+      "Action",
+      "Indie",
+      "Strategy"
+    ]
+  },
+  "steam_app_id": 4920,
+  "steam_server_app_id": 4940,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "configs",
+        "kind": "config_path_root",
+        "content": "ignore",
+        "path_windows": "configs",
+        "path_linux": "x64/configs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "x64/Server.exe",
+        "args": [
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-limit",
+          "{{gw.max_players}}",
+          "-map",
+          "{{gw.var.map}}",
+          "-config_path",
+          "configs",
+          "-password",
+          "{{gw.password}}"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "-hidden"
+            ],
+            "enabled": false,
+            "friendly_name": "LAN server: not on the Steam list, players without Steam ids"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "x64/server_linux",
+        "args": [
+          "-name",
+          "{{gw.server_name}}",
+          "-port",
+          "{{gw.game_port}}",
+          "-limit",
+          "{{gw.max_players}}",
+          "-map",
+          "{{gw.var.map}}",
+          "-config_path",
+          "configs",
+          "-password",
+          "{{gw.password}}"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "-hidden"
+            ],
+            "enabled": false,
+            "friendly_name": "LAN server: not on the Steam list, players without Steam ids"
+          }
+        ],
+        "working_dir": "x64"
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "ns2_summit",
+        "help": "Map the server starts on"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 20
+      }
+    }
+  }
+}

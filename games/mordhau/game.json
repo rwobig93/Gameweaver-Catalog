@@ -1,0 +1,147 @@
+{
+  "id": "mordhau",
+  "game": {
+    "slug": "mordhau",
+    "name": "MORDHAU",
+    "description": "MORDHAU dedicated server from Triternion. Steam installs it without an account. The server can be listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/629760/",
+    "developers": [
+      "Triternion"
+    ],
+    "publishers": [
+      "Triternion"
+    ],
+    "genres": [
+      "Action",
+      "Indie"
+    ]
+  },
+  "steam_app_id": 629760,
+  "steam_server_app_id": 629800,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "Mordhau/Saved/Config/WindowsServer/Game.ini",
+        "path_linux": "Mordhau/Saved/Config/LinuxServer/Game.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "",
+            "category": "/Script/Mordhau.MordhauGameSession",
+            "key": "ServerName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "",
+            "category": "/Script/Mordhau.MordhauGameSession",
+            "key": "ServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "",
+            "category": "/Script/Mordhau.MordhauGameSession",
+            "key": "MaxSlots",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Maximum players"
+          },
+          {
+            "path": "",
+            "category": "/Script/Mordhau.MordhauGameSession",
+            "key": "AdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "MordhauServer.exe",
+        "args": [
+          "{{gw.var.map}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "BeaconPort={{gw.peer_port}}",
+          "-log"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "Mordhau/Binaries/Linux/MordhauServer-Linux-Shipping",
+        "args": [
+          "Mordhau",
+          "{{gw.var.map}}",
+          "-Port={{gw.game_port}}",
+          "-QueryPort={{gw.query_port}}",
+          "BeaconPort={{gw.peer_port}}",
+          "-log"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "FFA_ThePit",
+        "help": "Map the server starts on"
+      }
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 16
+      }
+    }
+  }
+}

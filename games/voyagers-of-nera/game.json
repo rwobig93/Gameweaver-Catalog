@@ -1,0 +1,135 @@
+{
+  "id": "voyagers-of-nera",
+  "game": {
+    "slug": "voyagers-of-nera",
+    "name": "Voyagers of Nera",
+    "description": "Voyagers of Nera dedicated server from Treehouse Games, for Windows hosts. Steam installs it without an account. The server is listed publicly, so Gameweaver generates a join password unless you set one.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/2686630/",
+    "developers": [
+      "Treehouse Games"
+    ],
+    "publishers": [
+      "Treehouse Games",
+      "Fireshine Games"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 2686630,
+  "steam_server_app_id": 3937860,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "host-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "BoatGame/Saved/PersistedData/CustomConfig/CustomHostServerUserSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "",
+            "category": "/Script/BoatGame.BGCustomHostServerSettings",
+            "key": "HostServerDisplayName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "",
+            "category": "/Script/BoatGame.BGCustomHostServerSettings",
+            "key": "HostServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Server password"
+          },
+          {
+            "path": "",
+            "category": "/Script/BoatGame.BGCustomHostServerSettings",
+            "key": "MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Maximum players"
+          }
+        ]
+      },
+      {
+        "key": "game-settings",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "BoatGame/Saved/PersistedData/CustomConfig/CustomGameUserSettings.ini"
+      },
+      {
+        "key": "saves",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "BoatGame/Saved/PersistedData"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "BoatGame/Binaries/Win64/BoatGameServer-Win64-Shipping.exe",
+        "args": [
+          "-log",
+          "-port={{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "log-files",
+            "args": [
+              "-LoggingInShippingEnabled=true"
+            ],
+            "enabled": false,
+            "friendly_name": "Write log files (they can get large)"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 90
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "values": {
+      "password": {
+        "required": true,
+        "generate": true
+      },
+      "max_players": {
+        "default": 10,
+        "help": "The developer names 1 to 10"
+      }
+    }
+  }
+}

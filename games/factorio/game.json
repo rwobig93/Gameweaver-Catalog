@@ -149,8 +149,7 @@
         "os": "linux",
         "executable": "bin/x64/factorio",
         "args": [
-          "--start-server",
-          "saves/world.zip",
+          "--start-server-load-latest",
           "--server-settings",
           "data/server-settings.json",
           "--port",

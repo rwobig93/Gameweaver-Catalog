@@ -26,6 +26,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Known limits
 
+- Gameweaver waits 5 seconds between `/save` and `/stop`, as LinuxGSM does. Whether a large galaxy is saved in that time, and whether `/stop` saves by itself, is not confirmed
 - The community wiki of Avorion refused automated access, so no value is confirmed by Boxelware
 - The Windows program name comes from community guides, not from Steam, whose app info names `bin/ServerRunner`
 - Sources disagree on whether `--listed` takes a value. Check that the server is not listed

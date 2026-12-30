@@ -6,7 +6,9 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## The world
 
-At the first start Gameweaver creates a new world in `saves/world.zip` and the server runs that save. To use a world of your own, upload it as `saves/world.zip` before the first start. It must have this name
+At the first start Gameweaver creates a new world in `saves/world.zip`. The server loads the newest save in the folder `saves`, so after a crash it goes on from the latest autosave, and a save you upload later is loaded at the next start
+
+To begin with a world of your own, upload it as `saves/world.zip` before the first start. Under another name, the first start creates a new world, which is newer and is loaded instead
 
 ## Defaults
 
@@ -28,8 +30,9 @@ At the first start Gameweaver creates a new world in `saves/world.zip` and the s
 ## Known limits
 
 - Windows is not covered, because the headless download exists for Linux only
-- Autosaves go to other files in `saves`, and the server always starts `world.zip`. After a crash, copy the newest autosave over `world.zip` while the server is stopped, or the progress since the last clean stop is lost
-- A restart after a crash never creates a world. If `world.zip` is gone, start the server yourself
+- **A server that already has a save:** copy it to `saves/world.zip` before the first start with this version of the profile, or a new world is created and loaded
+- Keep `saves/world.zip`. While it is missing, a start creates a new world, which is then the newest save. A restart after a crash never creates one
+- **After you restore a backup**, the saves have the time of the restore, so the server may not load the one with the most progress. Keep only the save you want, as `saves/world.zip`
 - Map generation settings cannot be chosen; the new world uses the defaults of the game
 - The settings file holds only the settings of this profile and keeps what you add. It is not confirmed that the game accepts a file without its other settings
 - The source for the stop signal is old

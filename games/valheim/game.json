@@ -68,9 +68,7 @@
           "-port",
           "{{gw.game_port}}",
           "-world",
-          "Dedicated",
-          "-password",
-          "{{gw.password}}",
+          "{{gw.var.world}}",
           "-savedir",
           "{{gw.install_dir}}/saves"
         ],
@@ -78,6 +76,16 @@
           "SteamAppId": "892970"
         },
         "options": [
+          {
+            "key": "join-password",
+            "args": [
+              "-password",
+              "{{gw.password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Ask for the password when somebody joins",
+            "omit_when_empty": true
+          },
           {
             "key": "crossplay",
             "args": [
@@ -109,9 +117,7 @@
           "-port",
           "{{gw.game_port}}",
           "-world",
-          "Dedicated",
-          "-password",
-          "{{gw.password}}",
+          "{{gw.var.world}}",
           "-savedir",
           "{{gw.install_dir}}/saves"
         ],
@@ -120,6 +126,16 @@
           "SteamAppId": "892970"
         },
         "options": [
+          {
+            "key": "join-password",
+            "args": [
+              "-password",
+              "{{gw.password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Ask for the password when somebody joins",
+            "omit_when_empty": true
+          },
           {
             "key": "crossplay",
             "args": [
@@ -142,7 +158,8 @@
     ],
     "stop": {
       "method": "signal",
-      "graceful_timeout_secs": 120
+      "graceful_timeout_secs": 120,
+      "signal": "sigint"
     },
     "readiness": {
       "checks": [
@@ -175,6 +192,12 @@
           }
         }
       ]
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "Dedicated"
+      }
     }
   }
 }

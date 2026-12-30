@@ -129,6 +129,11 @@
           "protocol": "udp"
         }
       ]
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      }
     }
   }
 }

@@ -8,7 +8,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - Settings, saves and logs are in the folder `userdata` of the server
 - Three UDP ports: game, query and blob sync
-- The developer default is 8 players, the most the server takes
+- The player limit is 8 unless you set one: the developer default, and the most the server takes
 - Listed publicly, as in the developer default. Without a join password anyone can join
 
 ## Sources
@@ -27,4 +27,5 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - Gameweaver does not ask the server for its status
 - The guide was found by name, not through a page of Endnight that links it
 - Passwords can have up to 40 characters
+- A `MaxPlayers` you wrote into `dedicatedserver.cfg` by hand is replaced by 8. Set the player limit of the server instead
 - Steam starts the server with `StartSOTFDedicated.bat`. This profile starts `SonsOfTheForestDS.exe`, which the guide uses in its command line examples, so anything else the batch file does is left out

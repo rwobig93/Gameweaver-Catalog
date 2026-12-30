@@ -6,8 +6,9 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The map is The Island (`TheIsland`)
-- Server name, join password, admin password and player limit are written to `GameUserSettings.ini`. Without a player limit of your own, the server uses its default of 70
+- The map is The Island (`TheIsland`). Change it with the value **Map** of a profile
+- Server name, join password, admin password and player limit are written to `GameUserSettings.ini`. The player limit is 70 unless you set one
+- On Linux, Gameweaver stops the server with `SIGINT`
 - No join password unless you set one
 - The folder `ShooterGame/Saved` with the world, players, tribes and settings is backed up, without the logs
 - UDP ports: the game port, the one after it, and the query port for the Steam server browser. RCON is off
@@ -25,8 +26,8 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - No document of Studio Wildcard on how to run the server was opened. The values come from the sources above
 - The sources disagree on the Linux program. Steam's app info names `ShooterGame`, the wiki and LinuxGSM name `ShooterGameServer`, which this profile uses
-- No source says which stop saves the world. The service example of the wiki stops with `SIGINT` and LinuxGSM with Ctrl+C. Gameweaver cannot send either; it sends `SIGTERM` on Linux and Ctrl+Break on Windows. The server saves every 15 minutes by default, so progress since the last save can be lost. To keep it, set an admin password and run `cheat SaveWorld` in the game before you stop or back up
-- The map cannot be chosen in a form. An admin can change it in the start arguments of a profile
+- A `MaxPlayers` you wrote into `GameUserSettings.ini` by hand is replaced by 70. Set the player limit of the server instead
+- No document of Studio Wildcard says which stop saves the world. The service example of the wiki stops with `SIGINT` and LinuxGSM with Ctrl+C; on Windows Gameweaver can only send Ctrl+Break. The server saves every 15 minutes by default, so progress since the last save can be lost. To keep it, set an admin password and run `cheat SaveWorld` in the game before you stop or back up
 - The server is shown in the server lists. No setting that hides it was found, so set a join password for a private server
 - That the query port answers Steam's status query is inferred
 - How much memory the server needs depends on the map. No figure from the developer was found, so none is set

@@ -87,7 +87,7 @@
         "os": "windows",
         "executable": "ShooterGame/Binaries/Win64/ShooterGameServer.exe",
         "args": [
-          "TheIsland?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
+          "{{gw.var.map}}?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
         ],
         "options": [
           {
@@ -105,7 +105,7 @@
         "os": "linux",
         "executable": "ShooterGame/Binaries/Linux/ShooterGameServer",
         "args": [
-          "TheIsland?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
+          "{{gw.var.map}}?listen?Port={{gw.game_port}}?QueryPort={{gw.query_port}}"
         ],
         "options": [
           {
@@ -121,7 +121,8 @@
     ],
     "stop": {
       "method": "signal",
-      "graceful_timeout_secs": 300
+      "graceful_timeout_secs": 300,
+      "signal": "sigint"
     },
     "readiness": {
       "checks": [
@@ -159,6 +160,17 @@
       "exclude_globs": [
         "ShooterGame/Saved/Logs/**"
       ]
+    },
+    "values": {
+      "max_players": {
+        "default": 70
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "TheIsland"
+      }
     }
   }
 }

@@ -72,7 +72,19 @@
           "+exec",
           "gameweaver.cfg",
           "+map",
-          "de_dust2"
+          "{{gw.var.map}}"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          }
         ]
       },
       {
@@ -89,7 +101,19 @@
           "+exec",
           "gameweaver.cfg",
           "+map",
-          "de_dust2"
+          "{{gw.var.map}}"
+        ],
+        "options": [
+          {
+            "key": "login-token",
+            "args": [
+              "+sv_setsteamaccount",
+              "{{gw.game_token}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Sign in with your Steam login token",
+            "omit_when_empty": true
+          }
         ]
       }
     ],
@@ -126,6 +150,18 @@
       "include": [
         "server-cfg"
       ]
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "de_dust2"
+      }
+    },
+    "values": {
+      "game_token": {
+        "help": "Steam game server login token for app id 730. Make one for each server",
+        "url": "https://steamcommunity.com/dev/managegameservers"
+      }
     }
   }
 }

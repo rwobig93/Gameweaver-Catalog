@@ -6,10 +6,10 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 ## Defaults
 
-- The map is The Island (`TheIsland_WP`)
+- The map is The Island (`TheIsland_WP`). Change it with the value **Map** of a profile
 - Server name, join password and admin password are written to `GameUserSettings.ini`
 - No join password unless you set one
-- The server uses its default player limit of 70
+- The player limit is 70 unless you set one, and is passed as `-WinLiveMaxPlayers`
 - The folder `ShooterGame/Saved` with the world, players, tribes and settings is backed up, without the logs
 - UDP ports: the game port and the one after it. RCON is off
 - Option you can turn on per server: **Turn off BattlEye anti-cheat**
@@ -25,8 +25,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 
 - No document of Studio Wildcard on how to run the server was opened. The values come from the sources above
 - The wiki lists the port after the game port for both ARK games and does not say whether Ascended uses it. It is kept free so that two servers on one host do not clash
-- The player limit of Gameweaver is not used. An admin can add `-WinLiveMaxPlayers=<number>` to the start arguments of a profile
-- The map cannot be chosen in a form. An admin can change it in the start arguments of a profile
+- A player limit already set for a server now applies. If you added `-WinLiveMaxPlayers` to a profile yourself, remove it, or the server gets it twice
 - No source for a safe way to stop the server was found, so Gameweaver sends its default stop signal. The server saves every 15 minutes by default, so progress since the last save can be lost. To keep it, set an admin password and run `cheat SaveWorld` in the game before you stop or back up
 - The server is shown in the server lists. No setting that hides it was found, so set a join password for a private server
 - No status query is set, and the server counts as started once its port is open. That can be well before the map is loaded

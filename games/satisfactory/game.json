@@ -76,7 +76,8 @@
     ],
     "stop": {
       "method": "signal",
-      "graceful_timeout_secs": 60
+      "graceful_timeout_secs": 60,
+      "signal": "sigint"
     },
     "readiness": {
       "checks": [
@@ -98,6 +99,11 @@
           "protocol": "tcp"
         }
       ]
+    },
+    "values": {
+      "max_players": {
+        "default": 4
+      }
     }
   }
 }

@@ -4,7 +4,7 @@ For everyone who wants to report a problem with a game, ask for one, or add one
 
 ## Report a problem
 
-[Open an issue on GitHub](https://github.com/rwobig93/Gameweaver/issues/new/choose) in the main Gameweaver repository. Name the game, your system and its version, and what went wrong. Reports that a profile works help as well, because none is tested yet
+[Open an issue on GitHub](https://github.com/rwobig93/Gameweaver/issues/new/choose) in the main Gameweaver repository. Name the game and its version, your system and its version, and what went wrong. Reports that a profile works help as well, because none is tested yet: see [how to test](docs/testing.md)
 
 Report a security problem privately, as described in the [security policy](https://github.com/rwobig93/Gameweaver/blob/main/SECURITY.md) of Gameweaver
 
@@ -14,10 +14,10 @@ Changes go through merge requests in the [GitLab project](https://gitlab.wobig.t
 
 1. Make a branch from `main`
 2. Change or add the game as described in [docs/entries.md](docs/entries.md)
-3. Run the checks
+3. Run the checks, and [try the entry](docs/testing.md#try-your-own-change) if you can
 4. Commit and open a merge request into `main`
 
-Entries reach servers without an admin looking at them, and an entry decides which program runs on a host. So say in the merge request where each value comes from, and keep one game per merge request
+Entries reach servers without an admin looking at them, and an entry decides which program runs on a host. So say in the merge request where each value comes from, and keep one game per merge request. See [review an entry](docs/review.md)
 
 ## Run the checks
 

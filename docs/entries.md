@@ -13,6 +13,29 @@ Each game has a folder below `games/`. Its name is the slug: lower-case letters,
 
 Other files, links, pictures and Windows line ends are refused. For help while you type, let your editor use `schemas/game.schema.json` for `game.json`
 
+## An entry by example
+
+[games/valheim/game.json](../games/valheim/game.json) is a complete entry:
+
+| Part | In the Valheim entry |
+| --- | --- |
+| `id`, `game` | The folder name, the name, description, systems and store address |
+| `steam_app_id`, `steam_server_app_id` | The game and its dedicated server, which Steam installs |
+| `definition.resources` | The world folder and the admin, banned and permitted lists |
+| `definition.launch` | One start step for Windows and one for Linux. `{{gw.game_port}}` and `{{gw.password}}` are filled in per server |
+| `options` of a step | **Crossplay** and **Hide from the server list**, both off |
+| `definition.stop`, `readiness`, `query` | How to stop it, when it counts as started and how to ask for its status |
+| `definition.ports` | The game port, and the query port one above it |
+
+A game that is not on Steam also needs to say where its files come from. [games/minecraft-java/game.json](../games/minecraft-java/game.json) shows `version_check` and `eula`
+
+## Choose and source the defaults
+
+- Take values from the documents of the game's maker first. Use community projects and wikis to compare, or where the maker says nothing
+- Link each source under **Sources** in the README of the game
+- Say under **Known limits** which values are a guess and what does not work
+- Keep features that change who can join or how the game plays as `options` that are off
+
 ## Add a game
 
 1. Copy the folder of a similar game and rename it
@@ -47,15 +70,7 @@ The pipeline compares each change with the published catalog and refuses what br
 
 ## Record a test
 
-After you ran an entry, add a line to `tested`:
-
-```json
-{
-  "game_version": "0.221.12",
-  "os": "linux",
-  "date": "2027-01-15"
-}
-```
+See [record a test](testing.md#record-a-test)
 
 ## Refresh the Steam list
 

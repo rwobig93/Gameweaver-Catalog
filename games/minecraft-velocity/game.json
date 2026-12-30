@@ -1,0 +1,153 @@
+{
+  "id": "minecraft-velocity",
+  "game": {
+    "slug": "minecraft-velocity",
+    "name": "Minecraft Velocity",
+    "description": "Velocity proxy for Minecraft Java Edition servers. Needs Java 25 on the host. You add your Minecraft servers yourself.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://papermc.io/software/velocity",
+    "developers": [
+      "PaperMC"
+    ],
+    "publishers": [
+      "PaperMC"
+    ],
+    "genres": []
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "fill.papermc.io",
+      "fill-data.papermc.io"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://fill.papermc.io/v3/projects/velocity/versions/4.4.1/builds",
+      "version_selector": "$[?@.channel=='STABLE'].id",
+      "download_url_selector": "$[?@.channel=='STABLE'].downloads['server:default'].url",
+      "hash_selector": "$[?@.channel=='STABLE'].downloads['server:default'].checksums.sha256",
+      "hash_algo": "sha256",
+      "version_template": "4.4.1-{version}",
+      "file_name_template": "velocity.jar"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-jar",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "velocity.jar",
+        "path_linux": "velocity.jar"
+      },
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "velocity.toml",
+        "path_linux": "velocity.toml"
+      },
+      {
+        "key": "latest-log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "logs/latest.log",
+        "path_linux": "logs/latest.log"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "velocity.toml",
+        "path_linux": "velocity.toml"
+      },
+      {
+        "key": "backup-secret",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "forwarding.secret",
+        "path_linux": "forwarding.secret"
+      },
+      {
+        "key": "backup-plugins",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "plugins",
+        "path_linux": "plugins"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "velocity.jar",
+        "interpreter": "java",
+        "interpreter_args": [
+          "-Xms{{gw.memory_min}}",
+          "-Xmx{{gw.memory_max}}"
+        ],
+        "args": [
+          "--port",
+          "{{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "backend",
+            "args": [
+              "--ignore-config-servers",
+              "--add-server",
+              "lobby:{{gw.var.backend_host}}:{{gw.var.backend_port}}"
+            ],
+            "enabled": false,
+            "friendly_name": "Use the Minecraft server set below instead of velocity.toml"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "end",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "minecraft",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "requires": {
+      "java_min_major": 25
+    },
+    "variables": {
+      "backend_host": {
+        "label": "Address of the Minecraft server",
+        "default": "127.0.0.1",
+        "help": "Host name or IPv4 address. Used with the option of the same section"
+      },
+      "backend_port": {
+        "label": "Port of the Minecraft server",
+        "default": "30066",
+        "help": "Used with the option that sets the Minecraft server"
+      }
+    }
+  }
+}

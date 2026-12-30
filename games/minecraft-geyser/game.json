@@ -1,0 +1,144 @@
+{
+  "id": "minecraft-geyser",
+  "game": {
+    "slug": "minecraft-geyser",
+    "name": "Minecraft Geyser",
+    "description": "Geyser Standalone lets Minecraft Bedrock Edition players join a Java Edition server. Needs Java 21 on the host.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://geysermc.org/",
+    "developers": [
+      "GeyserMC"
+    ],
+    "publishers": [
+      "GeyserMC"
+    ],
+    "genres": []
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "download.geysermc.org"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest",
+      "version_selector": "$.version",
+      "hash_selector": "$.downloads.standalone.sha256",
+      "hash_algo": "sha256",
+      "values": {
+        "build": "$.build"
+      },
+      "version_template": "{version}-{build}",
+      "download_url_template": "https://download.geysermc.org/v2/projects/geyser/versions/{version}/builds/{build}/downloads/standalone",
+      "file_name_template": "Geyser-Standalone.jar"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-jar",
+        "kind": "executable",
+        "content": "binary",
+        "path_windows": "Geyser-Standalone.jar",
+        "path_linux": "Geyser-Standalone.jar"
+      },
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "config.yml",
+        "path_linux": "config.yml"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "config.yml",
+        "path_linux": "config.yml"
+      },
+      {
+        "key": "backup-packs",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "packs",
+        "path_linux": "packs"
+      },
+      {
+        "key": "backup-extensions",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "extensions",
+        "path_linux": "extensions"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "executable": "Geyser-Standalone.jar",
+        "interpreter": "java",
+        "interpreter_args": [
+          "-Xms{{gw.memory_min}}",
+          "-Xmx{{gw.memory_max}}"
+        ],
+        "args": [
+          "--nogui",
+          "--bedrock.port={{gw.game_port}}",
+          "--java.address={{gw.var.java_address}}",
+          "--java.port={{gw.var.java_port}}",
+          "--java.auth-type={{gw.var.auth_type}}"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "geyser stop",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "requires": {
+      "java_min_major": 21
+    },
+    "variables": {
+      "java_address": {
+        "label": "Address of the Java server",
+        "default": "127.0.0.1",
+        "help": "Host name or IPv4 address"
+      },
+      "java_port": {
+        "label": "Port of the Java server",
+        "default": "25565"
+      },
+      "auth_type": {
+        "label": "How players sign in",
+        "default": "online",
+        "choices": [
+          "online",
+          "floodgate"
+        ],
+        "help": "floodgate needs the Floodgate plugin on the Java server"
+      }
+    }
+  }
+}

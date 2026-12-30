@@ -1,0 +1,199 @@
+{
+  "id": "open-mp",
+  "game": {
+    "slug": "open-mp",
+    "name": "open.mp",
+    "description": "open.mp server for GTA San Andreas multiplayer. A 32-bit program. You upload your own gamemode.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://open.mp/",
+    "developers": [
+      "open.mp team"
+    ],
+    "publishers": [
+      "open.mp team"
+    ],
+    "genres": []
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/openmultiplayer/open.mp/releases/latest",
+      "version_selector": "$.tag_name",
+      "download_url_selector": "$.assets[?@.name=='open.mp-{os}'].browser_download_url",
+      "hash_selector": "$.assets[?@.name=='open.mp-{os}'].digest",
+      "hash_algo": "sha256",
+      "os_names": {
+        "windows": "win-x86.zip",
+        "linux": "linux-x86.tar.gz"
+      }
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "config.json",
+        "path_linux": "config.json",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/name",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/max_players",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "/announce",
+            "value": "false",
+            "friendly_name": "List publicly"
+          },
+          {
+            "path": "/network/port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/artwork/port",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Port of custom model downloads"
+          },
+          {
+            "path": "/rcon/enable",
+            "value": "false",
+            "friendly_name": "Remote console"
+          },
+          {
+            "path": "/rcon/password",
+            "value": "\"{{gw.admin_password}}\"",
+            "friendly_name": "RCON admin password"
+          },
+          {
+            "path": "/pawn/main_scripts",
+            "value": "[\"{{gw.var.gamemode}} 1\"]",
+            "friendly_name": "Gamemode"
+          }
+        ]
+      },
+      {
+        "key": "gamemodes",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "gamemodes",
+        "path_linux": "gamemodes"
+      },
+      {
+        "key": "filterscripts",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "filterscripts",
+        "path_linux": "filterscripts"
+      },
+      {
+        "key": "scriptfiles",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "scriptfiles",
+        "path_linux": "scriptfiles"
+      },
+      {
+        "key": "bans",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "bans.json",
+        "path_linux": "bans.json"
+      },
+      {
+        "key": "backup-config",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "config.json",
+        "path_linux": "config.json"
+      },
+      {
+        "key": "log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "log.txt",
+        "path_linux": "log.txt"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "omp-server.exe"
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "omp-server"
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "archive_folder": {
+      "windows": "*",
+      "linux": "*"
+    },
+    "values": {
+      "max_players": {
+        "default": 50,
+        "help": "1 to 1000"
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    },
+    "variables": {
+      "gamemode": {
+        "label": "Gamemode",
+        "default": "gungame",
+        "help": "Name of the .amx file in gamemodes, without the ending"
+      }
+    }
+  }
+}

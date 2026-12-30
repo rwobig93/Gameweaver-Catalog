@@ -34,4 +34,5 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - `server.cfg` belongs to Gameweaver. Change `custom.cfg` instead
 - Private only turns off the join button of the server browser. The server still appears in the list
 - The server name is set in the Cfx.re portal
+- `sessionmanager` and `hardcap` come from the official example, but neither [cfx-server-data](https://github.com/citizenfx/cfx-server-data) nor the server zip of build 38435 has them, so expect the console to report them as missing
 - This is FiveM for GTA V Legacy. The server for GTA V Enhanced is a different download

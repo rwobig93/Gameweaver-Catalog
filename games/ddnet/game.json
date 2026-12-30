@@ -1,0 +1,202 @@
+{
+  "id": "ddnet",
+  "game": {
+    "slug": "ddnet",
+    "name": "DDNet",
+    "description": "DDraceNetwork (DDNet) game server, from the official download.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://ddnet.org/",
+    "developers": [
+      "DDNet Team"
+    ],
+    "publishers": [
+      "DDNet Team"
+    ],
+    "genres": [
+      "Action",
+      "Platformer"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "update.ddnet.org",
+      "ddnet.org"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://update.ddnet.org/update.json",
+      "version_selector": "$[0].version",
+      "hash_algo": "sha256",
+      "os_names": {
+        "windows": "win64.zip",
+        "linux": "linux_x86_64.tar.xz"
+      },
+      "download_url_template": "https://ddnet.org/downloads/DDNet-{version}-{os}",
+      "file_name_template": "DDNet-{version}-{os}",
+      "hash_file": {
+        "url_template": "https://ddnet.org/downloads/sha256sums.txt"
+      }
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "storage",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "storage.cfg",
+        "path_linux": "storage.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "add_path user",
+            "friendly_name": "Data folder"
+          },
+          {
+            "path": "line:2",
+            "value": "add_path $DATADIR"
+          },
+          {
+            "path": "line:3",
+            "value": "add_path $CURRENTDIR"
+          }
+        ]
+      },
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "user/autoexec_server.cfg",
+        "path_linux": "user/autoexec_server.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "sv_name \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:2",
+            "value": "sv_port {{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_max_clients {{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:4",
+            "value": "password \"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "line:5",
+            "value": "sv_rcon_password \"{{gw.admin_password}}\"",
+            "friendly_name": "Admin password (rcon)"
+          },
+          {
+            "path": "line:6",
+            "value": "sv_register {{gw.var.register}}",
+            "friendly_name": "List publicly"
+          },
+          {
+            "path": "line:7",
+            "value": "sv_map \"{{gw.var.map}}\"",
+            "friendly_name": "Map"
+          },
+          {
+            "path": "line:8",
+            "value": "sv_test_cmds 0",
+            "friendly_name": "Cheat commands"
+          },
+          {
+            "path": "line:9",
+            "value": "add_map_votes",
+            "friendly_name": "Votes for all maps"
+          },
+          {
+            "path": "line:10",
+            "value": "exec myServerconfig.cfg"
+          }
+        ]
+      },
+      {
+        "key": "user",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "user",
+        "path_linux": "user"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "DDNet-Server.exe"
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "DDNet-Server"
+      }
+    ],
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "archive_folder": {
+      "windows": "*",
+      "linux": "*"
+    },
+    "values": {
+      "max_players": {
+        "default": 128,
+        "help": "1 to 128"
+      },
+      "admin_password": {
+        "required": true,
+        "generate": true
+      }
+    },
+    "variables": {
+      "map": {
+        "label": "Map",
+        "default": "Tutorial",
+        "help": "Name of a map of the server, for example Sunny Side Up"
+      },
+      "register": {
+        "label": "List publicly",
+        "default": "0",
+        "choices": [
+          "0",
+          "1"
+        ],
+        "help": "1 announces the server to the public list"
+      }
+    }
+  }
+}

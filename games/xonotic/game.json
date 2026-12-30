@@ -1,0 +1,151 @@
+{
+  "id": "xonotic",
+  "game": {
+    "slug": "xonotic",
+    "name": "Xonotic",
+    "description": "Xonotic dedicated server, from the official zip, which you download and upload yourself (about 1.2 GB).",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://xonotic.org/",
+    "developers": [
+      "Team Xonotic"
+    ],
+    "publishers": [
+      "Team Xonotic"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "gitlab.com",
+      "dl.xonotic.org"
+    ],
+    "auto_fetch": false,
+    "config": {
+      "url": "https://gitlab.com/api/v4/projects/xonotic%2Fxonotic/repository/tags",
+      "version_selector": "$[0].name",
+      "version_pattern": "xonotic-v{version}",
+      "download_url_template": "https://dl.xonotic.org/xonotic-{version}.zip"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "userdir/data/server.cfg",
+        "path_linux": "userdir/data/server.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:2",
+            "value": "port {{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "line:3",
+            "value": "maxplayers {{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:4",
+            "value": "sv_public {{gw.var.public}}",
+            "friendly_name": "List publicly"
+          },
+          {
+            "path": "line:5",
+            "value": "rcon_password \"{{gw.admin_password}}\"",
+            "friendly_name": "Rcon password (empty turns rcon off)"
+          },
+          {
+            "path": "line:6",
+            "value": "exec custom.cfg"
+          }
+        ]
+      },
+      {
+        "key": "userdir",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "userdir",
+        "path_linux": "userdir"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "xonotic-dedicated.exe",
+        "args": [
+          "-userdir",
+          "userdir",
+          "+serverconfig",
+          "server.cfg"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "xonotic-linux64-dedicated",
+        "args": [
+          "-userdir",
+          "userdir",
+          "+serverconfig",
+          "server.cfg"
+        ]
+      }
+    ],
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "archive_folder": {
+      "windows": "*",
+      "linux": "*"
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      }
+    },
+    "variables": {
+      "public": {
+        "label": "List publicly",
+        "default": "0",
+        "choices": [
+          "0",
+          "1"
+        ],
+        "help": "1 announces the server to the public list"
+      }
+    }
+  }
+}

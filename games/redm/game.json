@@ -1,0 +1,180 @@
+{
+  "id": "redm",
+  "game": {
+    "slug": "redm",
+    "name": "RedM",
+    "description": "RedM server (FXServer) from Cfx.re for Red Dead Redemption 2, for Windows hosts. Needs your own license key and the server resources, which you upload.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://redm.net/",
+    "developers": [
+      "Cfx.re"
+    ],
+    "publishers": [
+      "Cfx.re"
+    ],
+    "genres": []
+  },
+  "eula": {
+    "url": "https://redm.net/terms",
+    "placeholder": "eula_accepted"
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "changelogs-live.fivem.net",
+      "cfx-downloads.akamaized.net"
+    ],
+    "auto_fetch": false,
+    "config": {
+      "url": "https://changelogs-live.fivem.net/api/changelog/versions/win32/server",
+      "version_selector": "$.recommended",
+      "download_url_selector": "$.recommended_download"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "license-acceptance",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "license-acceptance.txt",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "content",
+            "value": "accepted={{gw.eula_accepted}}",
+            "friendly_name": "License accepted"
+          }
+        ]
+      },
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "server-data/server.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "set gamename rdr3",
+            "friendly_name": "Game"
+          },
+          {
+            "path": "line:2",
+            "value": "endpoint_add_tcp \"0.0.0.0:{{gw.game_port}}\""
+          },
+          {
+            "path": "line:3",
+            "value": "endpoint_add_udp \"0.0.0.0:{{gw.game_port}}\""
+          },
+          {
+            "path": "line:4",
+            "value": "ensure mapmanager"
+          },
+          {
+            "path": "line:5",
+            "value": "ensure chat"
+          },
+          {
+            "path": "line:6",
+            "value": "ensure spawnmanager"
+          },
+          {
+            "path": "line:7",
+            "value": "ensure sessionmanager"
+          },
+          {
+            "path": "line:8",
+            "value": "ensure basic-gamemode"
+          },
+          {
+            "path": "line:9",
+            "value": "ensure hardcap"
+          },
+          {
+            "path": "line:10",
+            "value": "set onesync on",
+            "friendly_name": "OneSync"
+          },
+          {
+            "path": "line:11",
+            "value": "sv_maxclients {{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "line:12",
+            "value": "sv_master1 \"\"",
+            "friendly_name": "Private in the server browser"
+          },
+          {
+            "path": "line:13",
+            "value": "sv_licenseKey \"{{gw.game_token}}\"",
+            "friendly_name": "License key"
+          },
+          {
+            "path": "line:14",
+            "value": "exec custom.cfg"
+          }
+        ]
+      },
+      {
+        "key": "server-data",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "server-data"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "FXServer.exe",
+        "args": [
+          "+exec",
+          "server.cfg"
+        ],
+        "working_dir": "server-data"
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 60
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "both"
+        }
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 48
+      },
+      "game_token": {
+        "required": true,
+        "help": "Your own license key for this server, made in the Cfx.re portal.",
+        "url": "https://portal.cfx.re/servers/registration-keys"
+      }
+    }
+  }
+}

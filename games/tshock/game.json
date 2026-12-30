@@ -1,0 +1,166 @@
+{
+  "id": "tshock",
+  "game": {
+    "slug": "tshock",
+    "name": "Terraria TShock",
+    "description": "Terraria server with TShock, which adds admin tools and plugins. For Windows hosts, needs the .NET 9 runtime.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://github.com/Pryaxis/TShock",
+    "developers": [
+      "Pryaxis"
+    ],
+    "publishers": [
+      "Pryaxis"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sandbox"
+    ]
+  },
+  "version_check": {
+    "allowed_download_hosts": [
+      "api.github.com",
+      "github.com",
+      "release-assets.githubusercontent.com"
+    ],
+    "auto_fetch": true,
+    "config": {
+      "url": "https://api.github.com/repos/Pryaxis/TShock/releases/latest",
+      "version_selector": "$.assets[-1].name",
+      "download_url_selector": "$.assets[-1].browser_download_url",
+      "hash_selector": "$.assets[-1].digest",
+      "hash_algo": "sha256",
+      "version_pattern": "TShock-{version}-win-x64-Release.zip"
+    }
+  },
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "config",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "tshock/config.json"
+      },
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "worlds"
+      },
+      {
+        "key": "backup-tshock",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "tshock"
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "tshock/logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "TShock.Server.exe",
+        "args": [
+          "-port",
+          "{{gw.game_port}}",
+          "-maxplayers",
+          "{{gw.max_players}}",
+          "-world",
+          "{{gw.install_dir}}/worlds/{{gw.var.world}}.wld",
+          "-worldname",
+          "{{gw.var.world}}",
+          "-autocreate",
+          "{{gw.var.world_size}}",
+          "-difficulty",
+          "{{gw.var.difficulty}}"
+        ],
+        "options": [
+          {
+            "key": "password",
+            "args": [
+              "-password",
+              "{{gw.password}}"
+            ],
+            "enabled": true,
+            "friendly_name": "Join password",
+            "omit_when_empty": true
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "exit",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "none",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "backup": {
+      "exclude_globs": [
+        "tshock/logs/**",
+        "tshock/backups/**"
+      ]
+    },
+    "values": {
+      "max_players": {
+        "default": 8
+      }
+    },
+    "variables": {
+      "world": {
+        "label": "World name",
+        "default": "World",
+        "help": "Another name loads or creates another world"
+      },
+      "world_size": {
+        "label": "Size of a new world",
+        "default": "1",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "help": "1 small, 2 medium, 3 large"
+      },
+      "difficulty": {
+        "label": "Difficulty of a new world",
+        "default": "0",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "help": "0 classic, 1 expert, 2 master, 3 journey"
+      }
+    }
+  }
+}

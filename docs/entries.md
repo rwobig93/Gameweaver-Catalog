@@ -176,6 +176,98 @@ A selector such as `[@name='ServerPort']` needs Woven 0.3.0. It picks one of man
 { "path": "ServerSettings/property[@name='ServerPort']/@value", "value": "{{gw.game_port}}" }
 ```
 
+### Ask for a value only the user knows
+
+A variable with `required` instead of a `default` works with any Woven. The create wizard asks for it, and the server does not start without it. From ASTRONEER:
+
+```json
+"public_ip": {
+  "label": "Public IP address",
+  "required": true,
+  "help": "The public IPv4 address of your host. Players connect to it"
+}
+```
+
+### A value that may stay empty
+
+`optional` works only in a launch option with `omit_when_empty`. This entry field needs Woven 0.3.0, as every option that is left out does. From Garry's Mod, with the variable `workshop_collection` declared as `"optional": true`:
+
+```json
+{
+  "key": "workshop-collection",
+  "args": ["+host_workshop_collection", "{{gw.var.workshop_collection}}"],
+  "enabled": true,
+  "friendly_name": "Load a Workshop collection",
+  "omit_when_empty": true
+}
+```
+
+### Leave a line of a file out
+
+In a `raw` file that is written whole, `omit_when_empty` removes the line. It needs Woven 0.3.0. From Unturned:
+
+```json
+{ "path": "line:7", "value": "GSLT {{gw.game_token}}", "omit_when_empty": true }
+```
+
+### Limit the text of a name or password
+
+`rule` needs Woven 0.3.0, as every part of `values` does. It holds the limit the game documents. From Voyagers of Nera:
+
+```json
+"server_name": { "rule": { "max_length": 30, "letters_digits_and": "" } }
+```
+
+### Ask for a license
+
+`eula` works with any Woven and needs no file of the game to name the answer. From Return to Moria:
+
+```json
+"eula": { "url": "https://store.steampowered.com/eula/3349480_eula_0", "placeholder": "eula_accepted" }
+```
+
+### Make a file before the first start
+
+`first_start` needs Woven 0.3.0. The step runs while the file is missing. Adding it or naming another file raises `paths_revision`. From Factorio:
+
+```json
+{
+  "key": "create-world",
+  "os": "linux",
+  "executable": "bin/x64/factorio",
+  "args": ["--create", "saves/world.zip"],
+  "first_start": { "creates": "saves/world.zip" }
+}
+```
+
+### Stop with more than one command
+
+`before` and `wait_secs` need Woven 0.3.0. From Avorion:
+
+```json
+"stop": { "method": "stdin", "before": ["/save"], "wait_secs": 5, "command": "/stop", "graceful_timeout_secs": 120 }
+```
+
+### Stop each process of a server
+
+A step other than the primary one can have its own `stop`, and `backup.quiesce.steps` names the steps that get the save commands. Both need Woven 0.3.0. From Don't Starve Together:
+
+```json
+{ "key": "caves-linux", "stop": { "method": "stdin", "command": "c_shutdown()" } }
+```
+
+```json
+"quiesce": {
+  "before": ["c_save()"],
+  "wait_secs": 15,
+  "steps": ["caves-windows", "master-windows", "caves-linux", "master-linux"]
+}
+```
+
+### Provide the Steam client library
+
+`"steam_client": true` needs Woven 0.3.0. It is for a Steam server that loads `steamclient.so` from the home folder on Linux, as s&box and VEIN do. It changes nothing on Windows
+
 ## Choose and source the defaults
 
 - Take values from the documents of the game's maker first. Use community projects and wikis to compare, or where the maker says nothing
@@ -208,7 +300,7 @@ bash scripts/check.sh
 - No key twice in one object. JSON allows it and the last one wins, which a reviewer easily misses
 - A server that cannot be hidden from a public list gets a join password that is `required` and `generate`
 - Never ship a credential of somebody else, even one that circulates publicly
-- A setting of a file that holds `{{gw.install_dir}}` is left out of the file. Use a relative path, an argument or `profile_folder`
+- A setting of a file that holds `{{gw.install_dir}}` is refused. Use a relative path, an argument or `profile_folder`
 
 ## Changing an entry
 

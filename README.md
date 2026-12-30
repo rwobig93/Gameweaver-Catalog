@@ -29,6 +29,8 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 
 <!-- games:end -->
 
+Some games have no profile yet: see [games left out](docs/left-out.md)
+
 ## How your server uses it
 
 There is nothing to install here. Gameweaver downloads the catalog itself once a day, checks its signature and offers the games under **Games** > **Add from catalog**. You can choose another source, use your own copy or turn it off: see [Game catalog](https://gitlab.wobig.tech/applications/gameweaver/-/blob/develop/docs/user/catalog.md) in the Gameweaver guide
@@ -52,7 +54,7 @@ You need an account on [GitLab](https://gitlab.wobig.tech/applications/gameweave
 | `steam/servers.json` | List of the dedicated servers on Steam |
 | `schemas/` | JSON Schemas, made by Gameweaver, for checks in your editor |
 | `keys/` | [Public keys](keys/README.md) that verify the published catalog |
-| `docs/` | How to [write an entry](docs/entries.md), [test it](docs/testing.md) and [review it](docs/review.md), [trust and signing](docs/trust.md), the [pipeline](docs/pipeline.md) and [third-party notices](docs/third-party.md) |
+| `docs/` | How to [write an entry](docs/entries.md), [test it](docs/testing.md) and [review it](docs/review.md), [trust and signing](docs/trust.md), [games left out](docs/left-out.md), the [pipeline](docs/pipeline.md) and [third-party notices](docs/third-party.md) |
 
 ## Branches
 

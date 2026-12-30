@@ -31,6 +31,6 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The server is stopped by writing `quit` to its console, as LinuxGSM does. On Windows `srcds.exe` may not read it; Gameweaver then ends the process after 30 seconds
 - On Linux the server needs 32-bit libraries, and may need `steamclient.so` in `.steam` below its home folder, which is the server folder. Use a copy, not a link: Gameweaver removes links on each install and update
 - The login token is an argument, so accounts on the host that may list processes can read it
-- Do not use `"` in the server name or password: it ends the value in the config file early, and the rest can run as a command
+- Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - A map name may only have letters, digits, spaces, `_`, `-` and `.`
 - That the server answers the status query on its game port is inferred

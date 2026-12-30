@@ -34,7 +34,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - On Linux the start script `game/cs2.sh` is run with Bash
 - On Linux, the server may need `steamclient.so` in `.steam` below its home folder, which this profile does not set up
 - The download is very large, about 60 GB according to Hetzner
-- Do not use `"` in the server name or password: it ends the value in the config file early, and the rest can run as a command
+- Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - Valve's developer wiki refused automated requests, so no value here comes from it
 - Do not set `hostname` or `sv_password` in `server.cfg`. Source servers can run it again when a map loads ([TF2 Wiki](https://wiki.teamfortress.com/wiki/Windows_dedicated_server), `+servercfgfile`), which would replace the values from Gameweaver; an empty `sv_password` there would remove the password. Not confirmed for CS2
 - That the server answers the status query on its game port is inferred; no source of this entry says so

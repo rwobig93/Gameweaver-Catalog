@@ -37,5 +37,5 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - The server is stopped by writing `quit` to its console, as [LinuxGSM](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/gmodserver/_default.cfg) does. No document of Valve that could be opened confirms it
 - On Windows `srcds.exe` may not read `quit` from Gameweaver. Gameweaver then ends the process after 30 seconds
 - On Linux, the server may need `steamclient.so` in `.steam` below its home folder, which this profile does not set up
-- Do not use `"` in the server name or password: it ends the value in the config file early, and the rest can run as a command
+- Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - That the server answers the status query on its game port is inferred; no source of this entry says so

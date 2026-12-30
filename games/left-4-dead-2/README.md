@@ -34,7 +34,7 @@ Nobody has run this profile yet. It is written from the sources below, so expect
 - A map name may only have letters, digits, spaces, `_`, `-` and `.`
 - The server is stopped by writing `quit` to its console, as [LinuxGSM](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/l4d2server/_default.cfg) does. No document of Valve that could be opened confirms it
 - On Windows `srcds.exe` may not read `quit` from Gameweaver. Gameweaver then ends the process after 30 seconds
-- Do not use `"` in the server name or password: it ends the value in the config file early, and the rest can run as a command
+- Gameweaver refuses a server name or password that holds a `"` or ends with `\`, so neither can add a console command
 - Valve's developer wiki refused automated requests, so no value here comes from it
 - ZAP-Hosting says other players need a login token
 - The login token is an argument, so accounts on the host that may list processes can read it

@@ -16,6 +16,15 @@ A game with a dedicated server on Steam can still be installed with an empty pro
 | Squad | The official pages could not be read. Settings are known from one community sample only | Official settings that can be read |
 | SCUM | No developer documentation found. Sources disagree on ports and the save folder | A source for ports and the save folder |
 | Core Keeper | No developer documentation reachable. Unknown how the start script takes arguments, and saves may land outside the server folder | A test of the start script and the save folder |
+| Rising World | No source names the folder of the worlds of today's server, so backups would miss them. The rest of the profile is finished | The path of the world folder |
+| StarRupture | The passwords can only be set in the game, and the management interface has no login | A way to set the passwords from outside |
+| ASKA, Sunkenland | The saves are in `AppData\LocalLow`, which Gameweaver cannot place in the server folder. Sunkenland also needs a world made in the game | Support for that folder in Gameweaver |
+| Stationeers | The way to start a world changed and sources disagree. The current wiki could not be read | A source for the current start arguments |
+| Holdfast | Its config has to be merged by key, which a profile cannot do for this format | That feature in Gameweaver |
+| Quake Live | The guide of the developer could not be read | Sources for the arguments and the stop |
+| Ground Branch | No developer source for the config file, so no password could be set | A source for the config file |
+| Mumble server | Windows has only an installer, Linux only packages of the distributions | An archive to download |
+| PocketMine-MP | Needs a second download, its own build of PHP | That feature in Gameweaver |
 | Dune: Awakening | Self-hosting is a set of Hyper-V virtual machines on Windows Pro, not a process that Woven can supervise | A dedicated server that runs as a normal process |
 | Spigot | No ready-made jar. BuildTools needs Git and Java | A way to build the jar, or an official download |
 | Waterfall | Not researched | Research |

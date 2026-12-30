@@ -4,8 +4,7 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 
 ## Status
 
-- **The catalog has not been published yet.** Until it is, Gameweaver uses the game definitions that come with it
-- The version of Gameweaver that follows this catalog is not released yet
+- **No released Gameweaver follows this catalog yet.** Until one does, Gameweaver uses the game definitions that come with it
 - **No profile in this catalog has been tested on a real server.** Each one is written from public documents, which its README lists, so expect mistakes. See [what Untested means and how to test](docs/testing.md)
 
 ## Games
@@ -14,7 +13,18 @@ The game catalog of Gameweaver, a self-hosted manager for game servers ([GitHub]
 
 | Game | Folder | Tested on a real server | Host systems |
 | --- | --- | --- | --- |
+| ARK\: Survival Ascended | [games/ark-survival-ascended](games/ark-survival-ascended/README.md) | No | Windows |
+| ARK\: Survival Evolved | [games/ark-survival-evolved](games/ark-survival-evolved/README.md) | No | Linux, Windows |
+| Counter\-Strike 2 | [games/counter-strike-2](games/counter-strike-2/README.md) | No | Linux, Windows |
+| Garry\'s Mod | [games/garrys-mod](games/garrys-mod/README.md) | No | Linux, Windows |
+| Left 4 Dead 2 | [games/left-4-dead-2](games/left-4-dead-2/README.md) | No | Windows |
 | Minecraft Java Edition | [games/minecraft-java](games/minecraft-java/README.md) | No | Linux, Windows |
+| Palworld | [games/palworld](games/palworld/README.md) | No | Linux, Windows |
+| Rust | [games/rust](games/rust/README.md) | No | Linux, Windows |
+| Satisfactory | [games/satisfactory](games/satisfactory/README.md) | No | Linux |
+| Sons Of The Forest | [games/sons-of-the-forest](games/sons-of-the-forest/README.md) | No | Windows |
+| Team Fortress 2 | [games/team-fortress-2](games/team-fortress-2/README.md) | No | Linux, Windows |
+| Unturned | [games/unturned](games/unturned/README.md) | No | Linux, Windows |
 | Valheim | [games/valheim](games/valheim/README.md) | No | Linux, Windows |
 
 <!-- games:end -->

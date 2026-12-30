@@ -1,0 +1,148 @@
+{
+  "id": "rust",
+  "game": {
+    "slug": "rust",
+    "name": "Rust",
+    "description": "Rust dedicated server from Facepunch. Steam installs it without an account. It needs at least 12 GB of free memory.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/252490/",
+    "developers": [
+      "Facepunch Studios"
+    ],
+    "publishers": [
+      "Facepunch Studios"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Massively Multiplayer",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 252490,
+  "steam_server_app_id": 258550,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "identity",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "server/gameweaver",
+        "path_linux": "server/gameweaver"
+      },
+      {
+        "key": "log",
+        "kind": "log_file",
+        "content": "ignore",
+        "path_windows": "gameweaver.log",
+        "path_linux": "gameweaver.log"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "RustDedicated.exe",
+        "args": [
+          "-batchmode",
+          "+server.port",
+          "{{gw.game_port}}",
+          "+server.queryport",
+          "{{gw.query_port}}",
+          "+server.identity",
+          "gameweaver",
+          "+server.level",
+          "Procedural Map",
+          "+server.hostname",
+          "{{gw.server_name}}",
+          "+server.maxplayers",
+          "{{gw.max_players}}",
+          "+rcon.port",
+          "{{gw.rcon_port}}",
+          "+rcon.password",
+          "{{gw.rcon_password}}",
+          "+rcon.web",
+          "1",
+          "-logfile",
+          "gameweaver.log"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "RustDedicated",
+        "args": [
+          "-batchmode",
+          "+server.port",
+          "{{gw.game_port}}",
+          "+server.queryport",
+          "{{gw.query_port}}",
+          "+server.identity",
+          "gameweaver",
+          "+server.level",
+          "Procedural Map",
+          "+server.hostname",
+          "{{gw.server_name}}",
+          "+server.maxplayers",
+          "{{gw.max_players}}",
+          "+rcon.port",
+          "{{gw.rcon_port}}",
+          "+rcon.password",
+          "{{gw.rcon_password}}",
+          "+rcon.web",
+          "1",
+          "-logfile",
+          "gameweaver.log"
+        ],
+        "env": {
+          "LD_LIBRARY_PATH": "{{gw.install_dir}}:{{gw.install_dir}}/RustDedicated_Data/Plugins/x86_64"
+        }
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 3600
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "query"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        },
+        {
+          "role": "rcon",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 12288,
+      "min_disk_gb": 15
+    },
+    "backup": {
+      "include": [
+        "identity"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Counter-Strike 2
+
+Default profile of the Counter-Strike 2 dedicated server (Steam app 730, the same app as the game, no account needed).
+
+Nobody has run this profile yet. It is written from the sources below, so expect mistakes and please [report them](../../CONTRIBUTING.md#report-a-problem).
+
+## Defaults
+
+- The server starts on `de_dust2` with the game mode the server picks itself
+- The server name and password are written to `game/csgo/cfg/gameweaver.cfg` on every change. It runs your `game/csgo/cfg/server.cfg` first, so put your other settings there, but not `hostname` or `sv_password`. Do not edit `gameweaver.cfg`
+- No password unless you set one
+- One UDP port for players and the status query
+- The profile sets no RCON password, so RCON stays off unless your `server.cfg` sets one
+- The player limit is the one you choose for the server
+
+## Sources
+
+- Programs: [app info of 730](https://api.steamcmd.net/v1/info/730), which Steam publishes (`cs2.exe`, `cs2.sh`)
+- Arguments, ports, config folder, login token: [Setting up a Counter-Strike 2 server](https://community.hetzner.com/tutorials/game-server-cs2/) by the Hetzner community
+- Arguments, port, program and stop command compared with the [LinuxGSM defaults](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/cs2server/_default.cfg)
+- Login tokens: [Steam game server accounts](https://steamcommunity.com/dev/managegameservers)
+- [store page](https://store.steampowered.com/app/730/)
+
+## Known limits
+
+- Without a [game server login token](https://steamcommunity.com/dev/managegameservers) (app id 730) the server does not appear in the public server list. Gameweaver has no field for a token yet. An admin can add `+sv_setsteamaccount` and the token as extra arguments of the server. The token is then readable in the profile and in the process list of the host
+- The map cannot be changed in a form. Change it in the console, or an admin can replace the launch arguments
+- The game mode is not set
+- The server is stopped by writing `quit` to its console, as [LinuxGSM](https://github.com/GameServerManagers/LinuxGSM/blob/master/lgsm/config-default/config-lgsm/cs2server/_default.cfg) does. No document of Valve that could be opened confirms it
+- On Windows it is unknown whether `cs2.exe` reads `quit` from Gameweaver. Gameweaver then ends the process after 30 seconds
+- On Linux the start script `game/cs2.sh` is run with Bash
+- On Linux, the server may need `steamclient.so` in `.steam` below its home folder, which this profile does not set up
+- The download is very large, about 60 GB according to Hetzner
+- Do not use `"` in the server name or password: it ends the value in the config file early, and the rest can run as a command
+- Valve's developer wiki refused automated requests, so no value here comes from it
+- Do not set `hostname` or `sv_password` in `server.cfg`. Source servers can run it again when a map loads ([TF2 Wiki](https://wiki.teamfortress.com/wiki/Windows_dedicated_server), `+servercfgfile`), which would replace the values from Gameweaver; an empty `sv_password` there would remove the password. Not confirmed for CS2
+- That the server answers the status query on its game port is inferred; no source of this entry says so

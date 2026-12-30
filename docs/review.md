@@ -20,7 +20,7 @@ Entries reach servers without an admin looking at them, and an entry decides whi
 | --- | --- |
 | Files | Files outside the [layout](entries.md#files), links, pictures, Windows line ends, hidden characters, a game without **Sources** or **Known limits** |
 | Format | JSON that is not in the standard form, broken Markdown or YAML, British spelling |
-| Gameweaver | Entries Gameweaver does not accept, and changes that would break servers that use the published catalog. The comparison starts with the first publish |
+| Gameweaver | Entries Gameweaver does not accept, and changes that would break servers that use the published catalog. |
 | Commits | Subjects that are not Conventional Commits |
 | Secrets | Anything that looks like a secret |
 

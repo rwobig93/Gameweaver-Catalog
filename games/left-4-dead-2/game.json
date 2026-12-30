@@ -1,0 +1,114 @@
+{
+  "id": "left-4-dead-2",
+  "game": {
+    "slug": "left-4-dead-2",
+    "name": "Left 4 Dead 2",
+    "description": "Left 4 Dead 2 dedicated server from Valve. Steam installs it without an account, on Windows only for now.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/550/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action"
+    ]
+  },
+  "steam_app_id": 550,
+  "steam_server_app_id": 222860,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "left4dead2/cfg/gameweaver.cfg",
+        "path_linux": "left4dead2/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "left4dead2/cfg/server.cfg",
+        "path_linux": "left4dead2/cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "srcds.exe",
+        "args": [
+          "-console",
+          "-game",
+          "left4dead2",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "c1m1_hotel"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    }
+  }
+}

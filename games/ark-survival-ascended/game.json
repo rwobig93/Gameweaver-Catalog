@@ -1,0 +1,131 @@
+{
+  "id": "ark-survival-ascended",
+  "game": {
+    "slug": "ark-survival-ascended",
+    "name": "ARK: Survival Ascended",
+    "description": "ARK: Survival Ascended dedicated server from Studio Wildcard. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/2399830/",
+    "developers": [
+      "Studio Wildcard",
+      "Grove Street Games",
+      "Instinct Games"
+    ],
+    "publishers": [
+      "Studio Wildcard",
+      "Snail Games USA"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Massively Multiplayer",
+      "RPG",
+      "Early Access"
+    ]
+  },
+  "steam_app_id": 2399830,
+  "steam_server_app_id": 2430930,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "saved",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "ShooterGame/Saved"
+      },
+      {
+        "key": "game-user-settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "category": "SessionSettings",
+            "key": "SessionName",
+            "value": "{{gw.server_name}}",
+            "friendly_name": "Server name"
+          },
+          {
+            "category": "ServerSettings",
+            "key": "ServerPassword",
+            "value": "{{gw.password}}",
+            "friendly_name": "Join password"
+          },
+          {
+            "category": "ServerSettings",
+            "key": "ServerAdminPassword",
+            "value": "{{gw.admin_password}}",
+            "friendly_name": "Admin password"
+          }
+        ]
+      },
+      {
+        "key": "game-ini",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "ShooterGame/Saved/Config/WindowsServer/Game.ini",
+        "restart_required": true
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "ShooterGame/Binaries/Win64/ArkAscendedServer.exe",
+        "args": [
+          "TheIsland_WP?listen",
+          "-port={{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "no-battleye",
+            "args": [
+              "-NoBattlEye"
+            ],
+            "enabled": false,
+            "friendly_name": "Turn off BattlEye anti-cheat"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 300
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 1800
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "backup": {
+      "exclude_globs": [
+        "ShooterGame/Saved/Logs/**"
+      ]
+    }
+  }
+}

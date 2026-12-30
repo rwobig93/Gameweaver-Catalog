@@ -1,0 +1,145 @@
+{
+  "id": "unturned",
+  "game": {
+    "slug": "unturned",
+    "name": "Unturned",
+    "description": "Unturned dedicated server from Smartly Dressed Games. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/304930/",
+    "developers": [
+      "Smartly Dressed Games"
+    ],
+    "publishers": [
+      "Smartly Dressed Games"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 304930,
+  "steam_server_app_id": 1110390,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "server-folder",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Servers/Gameweaver",
+        "path_linux": "Servers/Gameweaver"
+      },
+      {
+        "key": "commands",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "Servers/Gameweaver/Server/Commands.dat",
+        "path_linux": "Servers/Gameweaver/Server/Commands.dat",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "Name {{gw.server_name}}",
+            "friendly_name": "Server name (Name)"
+          },
+          {
+            "path": "line:2",
+            "value": "Port {{gw.game_port}}",
+            "friendly_name": "Port (Port)"
+          },
+          {
+            "path": "line:3",
+            "value": "Password {{gw.password}}",
+            "friendly_name": "Join password (Password)"
+          },
+          {
+            "path": "line:4",
+            "value": "MaxPlayers 8",
+            "friendly_name": "Player limit (MaxPlayers, 1 to 200)"
+          },
+          {
+            "path": "line:5",
+            "value": "Map PEI",
+            "friendly_name": "Map (Map)"
+          },
+          {
+            "path": "line:6",
+            "value": "Mode Normal",
+            "friendly_name": "Difficulty (Mode: Easy, Normal or Hard)"
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "ServerHelper.bat",
+        "interpreter": "cmd",
+        "args": [
+          "+LanServer/Gameweaver"
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "ServerHelper.sh",
+        "interpreter": "bash",
+        "args": [
+          "+LanServer/Gameweaver"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "Shutdown",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "log_regex",
+          "pattern": "Loading level: 100%"
+        },
+        {
+          "type": "query"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp",
+          "offset_from": {
+            "role": "game",
+            "offset": 1
+          }
+        }
+      ]
+    },
+    "backup": {
+      "quiesce": {
+        "before": [
+          "Save"
+        ],
+        "wait_secs": 10
+      }
+    }
+  }
+}

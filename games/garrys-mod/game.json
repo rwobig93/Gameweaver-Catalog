@@ -1,0 +1,179 @@
+{
+  "id": "garrys-mod",
+  "game": {
+    "slug": "garrys-mod",
+    "name": "Garry's Mod",
+    "description": "Garry's Mod dedicated server from Facepunch. Facepunch requires a Steam game server login token of your own for public servers.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/4000/",
+    "developers": [
+      "Facepunch Studios"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Casual",
+      "Indie",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 4000,
+  "steam_server_app_id": 4020,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "garrysmod/cfg/gameweaver.cfg",
+        "path_linux": "garrysmod/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "garrysmod/cfg/server.cfg",
+        "path_linux": "garrysmod/cfg/server.cfg"
+      },
+      {
+        "key": "addon-data",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "garrysmod/data",
+        "path_linux": "garrysmod/data"
+      },
+      {
+        "key": "database",
+        "kind": "save_data",
+        "content": "ignore",
+        "path_windows": "garrysmod/sv.db",
+        "path_linux": "garrysmod/sv.db"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "srcds.exe",
+        "args": [
+          "-console",
+          "-game",
+          "garrysmod",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+gamemode",
+          "sandbox",
+          "+map",
+          "gm_construct"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "+hide_server",
+              "1"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "srcds_run",
+        "args": [
+          "-norestart",
+          "-game",
+          "garrysmod",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+gamemode",
+          "sandbox",
+          "+map",
+          "gm_construct"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "+hide_server",
+              "1"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg",
+        "addon-data",
+        "database"
+      ]
+    }
+  }
+}

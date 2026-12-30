@@ -1,0 +1,148 @@
+{
+  "id": "palworld",
+  "game": {
+    "slug": "palworld",
+    "name": "Palworld",
+    "description": "Palworld dedicated server from Pocketpair. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/1623730/",
+    "developers": [
+      "Pocketpair"
+    ],
+    "publishers": [
+      "Pocketpair"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ]
+  },
+  "steam_app_id": 1623730,
+  "steam_server_app_id": 2394010,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "Pal/Saved/SaveGames",
+        "path_linux": "Pal/Saved/SaveGames"
+      },
+      {
+        "key": "settings",
+        "kind": "config_file",
+        "content": "ini",
+        "path_windows": "Pal/Saved/Config/WindowsServer/PalWorldSettings.ini",
+        "path_linux": "Pal/Saved/Config/LinuxServer/PalWorldSettings.ini",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "ServerName",
+            "category": "/Script/Pal.PalGameWorldSettings",
+            "key": "OptionSettings",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "ServerPassword",
+            "category": "/Script/Pal.PalGameWorldSettings",
+            "key": "OptionSettings",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "AdminPassword",
+            "category": "/Script/Pal.PalGameWorldSettings",
+            "key": "OptionSettings",
+            "value": "\"{{gw.admin_password}}\"",
+            "friendly_name": "Admin password"
+          },
+          {
+            "path": "ServerPlayerMaxNum",
+            "category": "/Script/Pal.PalGameWorldSettings",
+            "key": "OptionSettings",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          }
+        ]
+      },
+      {
+        "key": "user-settings",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "Pal/Saved/Config/WindowsServer/GameUserSettings.ini",
+        "path_linux": "Pal/Saved/Config/LinuxServer/GameUserSettings.ini"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "PalServer.exe",
+        "args": [
+          "-port={{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "community",
+            "args": [
+              "-publiclobby",
+              "-publicport={{gw.game_port}}"
+            ],
+            "enabled": false,
+            "friendly_name": "List as a community server"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "PalServer.sh",
+        "interpreter": "bash",
+        "args": [
+          "-port={{gw.game_port}}"
+        ],
+        "options": [
+          {
+            "key": "community",
+            "args": [
+              "-publiclobby",
+              "-publicport={{gw.game_port}}"
+            ],
+            "enabled": false,
+            "friendly_name": "List as a community server"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "requires": {
+      "min_ram_mb": 8192
+    }
+  }
+}

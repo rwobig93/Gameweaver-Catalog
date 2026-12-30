@@ -1,0 +1,159 @@
+{
+  "id": "team-fortress-2",
+  "game": {
+    "slug": "team-fortress-2",
+    "name": "Team Fortress 2",
+    "description": "Team Fortress 2 dedicated server from Valve. Steam installs it without an account.",
+    "supports_windows": true,
+    "supports_linux": true,
+    "store_url": "https://store.steampowered.com/app/440/",
+    "developers": [
+      "Valve"
+    ],
+    "publishers": [
+      "Valve"
+    ],
+    "genres": [
+      "Action",
+      "Free To Play"
+    ]
+  },
+  "steam_app_id": 440,
+  "steam_server_app_id": 232250,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "gameweaver-cfg",
+        "kind": "config_file",
+        "content": "raw",
+        "path_windows": "tf/cfg/gameweaver.cfg",
+        "path_linux": "tf/cfg/gameweaver.cfg",
+        "load_existing": false,
+        "restart_required": true,
+        "items": [
+          {
+            "path": "line:1",
+            "value": "exec server.cfg",
+            "friendly_name": "Run your server.cfg first"
+          },
+          {
+            "path": "line:2",
+            "value": "hostname \"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "line:3",
+            "value": "sv_password \"{{gw.password}}\"",
+            "friendly_name": "Server password"
+          }
+        ]
+      },
+      {
+        "key": "server-cfg",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "tf/cfg/server.cfg",
+        "path_linux": "tf/cfg/server.cfg"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server-windows",
+        "os": "windows",
+        "executable": "srcds.exe",
+        "args": [
+          "-console",
+          "-game",
+          "tf",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "ctf_2fort"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "+tf_mm_strict",
+              "2"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      },
+      {
+        "key": "server-linux",
+        "os": "linux",
+        "executable": "srcds_run",
+        "args": [
+          "-console",
+          "-norestart",
+          "-game",
+          "tf",
+          "-strictportbind",
+          "-port",
+          "{{gw.game_port}}",
+          "+maxplayers",
+          "{{gw.max_players}}",
+          "+servercfgfile",
+          "gameweaver.cfg",
+          "+map",
+          "ctf_2fort"
+        ],
+        "options": [
+          {
+            "key": "hidden",
+            "args": [
+              "+tf_mm_strict",
+              "2"
+            ],
+            "enabled": true,
+            "friendly_name": "Hide from the server list"
+          }
+        ]
+      }
+    ],
+    "stop": {
+      "method": "stdin",
+      "command": "quit",
+      "graceful_timeout_secs": 30
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "query"
+        },
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "query": {
+      "protocol": "a2s",
+      "port_role": "game"
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        }
+      ]
+    },
+    "backup": {
+      "include": [
+        "server-cfg"
+      ]
+    }
+  }
+}

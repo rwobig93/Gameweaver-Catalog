@@ -1,0 +1,134 @@
+{
+  "id": "sons-of-the-forest",
+  "game": {
+    "slug": "sons-of-the-forest",
+    "name": "Sons Of The Forest",
+    "description": "Sons Of The Forest dedicated server from Endnight Games, for Windows hosts. Steam installs it without an account. It does not start unless its ports are reachable from the internet.",
+    "supports_windows": true,
+    "supports_linux": false,
+    "store_url": "https://store.steampowered.com/app/1326470/",
+    "developers": [
+      "Endnight Games Ltd"
+    ],
+    "publishers": [
+      "Newnight"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Simulation"
+    ]
+  },
+  "steam_app_id": 1326470,
+  "steam_server_app_id": 2465200,
+  "tested": [],
+  "definition": {
+    "schema_version": 1,
+    "resources": [
+      {
+        "key": "worlds",
+        "kind": "save_path_root",
+        "content": "ignore",
+        "path_windows": "userdata/Saves"
+      },
+      {
+        "key": "server-config",
+        "kind": "config_file",
+        "content": "json",
+        "path_windows": "userdata/dedicatedserver.cfg",
+        "restart_required": true,
+        "items": [
+          {
+            "path": "/ServerName",
+            "value": "\"{{gw.server_name}}\"",
+            "friendly_name": "Server name"
+          },
+          {
+            "path": "/Password",
+            "value": "\"{{gw.password}}\"",
+            "friendly_name": "Join password"
+          },
+          {
+            "path": "/MaxPlayers",
+            "value": "{{gw.max_players}}",
+            "friendly_name": "Player limit"
+          },
+          {
+            "path": "/GamePort",
+            "value": "{{gw.game_port}}",
+            "friendly_name": "Game port"
+          },
+          {
+            "path": "/QueryPort",
+            "value": "{{gw.query_port}}",
+            "friendly_name": "Query port"
+          },
+          {
+            "path": "/BlobSyncPort",
+            "value": "{{gw.peer_port}}",
+            "friendly_name": "Blob sync port"
+          }
+        ]
+      },
+      {
+        "key": "owners",
+        "kind": "config_file",
+        "content": "ignore",
+        "path_windows": "userdata/ownerswhitelist.txt"
+      },
+      {
+        "key": "game-settings",
+        "kind": "backup_path",
+        "content": "ignore",
+        "path_windows": "userdata/SonsGameSettings.cfg"
+      },
+      {
+        "key": "logs",
+        "kind": "log_path_root",
+        "content": "ignore",
+        "path_windows": "userdata/logs"
+      }
+    ],
+    "launch": [
+      {
+        "key": "server",
+        "os": "windows",
+        "executable": "SonsOfTheForestDS.exe",
+        "args": [
+          "-userdatapath",
+          "{{gw.install_dir}}/userdata"
+        ]
+      }
+    ],
+    "stop": {
+      "method": "signal",
+      "graceful_timeout_secs": 120
+    },
+    "readiness": {
+      "checks": [
+        {
+          "type": "port",
+          "role": "game"
+        }
+      ],
+      "stall_timeout_secs": 900
+    },
+    "ports": {
+      "ports": [
+        {
+          "role": "game",
+          "protocol": "udp"
+        },
+        {
+          "role": "query",
+          "protocol": "udp"
+        },
+        {
+          "role": "peer",
+          "protocol": "udp"
+        }
+      ]
+    }
+  }
+}

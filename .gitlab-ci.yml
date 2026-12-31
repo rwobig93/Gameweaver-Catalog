@@ -27,7 +27,7 @@ variables:
   GW_GITHUB_REPOSITORY: rwobig93/Gameweaver-Catalog
   # image-pins:begin (generated from .gitlab/image-pins.env by scripts/ci/pin-images.sh)
   PIPELINE_IMAGE_DIGEST: registry.gitlab.wobig.tech/public-registry/pipeline-web:1.4.0@sha256:153a9f53de06f9c950d8b350426c8156894aba612ee561668f4dc50191652ed3
-  SECRETS_IMAGE: registry.gitlab.com/security-products/secrets:7.44.1@sha256:8022ef3152a43c6e247cf79307c0229e2893abe657ba207133c9af10a215bb0b
+  SECRETS_IMAGE: registry.gitlab.wobig.tech/applications/gameweaver-catalog/secrets:7.44.1-8022ef3152a4@sha256:8022ef3152a43c6e247cf79307c0229e2893abe657ba207133c9af10a215bb0b
   # image-pins:end
 
 default:

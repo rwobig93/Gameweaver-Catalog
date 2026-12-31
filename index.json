@@ -1,8 +1,8 @@
 {
   "format": "gameweaver-catalog-index",
-  "sequence": 4,
-  "created_at": "2026-12-30T21:23:05Z",
-  "commit": "118c6175911f008555797635e84e258885d7c278",
+  "sequence": 5,
+  "created_at": "2026-12-31T07:07:28Z",
+  "commit": "c6b1891036b632ba08826161588beb43b5d1165e",
   "min_server_version": "0.3.0",
   "files": [
     {
@@ -17,8 +17,8 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
-      "size": 690,
-      "sha256": "e9948ba71c32d4f04cb3b1f1d93c0375214391bc77d504945b59e99d430d4c2a"
+      "size": 706,
+      "sha256": "0fc3607129114ac8257a827d2a440721e7e983820f14dd64662ee8de325da064"
     },
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -33,7 +33,7 @@
     {
       "path": ".gitlab-ci.yml",
       "size": 1622,
-      "sha256": "a54b2a80045b7203767039544f75de5030f7804a0de5ef006212f75390ba8357"
+      "sha256": "c8c199672c34b93135820c690839d62762266e17bd8c52255b35bcad18e12235"
     },
     {
       "path": ".gitlab/ci/check.yml",
@@ -58,7 +58,7 @@
     {
       "path": ".gitlab/image-pins.env",
       "size": 295,
-      "sha256": "30be66fd75045631237ec21dd195a28b26e13acdd052a7e6270270f601e60c19"
+      "sha256": "f21134e7182dcaa1ac01fb514c512372c669cf49b380b3b2cdb4125717e469bb"
     },
     {
       "path": ".gitlab/merge_request_templates/Default.md",
@@ -77,8 +77,8 @@
     },
     {
       "path": "README.md",
-      "size": 10706,
-      "sha256": "cd84e81a69acf86ece09892a207400f535d43de37fccf5c3d299b89b3593bfa2"
+      "size": 10690,
+      "sha256": "a5e1a772fbbd4ab3d8f78d0b33e21ef875c9ce130b6116ce3dd938dfc65a7c28"
     },
     {
       "path": "catalog.json",
@@ -87,8 +87,8 @@
     },
     {
       "path": "docs/entries.md",
-      "size": 12614,
-      "sha256": "63b30713b3444ecd37901c7d6a0f793cf0312eea53a7eb4609fed393521ee1a3"
+      "size": 12598,
+      "sha256": "143a5487f710d6c4773dc340e457eb1de1418dd82c79aaf45e2dbf1e579809e9"
     },
     {
       "path": "docs/left-out.md",
@@ -107,8 +107,8 @@
     },
     {
       "path": "docs/testing.md",
-      "size": 2531,
-      "sha256": "991c790e0dded652bd785973ea4c9cb2196524e3a1ddf4180a2756d714901f1f"
+      "size": 2457,
+      "sha256": "0a1065dd1e58015167227e2f974c0a98684a48553930f555190e88d4a23c2217"
     },
     {
       "path": "docs/third-party.md",
@@ -117,8 +117,8 @@
     },
     {
       "path": "docs/trust.md",
-      "size": 1504,
-      "sha256": "8a0eff284ddaaa2bd779a888631c36dce68be99014c3b82a21c03454f1b2bae4"
+      "size": 1488,
+      "sha256": "062f7646507c973c49f642dfc55153bfb236a337d178b7138914d0e7ef474d34"
     },
     {
       "path": "games/7-days-to-die/README.md",

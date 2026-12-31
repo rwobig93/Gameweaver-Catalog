@@ -1,6 +1,6 @@
 # Write an entry
 
-For people who add or change a game. The fields themselves are described in [Game definitions](https://gitlab.wobig.tech/applications/gameweaver/-/blob/develop/docs/dev/game-definitions.md) of Gameweaver
+For people who add or change a game. The fields themselves are described in [Game definitions](https://github.com/rwobig93/Gameweaver/blob/main/docs/dev/game-definitions.md) of Gameweaver
 
 ## Files
 

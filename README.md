@@ -101,7 +101,7 @@ Some games have no profile yet: see [games left out](docs/left-out.md)
 
 ## How your server uses it
 
-There is nothing to install here. Gameweaver downloads the catalog itself once a day, checks its signature and offers the games under **Games** > **Add from catalog**. You can choose another source, use your own copy or turn it off: see [Game catalog](https://gitlab.wobig.tech/applications/gameweaver/-/blob/develop/docs/user/catalog.md) in the Gameweaver guide
+There is nothing to install here. Gameweaver downloads the catalog itself once a day, checks its signature and offers the games under **Games** > **Add from catalog**. You can choose another source, use your own copy or turn it off: see [Game catalog](https://github.com/rwobig93/Gameweaver/blob/main/docs/user/catalog.md) in the Gameweaver guide
 
 ## Add a game in five steps
 

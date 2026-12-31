@@ -8,13 +8,13 @@ The field `tested` of an entry is empty until somebody has run it and recorded t
 
 ## Test a published entry
 
-Follow [test a game](https://gitlab.wobig.tech/applications/gameweaver/-/blob/develop/docs/user/catalog.md#test-a-game) in the Gameweaver guide, then [report the result](../CONTRIBUTING.md#report-a-problem)
+Follow [test a game](https://github.com/rwobig93/Gameweaver/blob/main/docs/user/catalog.md#test-a-game) in the Gameweaver guide, then [report the result](../CONTRIBUTING.md#report-a-problem)
 
 ## Try your own change
 
 Gameweaver can read a copy of this repository in place of the public catalog. Use a test Gameweaver if you have one: while your copy is set, it replaces the public catalog, and games that follow the catalog take its entries at their next server start
 
-1. Fork [the repository on GitHub](https://github.com/rwobig93/Gameweaver-Catalog). The fork is possible once the catalog has been published
+1. Fork [the repository on GitHub](https://github.com/rwobig93/Gameweaver-Catalog)
 2. Change the entry on a branch of your fork and push it
 3. In Gameweaver, open **Admin > Settings** and set **Game catalog source** to **Custom**. Only an Admin can do this
 4. Set **Custom catalog address** to `https://github.com/<your name>/Gameweaver-Catalog` and **Custom catalog branch** to your branch

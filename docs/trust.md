@@ -17,7 +17,7 @@ To check a copy by hand, see the [public keys](../keys/README.md)
 
 The signature shows that the files are the ones the project published. It does not show that they are right or safe. A bad change that was reviewed and merged is signed like any other and reaches servers by itself, at their next start
 
-If that is more trust than you want to give, turn the catalog off or use your own copy: see [Game catalog](https://gitlab.wobig.tech/applications/gameweaver/-/blob/develop/docs/user/catalog.md#choose-where-the-catalog-comes-from). A custom source without a key is not signed at all
+If that is more trust than you want to give, turn the catalog off or use your own copy: see [Game catalog](https://github.com/rwobig93/Gameweaver/blob/main/docs/user/catalog.md#choose-where-the-catalog-comes-from). A custom source without a key is not signed at all
 
 ## Report a security problem
 

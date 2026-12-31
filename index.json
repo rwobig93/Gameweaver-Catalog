@@ -1,8 +1,8 @@
 {
   "format": "gameweaver-catalog-index",
-  "sequence": 5,
-  "created_at": "2026-12-31T07:07:28Z",
-  "commit": "c6b1891036b632ba08826161588beb43b5d1165e",
+  "sequence": 6,
+  "created_at": "2026-12-31T17:54:15Z",
+  "commit": "bea92249ef3c272670ad8eca0037f4c8d8bc8dee",
   "min_server_version": "0.3.0",
   "files": [
     {
@@ -32,8 +32,8 @@
     },
     {
       "path": ".gitlab-ci.yml",
-      "size": 1622,
-      "sha256": "c8c199672c34b93135820c690839d62762266e17bd8c52255b35bcad18e12235"
+      "size": 1656,
+      "sha256": "e68e1e403917e49347ae8af0908ff8f737bd74eb706101acda973b5111936b0e"
     },
     {
       "path": ".gitlab/ci/check.yml",
@@ -57,8 +57,8 @@
     },
     {
       "path": ".gitlab/image-pins.env",
-      "size": 295,
-      "sha256": "f21134e7182dcaa1ac01fb514c512372c669cf49b380b3b2cdb4125717e469bb"
+      "size": 329,
+      "sha256": "d2b21d168548c6ce5151b2e4823082b98836608f8455638d45c13bb98581443b"
     },
     {
       "path": ".gitlab/merge_request_templates/Default.md",
@@ -97,8 +97,8 @@
     },
     {
       "path": "docs/pipeline.md",
-      "size": 5204,
-      "sha256": "5583fe7cb3f6a8f1c2c81473a16965b74721c64ffc8defabbe6b88b08a2280c8"
+      "size": 5831,
+      "sha256": "011cc7dd1287c9c24664251dd6cce4aef38b4ecbbd53e4d969b7d4352b52b7f0"
     },
     {
       "path": "docs/review.md",
@@ -1032,8 +1032,8 @@
     },
     {
       "path": "scripts/ci/pin-images.sh",
-      "size": 4845,
-      "sha256": "09fb434a76d220218ae53ae67cdcf4cca8226a5137e7bd8edc13749aaf1d213e"
+      "size": 6555,
+      "sha256": "a6b471bb034857d3921077c4c68439f0ab1473dff2cbec21e63475d43d061e6c"
     },
     {
       "path": "scripts/ci/publish-stable.sh",

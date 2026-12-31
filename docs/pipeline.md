@@ -79,8 +79,16 @@ Issues are opened in the [Gameweaver repository](https://github.com/rwobig93/Gam
 
 ## Images
 
-Every job runs on an image pinned by digest in `.gitlab/image-pins.env`. To move one:
+Every job runs on an image of our own registry, pinned by digest in `.gitlab/image-pins.env`. To move the pipeline image to another version:
 
 ```bash
-bash scripts/ci/pin-images.sh update SECRETS_IMAGE=registry.gitlab.com/security-products/secrets:7.44.1
+bash scripts/ci/pin-images.sh update PIPELINE_IMAGE_DIGEST=registry.gitlab.wobig.tech/public-registry/pipeline-web:1.4.0
 ```
+
+The secret scanner comes from GitLab, which rebuilds a version and deletes the build before it. So the registry of this project holds a copy, and nothing updates it by itself. To take a newer one, sign in with `docker login registry.gitlab.wobig.tech` as somebody who may push, then:
+
+```bash
+bash scripts/ci/pin-images.sh copy registry.gitlab.com/security-products/secrets:7.44.1
+```
+
+The [versions](https://gitlab.com/gitlab-org/security-products/analyzers/secrets/-/releases) are listed on GitLab. Keep the older copies while a branch still uses them
